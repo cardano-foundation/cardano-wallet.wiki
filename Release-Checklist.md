@@ -1,11 +1,22 @@
-## Preparing the release
 - [ ] Make a copy of this `Release Checklist Template` document as a new page on cardano-wallet's wiki called `Release vYYYY-MM-DD`. Follow all the next steps using that newly created document as a "status tracker". 
+
+## Check additional automated tests 
+- [ ] Verify that the latest E2E tests are fine (See "E2E *" workflows on https://github.com/input-output-hk/cardano-wallet/actions).
 - [ ] Verify latest [buildkite nightly](https://buildkite.com/input-output-hk/cardano-wallet-nightly) and make sure the results are fine. [Benchmark charts](http://ec2-44-197-192-237.compute-1.amazonaws.com:5555) may be helpful in analysis.
+ - [ ] Verify that recent Hydra builds on macOS pass tests. This is to rule out the unlikely event that a cardano-wallet contains a bug that is specific to the macOS (UNIX) platform and not already caught by the Linux tests.
+ ([Link to all Hydra jobs](https://hydra.iohk.io/jobset/Cardano/cardano-wallet#tabs-jobs))
 
+## Prepare the release
 - [ ] Make sure `cardano-wallet` points to correct revisions of
-  dependent low-level libs in [`cabal.project`](https://github.com/input-output-hk/cardano-wallet/blob/master/cabal.project).
+  dependent low-level libs in [`cabal.project`](https://github.com/input-output-hk/cardano-wallet/blob/master/cabal.project). Use `cardano-node` as guidance.
 
-  Verify that target repositories point to appopriate revisions for `persistent`, `cardano-addresses`, `bech32`, ...)
+  - [ ] Verify that target repositories point to appopriate revisions for `persistent`, `cardano-addresses`, `bech32`, ...)
+
+  - [ ] If you have updated `cabala.project`, execute
+  ```
+  ./nix/regenerate.sh --cache=/dev/null
+  # This will fetch and update the sha256 hashes.
+  ```
 
 - [ ] Fetch the tip of `master`:
 
@@ -65,6 +76,15 @@
 - [ ] Verify that the documentations have been correctly exported on
   [gh-pages](https://github.com/input-output-hk/cardano-wallet/tree/gh-pages)
 
+  - [ ] Make a commit with redirects to the documentation for the release like [this one](https://github.com/input-output-hk/cardano-wallet/commit/3abd8d3fe86bcf279d91d5745b7360892fad1cd4).
+   ```
+    git checkout gh-pages
+    git pull origin gh-pages
+    cd releases
+    ./make_redirects.sh vYYYY-MM-DD
+    ## push changes to gh-pages after
+   ```
+
 - [ ] Make sure the [Command-Line Interface](https://github.com/input-output-hk/cardano-wallet/wiki/Wallet-command-line-interface) manual is up to date.
 
 
@@ -86,5 +106,7 @@
 ## Publication
 
 - [ ] Once everyone has signed off (i.e. Tech lead, QA & Release manager), publish the release draft.
+
+- [ ] Add the release to the [automated migration tests](https://github.com/input-output-hk/cardano-wallet/blob/9c869dbdca8d601b5ddd4edfe865b186c64f87e8/nix/migration-tests.nix#L44-L61) (keep only the last 10 versions). See the header of the file as to how to generate the SHA256 hashes.
 
 - [ ] If there are any changes to the release checklist update the [Release Checklist template](https://github.com/input-output-hk/cardano-wallet/wiki/Release-Checklist).
