@@ -1,10 +1,8 @@
 ## Preparing the release
+- [ ] Verify latest [buildkite nightly](https://buildkite.com/input-output-hk/cardano-wallet-nightly) and make sure the results are fine. [Benchmark charts](http://ec2-44-197-192-237.compute-1.amazonaws.com:5555) may be helpful in analysis.
+
 - [ ] Make sure `cardano-wallet` points to correct revisions of
-  dependent low-level libs in [`stack.yaml`](https://github.com/input-output-hk/cardano-wallet/blob/master/stack.yaml) and [`cabal.project`](https://github.com/input-output-hk/cardano-wallet/blob/master/cabal.project).
-
-  Verify that the stack snapshot revision is on the [cardano-haskell](https://github.com/input-output-hk/cardano-haskell) `master` branch.
-
-  Verify that the stack resolver corresponds to the `cardano-node` version.
+  dependent low-level libs in [`cabal.project`](https://github.com/input-output-hk/cardano-wallet/blob/master/cabal.project).
 
   Verify that target repositories point to appopriate revisions for `persistent`, `cardano-addresses`, `bech32`, ...)
 
@@ -58,17 +56,7 @@
 
 - [ ] Write release notes in the
   [release page](https://github.com/input-output-hk/cardano-wallet/releases)
-  using the previously generated release notes. Fill in the empty
-  sections.
-
-- [ ] Remove items that are irrelevant to users (e.g. pure
-  refactoring, improved testing)
-
-- [ ] Make sure the items that the script put in the "Unclassified"
-  section are moved to an appropriate section (or removed).
-
-- [ ] You may want to polish the language of the PR titles to make it
-  sound like actual release notes.
+  based on [Next Release Notes](https://docs.google.com/document/d/1jMHvrtZ36_diLzPsAPzu88YvrX8z9YthZ7Xw_-7nanE/edit#heading=h.1ulc1nu4qh1i)
 
 
 ## Verify release artifacts
@@ -93,8 +81,6 @@
       , "mnemonic_second_factor"
       ]
   ```
-
-- [ ] Verify latest [buildkite nightly](https://buildkite.com/input-output-hk/cardano-wallet-nightly) and make sure the results are fine. [Benchmark charts](http://cardano-wallet-benchmarks.herokuapp.com/) may be helpful in analysis.
 
 ## Publication
 
