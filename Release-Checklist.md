@@ -3,8 +3,6 @@
 ## Check additional automated tests 
 - [ ] Verify that the latest E2E tests are fine (See "E2E *" workflows on https://github.com/input-output-hk/cardano-wallet/actions).
 - [ ] Verify latest [buildkite nightly](https://buildkite.com/input-output-hk/cardano-wallet-nightly) and make sure the results are fine. [Benchmark charts](http://ec2-44-197-192-237.compute-1.amazonaws.com:5555) may be helpful in analysis.
- - [ ] Verify that recent Hydra builds on macOS pass tests. This is to rule out the unlikely event that a cardano-wallet contains a bug that is specific to the macOS (UNIX) platform and not already caught by the Linux tests.
- ([Link to all Hydra jobs](https://hydra.iohk.io/jobset/Cardano/cardano-wallet#tabs-jobs))
 
 ## Prepare the release
 - [ ] Make sure `cardano-wallet` points to correct revisions of
@@ -57,9 +55,12 @@
 - [ ] Trigger a release build on CI (GitHub Actions) and wait for the
   build artifacts to be published on the GitHub release page.
 
-  ```shell
-  $ git push origin refs/tags/vYYYY-MM-DD
-  ```
+```shell
+$ git checkout master
+$ git pull
+$ git tag --sign -m "vYYYY-MM-DD" vYYYY-MM-DD
+$ git push origin vYYYY-MM-DD
+```
 
   Where `YYYY-MM-DD` should be replaced by the actual date of the release.
 
