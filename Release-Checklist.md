@@ -108,6 +108,4 @@ $ git push origin vYYYY-MM-DD
 
 - [ ] Once everyone has signed off (i.e. Tech lead, QA & Release manager), publish the release draft.
 
-- [ ] Add the release to the [automated migration tests](https://github.com/input-output-hk/cardano-wallet/blob/9c869dbdca8d601b5ddd4edfe865b186c64f87e8/nix/migration-tests.nix#L44-L61) (keep only the last 10 versions). See the header of the file as to how to generate the SHA256 hashes.
-
 - [ ] If there are any changes to the release checklist update the [Release Checklist template](https://github.com/input-output-hk/cardano-wallet/wiki/Release-Checklist).
