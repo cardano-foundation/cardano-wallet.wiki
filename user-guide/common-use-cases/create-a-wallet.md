@@ -2,7 +2,7 @@
 
 ## Pre-requisites
 
- - [how to start a server](start-wallet-server
+ - [how to start a server](start-wallet-server)
 
 ## Overview
 

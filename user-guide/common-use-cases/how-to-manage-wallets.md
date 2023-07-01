@@ -2,14 +2,14 @@
 
 ## Pre-requisites
 
-* [how to start a server](start-wallet-server.md)
-* [how to create a wallet](create-a-wallet.md)
+* [how to start a server](start-wallet-server)
+* [how to create a wallet](create-a-wallet)
 
 ## Overview
 
 Once you created a wallet you can manage it with `cardano-wallet` endpoints. There are several operations available.
 
-Refer to [http-api](../http-api.md)
+Refer to [http-api](http-api)
 for the extensive list of all operations. In particular for different wallet types supported by `cardano-wallet` :
 
  - [Shelley wallets](https://cardano-foundation.github.io/cardano-wallet/api/edge/#tag/Wallets)
