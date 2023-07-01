@@ -1,1 +1,1 @@
-Cardano Wallet is an Open Source product of the Cardano Foundation.
+Cardano Wallet is an Open Source product sponsored by the Cardano Foundation.
