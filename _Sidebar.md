@@ -51,6 +51,9 @@
     - [Updating Dependencies](updating-dependencies)
     - [Swagger Development](swagger-development)
     - [Release Process](release-process)
-      - [Release checklist](release-checklist)
+      - [Release Checklist](release-checklist)
     - [Nix](nix)
     - [Testing](testing)
+- Releases
+    - [Release v2022-12-14](release-v2022-12-14)
+    - [Release v2023-04-14](release-v2023-04-14)
