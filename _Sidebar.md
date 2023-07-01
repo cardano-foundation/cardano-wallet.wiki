@@ -1,1 +1,0 @@
-[Release-Checklist template](https://github.com/cardano-foundation/cardano-wallet/wiki/Release-Checklist)
