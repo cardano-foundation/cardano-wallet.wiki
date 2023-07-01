@@ -1,5 +1,15 @@
 # Cardano Wallet Wiki
 
-You can find the wallet documentation here:
+> You can find the wallet documentation here: [Cardano Wallet Docs](https://cardano-foundation.github.io/cardano-wallet)
 
-https://cardano-foundation.github.io/cardano-wallet/
+## Wiki vs Documentation
+
+At the moment, the documentation is generated from the `master` branch of the
+repository and is automatically published on the `gh-pages` branch.
+
+The wiki is only used to keep track of the release process.
+
+## Release process checklists
+
+- [Release-v2023-04-14.md](Release-v2023-04-14.md)
+- [Release-v2022-12-14.md](Release-v2022-12-14.md)
