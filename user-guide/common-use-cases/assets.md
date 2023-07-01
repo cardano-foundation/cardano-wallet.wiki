@@ -10,12 +10,11 @@
 
 The Cardano Blockchain features a unique ability to create (mint), interact (send and receive) and destroy (burn) custom tokens (or so-called 'assets') in a native way. Native, in this case, means besides sending and receiving the official currency ada, you can also interact with custom assets out of the box - without the need for smart contracts.
 
-```admonish info
-[Native tokens](https://developers.cardano.org/docs/native-tokens/)
-```
-```admonish success
-Sending and receiving native assets is supported for all wallet types in `cardano-wallet`
-```
+> **Note**
+> [Native tokens](https://developers.cardano.org/docs/native-tokens/)
+
+> **Note** success
+> Sending and receiving native assets is supported for all wallet types in `cardano-wallet`
 
 ## Assets on wallet balance
 
@@ -71,9 +70,9 @@ Issuers of native assets may submit off-chain metadata relating to those assets 
 | **Repository** | https://github.com/cardano-foundation/cardano-token-registry | https://github.com/input-output-hk/metadata-registry-testnet |
 | **Server**     | https://tokens.cardano.org                                   | https://metadata.cardano-testnet.iohkdev.io                  |
 
-```admonish info
-[Cardano Token Registry](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry), [CIP26](https://cips.cardano.org/cips/cip26).
-```
+> **Note**
+> [Cardano Token Registry](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry), [CIP26](https://cips.cardano.org/cips/cip26).
+
 Cardano-wallet is capable of reading that metadata and serving it when listing assets. All you have to do is to start the wallet with the `--token-metadata-server` option, specifying an off-chain metadata server that corresponds to your network.
 
 For example on `preview` or `preprod` that would be:
@@ -109,15 +108,13 @@ For instance:
 
 ## Minting and burning assets
 
-```admonish info
-Minting and burning assets is also available using `cardano-cli` . See more in https://developers.cardano.org/docs/native-tokens/minting.
-```
+> **Note**
+> Minting and burning assets is also available using `cardano-cli` . See more in https://developers.cardano.org/docs/native-tokens/minting.
 
 Minting and burning of assets is available in the `cardano-wallet` in new transaction workflow. One can use wallet's key to mint any tokens that are guarded by native policy script. In practice it is just as simple as constructing a transaction that has a `mint_burn` field, then signing and submitting it to the network.
 
-```admonish info
-[API to construct transactions](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/constructTransaction)
-```
+> **Note**
+> [API to construct transactions](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/constructTransaction)
 
 As an **example** on how to mint and burn assets we will try to mint (and then burn) an NFT with [CIP-25](https://cips.cardano.org/cips/cip25/) metadata using `cardano-wallet` .
 

@@ -110,9 +110,8 @@ Available options:
 
 #### Minimal Arguments
 
-```admonish info
-More information on starting the wallet server can be found in [Start a server](start-wallet-server).
-```
+> **Note**
+> More information on starting the wallet server can be found in [Start a server](start-wallet-server).
 In order to start the wallet server, you'll need to provide _at least_ the path to cardano-node's socket/pipe and a target network. That socket is automatically created when starting a cardano-node and it exists so long as the node remains running.
 
 We also recommend to pass a `--database` option pointing to a directory on the file-system; without this option, the wallet will maintain a state in-memory which will vanish once stopped.

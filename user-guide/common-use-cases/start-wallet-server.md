@@ -26,9 +26,8 @@ Here we are going to start `cardano-wallet` in full node mode, meaning that we n
 
 #### Start `cardano-wallet` in full node mode
 
-```admonish info
-Configuration files for all Cardano networks can be found in [Cardano Book](https://book.world.dev.cardano.org/environments.html).
-```
+> **Note**
+> Configuration files for all Cardano networks can be found in [Cardano Book](https://book.world.dev.cardano.org/environments.html).
 
 1. Start node:
 
