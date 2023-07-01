@@ -2,8 +2,8 @@
 
 ## Pre-requisites
 
-- [how to start a server](start-wallet-server
-- [how to create a wallet](create-a-wallet
+- [how to start a server](start-wallet-server)
+- [how to create a wallet](create-a-wallet)
 - In order to be able to send transactions, our wallet must have funds. In case of `preview` and `preprod` [testnets](https://testnets.cardano.org/en/testnets/cardano/overview/) we can request tADA from the [faucet](https://testnets.cardano.org/en/testnets/cardano/tools/faucet/).
 
 ## Old transaction workflow
