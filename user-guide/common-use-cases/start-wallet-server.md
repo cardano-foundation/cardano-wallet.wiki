@@ -64,13 +64,13 @@ In case of `mainnet` we simply replace `--testnet byron-genesis.json` with optio
 
 ```admonish note
 We use different URLs for mainnet and test networks with the `--token-metadata-server` option. These URLs point to [Cardano Token Registry](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry) servers. See
-[assets](assets.md)
+[assets](assets)
 for more information.
 ```
 
 That's it! We can basically start managing our wallets from this point onwards. See
-[how-to-create-a-wallet](../common-use-cases/create-a-wallet.md)
-and [how-to-manage-wallets](../common-use-cases/how-to-manage-wallets.md)
+[how-to-create-a-wallet](create-a-wallet)
+and [how-to-manage-wallets](how-to-manage-wallets)
 
 However, in order to be able to make transactions, we still need to wait until `cardano-node` is synced fully with the Cardano blockchain. In case of `mainnet` it may take several hours, in case of `testnet` a bit less.
 
