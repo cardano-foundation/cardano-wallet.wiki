@@ -1,11 +1,11 @@
 # Master Key Generation
 
 _Master key generation_ is the process by which the wallet turns a
-[recovery-phrases](recovery-phrases.md#seeds--entropy)
+[recovery-phrases](recovery-phrases#seeds--entropy)
 (_entropy_) into
 a secure cryptographic key. Child keys can be derived from a master key to produce
 a derivation tree structure as outlined in
-[hierarchical-deterministic-wallets](hierarchical-deterministic-wallets.md).
+[hierarchical-deterministic-wallets](hierarchical-deterministic-wallets).
 
 In Cardano, the master key generation algorithm is different depending on which style of wallet
 one is considering. In each case however, the generation is a function from an initial
@@ -30,11 +30,11 @@ seed to an extended private key (_XPrv_) composed of:
 Throughout the years, Cardano has been using different styles of HD wallets.
 We categorize these wallets in the following terms:
 
-Wallet Style | Compatible Products
----          | ---
-Byron        | Daedalus, Yoroi
-Icarus       | Yoroi, Trezor
-Ledger       | Ledger
+| Wallet Style | Compatible Products |
+| ------------ | ------------------- |
+| Byron        | Daedalus, Yoroi     |
+| Icarus       | Yoroi, Trezor       |
+| Ledger       | Ledger              |
 
 Each wallet is based on Ed25519 elliptic curves though differs in subtle ways
 highlighted in the next sections.

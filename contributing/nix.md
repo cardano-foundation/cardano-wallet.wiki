@@ -19,13 +19,13 @@ The minimum required version of Nix is 2.5.
 
 To improve build speed, it is **highly recommended** (but not mandatory) to configure the **binary cache maintained by IOG**.
 
-See [iohk-nix/docs/nix.md](https://github.com/input-output-hk/iohk-nix/blob/8b1d65ba294708b12d7b15103ac35431d9b60819/docs/nix.md) or [cardano-node/doc/getting-started/building-the-node-using-nix.md](https://github.com/input-output-hk/cardano-node/blob/468f52e5a6a2f18a2a89218a849d702481819f0b/doc/getting-started/building-the-node-using-nix.md#building-under-nix)
+See [iohk-nix/docs/nix.md](https://github.com/input-output-hk/iohk-nix/blob/8b1d65ba294708b12d7b15103ac35431d9b60819/docs/nix.md) or [cardano-node/doc/getting-started/building-the-node-using-nix.md](https://github.com/input-output-hk/cardano-node/blob/468f52e5a6a2f18a2a89218a849d702481819f0b/doc/getting-started/building-the-node-using-nix#building-under-nix)
 for instructions on how to configure the IOG binary cache on your system.
 
 ## Building with Nix
 
 See the
-[Building](../developer-guide/building.md#nix)
+[Building](building#nix)
 page.
 
 ## Reproducible Development Environment
@@ -35,7 +35,7 @@ necessary compilers, libraries, and development tools.
 
 This uses the `devShell` attribute of [`flake.nix`][flake.nix].
 
-Full instructions are on the [Building](../developer-guide/building.md#nix)
+Full instructions are on the [Building](building#nix)
 page.
 
 [nix-develop]: https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-develop.html

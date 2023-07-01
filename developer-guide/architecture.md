@@ -37,7 +37,7 @@ flowchart TB;
 
 This is how the software components fit together in the [Daedalus](#daedalus) scenario.
 
-See also: [Adrestia Architecture](adrestia-architecture.md).
+See also: [Adrestia Architecture](adrestia-architecture).
 
 ## Node
 

@@ -4,11 +4,11 @@
 
 `cardano-wallet` uses the following Haskell build tool versions.
 
-|                               | **Supported version** | **Dependency?** |
-| ----------------------------- | --------------------- | --------------- |
-| [ghc][]                       | == 9.2.8              | Required        |
-| [cabal][]                     | >= 3.4.0.0            | Required        |
-| [Nix](../contributing/nix.md) | >= 2.5.1              | Optional        |
+|            | **Supported version** | **Dependency?** |
+| ---------- | --------------------- | --------------- |
+| [ghc][]    | == 9.2.8              | Required        |
+| [cabal][]  | >= 3.4.0.0            | Required        |
+| [Nix](nix) | >= 2.5.1              | Optional        |
 
 [cabal]: https://www.haskell.org/cabal/download.html
 [ghc]: https://www.haskell.org/downloads/
@@ -86,7 +86,7 @@
 
 ## Nix
 
-Use the [Nix](../contributing/nix.md) build if:
+Use the [Nix](nix) build if:
 
 1. You don't have Haskell development tools installed, but you do have
    Nix installed.
@@ -95,7 +95,7 @@ Use the [Nix](../contributing/nix.md) build if:
 3. You would like to quickly grab a build of another branch from the
    Hydra cache, without needing to build it yourself.
 
-Follow the instructions on the [Nix](../contributing/nix.md)
+Follow the instructions on the [Nix](nix)
 page to install _and configure_ Nix.
 
 ```admonish warning

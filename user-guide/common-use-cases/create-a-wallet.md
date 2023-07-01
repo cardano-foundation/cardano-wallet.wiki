@@ -2,12 +2,12 @@
 
 ## Pre-requisites
 
- - [how to start a server](start-wallet-server.md)
+ - [how to start a server](start-wallet-server
 
 ## Overview
 
-The easiest and most common way of managing your funds on the Cardano blockchain is through a [hierarchical deterministic wallet](../../concepts/hierarchical-deterministic-wallets.md)
-One can create a wallet using one of the following endpoints of [http-api](../http-api.md):
+The easiest and most common way of managing your funds on the Cardano blockchain is through a [hierarchical deterministic wallet](hierarchical-deterministic-wallets
+One can create a wallet using one of the following endpoints of [http-api](http-api:
 
 [ `POST /wallets` ](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/postWallet) - create **Shelley** wallet
 
@@ -40,12 +40,12 @@ There are several Byron wallet types available:
  - trezor
  - ledger
 
-The basic difference between them is that for a `random` wallet user needs to [create addresses](how-to-create-addresses.md#random-wallets-legacy-byron) manually, whereas for sequential wallets like `icarus` , `trezor` and `ledger` addresses are
-[created automatically](how-to-create-addresses.md#sequential-wallets-icarus-shelley--shared) by the wallet.
+The basic difference between them is that for a `random` wallet user needs to [create addresses](how-to-create-addresses#random-wallets-legacy-byron) manually, whereas for sequential wallets like `icarus` , `trezor` and `ledger` addresses are
+[created automatically](how-to-create-addresses#sequential-wallets-icarus-shelley--shared) by the wallet.
 
 > Please note that `random` wallets are considered **deprecated** and should not be used by new applications.
 
-See more on [hierarchical deterministic wallet](../../concepts/hierarchical-deterministic-wallets.md) and [byron-address-format](../../concepts/byron-address-format.md).
+See more on [hierarchical deterministic wallet](hierarchical-deterministic-wallets and [byron-address-format](byron-address-format.
 
 ## Shared wallets
 
@@ -64,4 +64,4 @@ Exemplary request for creating new Shared wallet may look as follows:
     -H "Content-Type: application/json"
 ```
 
-See more elaborate example on [shared wallets](../common-use-cases/shared-wallets.md).
+See more elaborate example on [shared wallets](shared-wallets.

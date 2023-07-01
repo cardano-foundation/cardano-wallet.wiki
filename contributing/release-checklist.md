@@ -90,7 +90,7 @@
     ## push changes to gh-pages after
    ```
 
-- [ ] Make sure the [Command-Line Interface](../user-guide/cli.md) manual is up to date.
+- [ ] Make sure the [Command-Line Interface](cli) manual is up to date.
 
 
 ## Manual ad-hoc verifications

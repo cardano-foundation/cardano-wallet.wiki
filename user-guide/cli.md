@@ -10,7 +10,7 @@ CLI commands allow you to make and track changes while maintaining the wallet AP
 
 ## Pre-Requisites
 
- - [how to start a server](common-use-cases/start-wallet-server.md)
+ - [how to start a server](start-wallet-server)
 
 ## How to Run
 
@@ -112,7 +112,7 @@ Available options:
 #### Minimal Arguments
 
 ```admonish info
-More information on starting the wallet server can be found in [Start a server](common-use-cases/start-wallet-server.md).
+More information on starting the wallet server can be found in [Start a server](start-wallet-server).
 ```
 In order to start the wallet server, you'll need to provide _at least_ the path to cardano-node's socket/pipe and a target network. That socket is automatically created when starting a cardano-node and it exists so long as the node remains running.
 
@@ -327,11 +327,11 @@ Gets a snapshot of the wallet's entire UTxO set, in JSON format.
 
 Each entry in the list contains the following fields:
 
-| Field | Description |
-| -- | -- |
-| `ada` | the actual ada quantity of this UTxO entry |
-| `ada_minimum` | the minimum ada quantity permitted by the protocol |
-| `assets` | quantities of all other assets included in this UTxO entry |
+| Field         | Description                                                |
+| ------------- | ---------------------------------------------------------- |
+| `ada`         | the actual ada quantity of this UTxO entry                 |
+| `ada_minimum` | the minimum ada quantity permitted by the protocol         |
+| `assets`      | quantities of all other assets included in this UTxO entry |
 
 ```json
 {
@@ -422,7 +422,7 @@ Creates and submits a new transaction:
 
 This creates a transaction that sends 22 lovelace to `Ae2tdPwUPEZ...nRtbfw6EHRv1D` and 5 lovelace to `Ae2tdPwUPEZ7...pVwEPhKwseVvf` from wallet with id 2512a00e9653fe49a44a5886202e24d77eeb998f.
 
-For more information about the `--metadata` option, see [TxMetadata](common-use-cases/handle-metadata.md).
+For more information about the `--metadata` option, see [TxMetadata](handle-metadata).
 
 
 ### transaction fees

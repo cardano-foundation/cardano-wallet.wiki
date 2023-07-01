@@ -5,7 +5,7 @@ Docker images are continuously built and deployed on [dockerhub](https://hub.doc
 | Repository                                               |                 Tags                  |      Documentation       |
 | :------------------------------------------------------- | :-----------------------------------: | :----------------------: |
 | [inputoutput/cardano-node][inputoutput-cardano-node]     |  `master`, `MAJ.MIN.PATCH`, `latest`  | [link][doc-cardano-node] |
-| [inputoutput/cardano-wallet][inputoutput-cardano-wallet] | `byron`, `YYYY.MM.DD-byron`, `latest` | [Docker](use-docker.md)  |
+| [inputoutput/cardano-wallet][inputoutput-cardano-wallet] | `byron`, `YYYY.MM.DD-byron`, `latest` | [Docker](use-docker)  |
 
 ## Tag Naming Scheme
 
@@ -50,7 +50,7 @@ To run basic CLI commands, use:
 > docker run --rm inputoutput/cardano-wallet:latest --help
 ```
 
-See [cli](../cli.md)
+See [cli](cli)
  for full documentation of the CLI.
 
 ## Building the Docker image locally

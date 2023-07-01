@@ -11,7 +11,7 @@ The recovery phrase is normally used to encode a wallet's "seed" - a secret rand
 A seed is also called just _entropy[^entropy]_, implying that it is a sequence of bytes which has been generated using high-quality randomness methods.
 
 All keys belonging to a wallet
-[address-derivation](address-derivation.md#address-derivation)
+[address-derivation](address-derivation#address-derivation)
 from the wallet seed.
 
 [^entropy]: See also the definition of "entropy" from
@@ -30,7 +30,7 @@ A checksum is appended to the initial entropy by taking the first $|ent| / 32$ b
 Then, the concatenated result is split into groups of 11 bits, each encoding a number from 0 to 2047 serving as an index into a known dictionary (see below).
 
 | Sentence Length | Entropy Size        | Checksum Size |
-| ------------    | ------------------- | ------        |
+| --------------- | ------------------- | ------------- |
 | 9 words         | 96  bits (12 bytes) | 3 bits        |
 | 12 words        | 128 bits (16 bytes) | 4 bits        |
 | 15 words        | 160 bits (20 bytes) | 5 bits        |

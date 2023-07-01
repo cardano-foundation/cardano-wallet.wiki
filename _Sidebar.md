@@ -37,7 +37,7 @@
     - [Hierarchical Deterministic Wallets](hierarchical-deterministic-wallets)
     - [Transaction Lifecycle](transaction-lifecycle)
     - [UTxO](utxo)
-- 
+- Design
     - [Eras](eras)
     - [Specifying exceptions with Servant and Swagger](specifying-exceptions-with-servant-and-swagger)
     - [Wallet ID](wallet-id)

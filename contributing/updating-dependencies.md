@@ -1,6 +1,6 @@
 # Updating Dependencies
 
-If you use [Nix](nix.md)
+If you use [Nix](nix)
 to manage build and runtime dependencies you can be
 confident that you will always have the correct versions for the
 branch you are on, and that these will be exactly the same as those

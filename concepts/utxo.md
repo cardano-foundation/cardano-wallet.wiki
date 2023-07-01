@@ -100,5 +100,5 @@ pieces of information, for example, a (reference to a) public key.
 
 See:
 
-- [Byron Address Formatt](byron-address-format.md)
+- [Byron Address Format](byron-address-format)
 - [Shelley Address Format](https://github.com/input-output-hk/implementation-decisions/blob/master/text/0001-address.md)

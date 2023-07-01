@@ -23,18 +23,18 @@ The release packages can be downloaded directly from the github servers using a 
 
 ## Docker
 
-See [Docker](installation/use-docker.md).
+See [Docker](use-docker).
 
 ## Nix/NixOS
 
-See [NixOS](installation/use-nixos.md).
+See [NixOS](use-nixos).
 
 ## Compile from source
 
-See [Building](../developer-guide/building.md).
+See [Building](building).
 
 If you feel brave enough and want to compile everything from sources, please refer to
-[Building](../developer-guide/building.md)
+[Building](building)
 , or the equivalent documentation in each source repository (instructions often appear in `README.md`).
 
 As a pre-requisite, you may want to install and configure [Nix](https://nixos.org/) or [cabal](https://www.haskell.org/cabal/), depending on your weapon of choice.

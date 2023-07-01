@@ -7,7 +7,7 @@ The OpenAPI 3.0 (Swagger) specification of cardano-wallet is located at [specifi
 
 To view the file online, use:
 
-- [http-api](../user-guide/http-api.md)
+- [http-api](http-api)
     for the latest released version.
 
 - [ReDoc viewer](https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/input-output-hk/cardano-wallet/master/specifications/api/swagger.yaml) for the `master` branch version.
