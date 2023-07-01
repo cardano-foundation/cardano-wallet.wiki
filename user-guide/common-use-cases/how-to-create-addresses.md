@@ -2,8 +2,8 @@
 
 ## Pre-requisites
 
-* [how to start a server](start-wallet-server.md)
-* [how to create a wallet](create-a-wallet.md)
+* [how to start a server](start-wallet-server)
+* [how to create a wallet](create-a-wallet)
 
 ## Overview
 
