@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/archives/jormungandr/cardano-wallet-jormungandr-manual
+https://cardano-foundation.github.io/cardano-wallet/archives/jormungandr/cardano-wallet-jormungandr-manual

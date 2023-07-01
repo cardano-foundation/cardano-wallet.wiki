@@ -1,1 +1,1 @@
-[Release-Checklist template](https://github.com/input-output-hk/cardano-wallet/wiki/Release-Checklist)
+[Release-Checklist template](https://github.com/cardano-foundation/cardano-wallet/wiki/Release-Checklist)

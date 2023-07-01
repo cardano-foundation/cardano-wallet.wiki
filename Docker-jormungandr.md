@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/archives/jormungandr/Docker-jormungandr
+https://cardano-foundation.github.io/cardano-wallet/archives/jormungandr/Docker-jormungandr

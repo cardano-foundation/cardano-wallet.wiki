@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/user-guide/faq
+https://cardano-foundation.github.io/cardano-wallet/user-guide/faq

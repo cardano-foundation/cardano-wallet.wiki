@@ -1,12 +1,12 @@
-- [ ] Make a copy of this `Release Checklist Template` document as a new page on cardano-wallet's wiki called `Release vYYYY-MM-DD`. Follow all the next steps using that newly created document as a "status tracker". 
+- [ ] Make a copy of this `Release Checklist Template` document as a new page on cardano-wallet's wiki called `Release vYYYY-MM-DD`. Follow all the next steps using that newly created document as a "status tracker".
 
-## Check additional automated tests 
-- [ ] Verify that the latest E2E tests are fine (See "E2E *" workflows on https://github.com/input-output-hk/cardano-wallet/actions).
-- [ ] Verify latest [buildkite nightly](https://buildkite.com/input-output-hk/cardano-wallet-nightly) and make sure the results are fine. [Benchmark charts](http://ec2-44-197-192-237.compute-1.amazonaws.com:5555) may be helpful in analysis.
+## Check additional automated tests
+- [ ] Verify that the latest E2E tests are fine (See "E2E *" workflows on https://github.com/cardano-foundation/cardano-wallet/actions).
+- [ ] Verify latest [buildkite nightly](https://buildkite.com/cardano-foundation/cardano-wallet-nightly) and make sure the results are fine. [Benchmark charts](http://ec2-44-197-192-237.compute-1.amazonaws.com:5555) may be helpful in analysis.
 
 ## Prepare the release
 - [ ] Make sure `cardano-wallet` points to correct revisions of
-  dependent low-level libs in [`cabal.project`](https://github.com/input-output-hk/cardano-wallet/blob/master/cabal.project). Use `cardano-node` as guidance.
+  dependent low-level libs in [`cabal.project`](https://github.com/cardano-foundation/cardano-wallet/blob/master/cabal.project). Use `cardano-node` as guidance.
 
   - [ ] Verify that target repositories point to appopriate revisions for `persistent`, `cardano-addresses`, `bech32`, ...)
 
@@ -68,16 +68,16 @@ $ git push origin vYYYY-MM-DD
 ## Create the release notes
 
 - [ ] Write release notes in the
-  [release page](https://github.com/input-output-hk/cardano-wallet/releases)
+  [release page](https://github.com/cardano-foundation/cardano-wallet/releases)
   based on [Next Release Notes](https://docs.google.com/document/d/1jMHvrtZ36_diLzPsAPzu88YvrX8z9YthZ7Xw_-7nanE/edit#heading=h.1ulc1nu4qh1i)
 
 
 ## Verify release artifacts
 
 - [ ] Verify that the documentations have been correctly exported on
-  [gh-pages](https://github.com/input-output-hk/cardano-wallet/tree/gh-pages)
+  [gh-pages](https://github.com/cardano-foundation/cardano-wallet/tree/gh-pages)
 
-  - [ ] Make a commit with redirects to the documentation for the release like [this one](https://github.com/input-output-hk/cardano-wallet/commit/3abd8d3fe86bcf279d91d5745b7360892fad1cd4).
+  - [ ] Make a commit with redirects to the documentation for the release like [this one](https://github.com/cardano-foundation/cardano-wallet/commit/3abd8d3fe86bcf279d91d5745b7360892fad1cd4).
    ```
     git checkout gh-pages
     git pull origin gh-pages
@@ -86,14 +86,14 @@ $ git push origin vYYYY-MM-DD
     ## push changes to gh-pages after
    ```
 
-- [ ] Make sure the [Command-Line Interface](https://github.com/input-output-hk/cardano-wallet/wiki/Wallet-command-line-interface) manual is up to date.
+- [ ] Make sure the [Command-Line Interface](https://github.com/cardano-foundation/cardano-wallet/wiki/Wallet-command-line-interface) manual is up to date.
 
 
 ## Manual ad-hoc verifications
 
-- [ ] Execute all [manual scenarios](https://github.com/input-output-hk/cardano-wallet/tree/master/test/manual) on the binaries to be released.
+- [ ] Execute all [manual scenarios](https://github.com/cardano-foundation/cardano-wallet/tree/master/test/manual) on the binaries to be released.
 
-- [ ] Verify that sensitive fields listed in [Cardano/Wallet/Api/Server](https://github.com/input-output-hk/cardano-wallet/blob/master/lib/wallet/api/http/Cardano/Wallet/Api/Http/Shelley/Server.hs#L695) are still accurate and aren't missing any new ones.
+- [ ] Verify that sensitive fields listed in [Cardano/Wallet/Api/Server](https://github.com/cardano-foundation/cardano-wallet/blob/master/lib/wallet/api/http/Cardano/Wallet/Api/Http/Shelley/Server.hs#L695) are still accurate and aren't missing any new ones.
   ```
   sensitive =
       [ "passphrase"
@@ -108,4 +108,4 @@ $ git push origin vYYYY-MM-DD
 
 - [ ] Once everyone has signed off (i.e. Tech lead, QA & Release manager), publish the release draft.
 
-- [ ] If there are any changes to the release checklist update the [Release Checklist template](https://github.com/input-output-hk/cardano-wallet/wiki/Release-Checklist).
+- [ ] If there are any changes to the release checklist update the [Release Checklist template](https://github.com/cardano-foundation/cardano-wallet/wiki/Release-Checklist).

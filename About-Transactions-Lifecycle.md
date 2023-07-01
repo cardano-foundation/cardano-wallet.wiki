@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/concepts/transaction-lifecycle
+https://cardano-foundation.github.io/cardano-wallet/concepts/transaction-lifecycle

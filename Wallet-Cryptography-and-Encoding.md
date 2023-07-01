@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/concepts/cryptography-and-encoding
+https://cardano-foundation.github.io/cardano-wallet/concepts/cryptography-and-encoding

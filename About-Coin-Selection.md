@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/concepts/coin-selection
+https://cardano-foundation.github.io/cardano-wallet/concepts/coin-selection

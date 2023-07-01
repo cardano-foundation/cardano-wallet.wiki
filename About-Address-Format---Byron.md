@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/concepts/byron-address-format
+https://cardano-foundation.github.io/cardano-wallet/concepts/byron-address-format

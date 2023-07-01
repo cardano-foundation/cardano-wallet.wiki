@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/contributing/Testing
+https://cardano-foundation.github.io/cardano-wallet/contributing/Testing

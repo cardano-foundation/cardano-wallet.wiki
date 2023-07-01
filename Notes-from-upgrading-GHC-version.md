@@ -1,1 +1,1 @@
-https://input-output-hk.github.io/cardano-wallet/contributing/Notes-from-upgrading-GHC-version
+https://cardano-foundation.github.io/cardano-wallet/contributing/Notes-from-upgrading-GHC-version
