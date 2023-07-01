@@ -30,7 +30,7 @@ where keys live at each node and leaf such that an entire sub-tree can
 be recovered from only a parent key (and seemingly, the whole tree can
 be recovered from the root master key).
 
-[BIP32-Ed25519: Hierarchical Deterministic Keys over a Non-linear Keyspace](Ed25519_BIP.pdf).
+[BIP32-Ed25519: Hierarchical Deterministic Keys over a Non-linear Keyspace](https://github.com/cardano-foundation/cardano-wallet/blob/master/docs/site/src/concepts/Ed25519_BIP.pdf).
 For deriving new keys from parent keys, we use the same approach as defined in
 
 We note \\(CKD_{priv}\\) the derivation of a private child key from a parent private key such that:
