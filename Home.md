@@ -1,15 +1,10 @@
-# Cardano Wallet Wiki
+# Cardano Wallet
 
-:information_source: You can find the wallet documentation at [Cardano Wallet Docs](https://cardano-foundation.github.io/cardano-wallet)
+Cardano Wallet helps you manage your Ada. You can use it to send and receive payments on the [Cardano][] blockchain.
 
-## Wiki versus Documentation
+This project provides an HTTP Application Programming Interface (API) and command-line interface (CLI) for working with your wallet.
 
-The linked documentation is generated from the `master` branch of the
-repository from the [markdown docs](https://github.com/cardano-foundation/cardano-wallet/tree/master/docs/site/src), and it is automatically published on the `gh-pages` branch.
+It can be used as a component of a frontend such as [Daedalus][], which provides a friendly user interface for wallets. Most users who would like to use Cardano should start with Daedalus.
 
-This wiki is only used to keep track of the release process.
-
-## Release process checklists
-
-- [Release-v2023-04-14.md](Release-v2023-04-14.md)
-- [Release-v2022-12-14.md](Release-v2022-12-14.md)
+[Cardano]: https://www.cardano.org/
+[Daedalus]: https://daedaluswallet.io/
