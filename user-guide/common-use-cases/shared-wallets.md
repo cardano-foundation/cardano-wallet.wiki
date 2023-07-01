@@ -14,9 +14,8 @@ This guide shows you how to create a shared wallet and make a shared transaction
     }
 ```
 
-```admonish note
-The script templates use Cardano [simple scripts](https://github.com/input-output-hk/cardano-node/blob/master/doc/reference/simple-scripts.md) therefore one can build more sophisticated templates to guard their shared wallet spending or delegation operations. Below are some examples of possible templates. You can also explore [`POST /shared-wallets`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/postSharedWallet) swagger specification for more details.
-```
+> **Note**
+> The script templates use Cardano [simple scripts](https://github.com/input-output-hk/cardano-node/blob/master/doc/reference/simple-scripts.md) therefore one can build more sophisticated templates to guard their shared wallet spending or delegation operations. Below are some examples of possible templates. You can also explore [`POST /shared-wallets`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/postSharedWallet) swagger specification for more details.
 
 ### Template examples
 
@@ -398,9 +397,8 @@ We will be using the following shared wallet transaction endpoints:
  - [`POST /shared-wallets/{walletId}/transactions-sign`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/signSharedTransaction)
  - [`POST /shared-wallets/{walletId}/transactions-submit`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/submitSharedTransaction)
 
-```admonish note
-At any point during the process of constructing and signing a transaction, both "`Cosigner#0`" and "`Cosigner#1`" may decode the transaction from its CBOR representation using the [`POST /shared-wallets/{walletId}/transactions-decode`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/decodeSharedTransaction) endpoint. Decoding the transaction makes it possible to see all details associated with the transaction, such as its `inputs`, `outputs`, `fees`, `deposits`, `metadata`, or `witness_count`.
-```
+> **Note**
+> At any point during the process of constructing and signing a transaction, both "`Cosigner#0`" and "`Cosigner#1`" may decode the transaction from its CBOR representation using the [`POST /shared-wallets/{walletId}/transactions-decode`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/decodeSharedTransaction) endpoint. Decoding the transaction makes it possible to see all details associated with the transaction, such as its `inputs`, `outputs`, `fees`, `deposits`, `metadata`, or `witness_count`.
 
 #### `Cosigner#0`
 

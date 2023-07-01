@@ -40,9 +40,8 @@ Here is very basic example sending out 10₳ and 1 `asset` from the wallet:
 ```
 2. Sign.
 
-```admonish note
-The response from **construct** will give us information like `fee` or `coin selection` details. It also returns a CBOR-encoded `transaction` represented in base64 encoding. This is what we need to feed into **sign**'s payload.
-```
+> **Note**
+> The response from **construct** will give us information like `fee` or `coin selection` details. It also returns a CBOR-encoded `transaction` represented in base64 encoding. This is what we need to feed into **sign**'s payload.
 
 ```
 > curl -X POST http://localhost:8090/v2/wallets/1b0aa24994b4181e79116c131510f2abf6cdaa4f/transactions-sign \
@@ -52,9 +51,8 @@ The response from **construct** will give us information like `fee` or `coin sel
 ```
 3. Submit.
 
-```admonish note
-   Again, we are feeding **submit**'s payload with CBOR-encoded `transaction` returned by **sign** request.
-```
+> **Note**
+> Again, we are feeding **submit**'s payload with CBOR-encoded `transaction` returned by **sign** request.
 
 ```
 > curl -X POST http://localhost:8090/v2/wallets/1b0aa24994b4181e79116c131510f2abf6cdaa4f/transactions-submit \

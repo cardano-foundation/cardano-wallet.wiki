@@ -3,8 +3,8 @@
 ## Pre-requisites
 
 
-- [how to start a server](start-wallet-server.md)
-- [how to create a wallet](create-a-wallet.md)
+- [how to start a server](start-wallet-server
+- [how to create a wallet](create-a-wallet
 - In order to be able to send transactions, our wallet must have funds. In case of `preview` and `preprod` [testnets](https://testnets.cardano.org/en/testnets/cardano/overview/) we can request tADA from the [faucet](https://testnets.cardano.org/en/testnets/cardano/tools/faucet/).
 
 ## Overview
@@ -27,7 +27,7 @@ Before joining any stake pool we can first list all available stake pools that a
 
 Once we select a stake pool we can "join" it. This operation will "virtually" add our wallet balance to the stake of this particular stake pool. Joining a pool for the first time will incur `fee` and `deposit` required for registering our stake key on the blockchain. This deposit will be returned to us if we quit stake pool all together.
 
-```admonish note
+> **Note**
 The amount of the deposit is controlled by Cardano network parameter. It is currently 2₳ on `mainnet` and `testnet`. Deposit is taken only once, when joining stake pool for the first time. Rejoining another stake pool does not incur another deposit.
 ```
 
@@ -49,11 +49,11 @@ Exemplary construct delegation request may look as follows:
 -H "Content-Type: application/json"
 ```
 
-Refer to [how-to-make-a-transaction](how-to-make-a-transaction.md)
+Refer to [how-to-make-a-transaction](how-to-make-a-transaction
 for details on signing and submitting it to the network.
 
-```admonish note
-Information about `deposit_taken` and `deposit_returned` is available in the wallet transaction history. Refer to [how-to-make-a-transaction](how-to-make-a-transaction.md)
+> **Note**
+Information about `deposit_taken` and `deposit_returned` is available in the wallet transaction history. Refer to [how-to-make-a-transaction](how-to-make-a-transaction
 ```
 
 ## Joining another stake pool
@@ -107,8 +107,8 @@ or withdraw rewards while doing any other transaction:
 
 As a result, after we sign and submit such transaction, the rewards will be added to our available balance (or just spend in case the amount of the transaction we're doing is bigger than our available balance and rewards are enough to compensate).
 
-```admonish note
-Information about `withdrawals` is also available in the wallet transaction history. Refer to [how-to-make-a-transaction](how-to-make-a-transaction.md)
+> **Note**
+Information about `withdrawals` is also available in the wallet transaction history. Refer to [how-to-make-a-transaction](how-to-make-a-transaction
 ```
 
 ## Quitting stake pool
@@ -119,7 +119,7 @@ Quitting can be done in old transaction workflow:
 
  - [`DELETE /stake-pools/*/wallets/{walletId}`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/quitStakePool)
 
-```admonish note
+> **Note**
 All rewards will be withdrawn automatically upon quitting a stake pool.
 ```
 
@@ -144,8 +144,8 @@ Quitting and withdrawing rewards in the same transaction. It should be noted tha
 
 After constructing a transaction that undelegates from a stake pool, I should receive a CBOR-encoded `transaction`, `fee`, and `coin_selection` in the response.
 I can now **sign** and **submit** such a transaction just like in
-[how-to-make-a-transaction](how-to-make-a-transaction.md).
+[how-to-make-a-transaction](how-to-make-a-transaction.
 
-```admonish note
+> **Note**
 All rewards will be withdrawn only if you add {"withdrawal":"self"} to the payload. You can achieve this with a single transaction, as shown above.
 ```

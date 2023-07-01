@@ -26,10 +26,8 @@ To enable monitoring one can simply set environment variables with `cardano-wall
     --database ./wallet-db
 ```
 
-```admonish Note
-In order to see EKG `GC and memory statistics` start wallet with
-`cardano-wallet +RTS -T -RTS <other-args>`
-```
+> **Note**
+> In order to see EKG `GC and memory statistics` start wallet with `cardano-wallet +RTS -T -RTS <other-args>`
 
 Following the example above metrics would be available in `localhost` under corresponding ports:
  - EKG: http://localhost:8070

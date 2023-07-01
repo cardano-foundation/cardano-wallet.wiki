@@ -2,8 +2,8 @@
 
 ## Pre-requisites
 
-* [how to start a server](start-wallet-server.md)
-* [how to create a wallet](create-a-wallet.md)
+* [how to start a server](start-wallet-server
+* [how to create a wallet](create-a-wallet
 * In order to be able to send transactions, our wallet must have funds. In case of `preview` and `preprod` [testnets](https://testnets.cardano.org/en/testnets/cardano/overview/) we can request tADA from the [faucet](https://testnets.cardano.org/en/testnets/cardano/tools/faucet/).
 
 ## Overview
@@ -206,7 +206,7 @@ cosigner#0
 }
 ```
 
-```admonish note
+> **Note**
 `cosigner#0` stands for our wallet's policy key. In case of Shelley wallet we have only one. In the future, in the Shared wallets, we'll be able to construct a minting/burning script with many policy keys shared between different users and they will be identified as `cosigner#1` , `cosigner#2` ...
 ```
 
@@ -294,7 +294,7 @@ Let's now [ `POST /wallets/{walletId}/transactions-construct` ](https://cardano-
 
 That's it! I should now receive CBOR-encoded `transaction` , `fee` and `coin_selection` details in response.
 I can now **sign** and **submit** such a transaction just like in
-[how-to-make-a-transaction](how-to-make-a-transaction.md).
+[how-to-make-a-transaction](how-to-make-a-transaction.
 After the transaction has been submitted, your freshly-minted NFT should appear in your wallet balance!
 
 ### Burning an NFT
@@ -322,7 +322,7 @@ We can easily **construct** burning transaction with [ `POST /wallets/{walletId}
 ```
 
 That's it. I can now **sign** and **submit** such transaction just like in
-[how-to-make-a-transaction](how-to-make-a-transaction.md) and as a result my NFT will just disappear.
+[how-to-make-a-transaction](how-to-make-a-transaction and as a result my NFT will just disappear.
 
 ## Sending assets in a transaction
 
@@ -384,4 +384,4 @@ First I need to **construct** it as follows:
 ```
 
 I should receive CBOR-encoded `transaction` , `fee` and `coin_selection` details in response.
-I can now **sign** and **submit** such a transaction just like in [how-to-make-a-transaction](how-to-make-a-transaction.md).
+I can now **sign** and **submit** such a transaction just like in [how-to-make-a-transaction](how-to-make-a-transaction.

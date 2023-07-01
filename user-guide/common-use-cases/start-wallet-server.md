@@ -8,15 +8,15 @@ The easiest and most common way of managing your funds on the Cardano blockchain
 
 Here we are going to start `cardano-wallet` in full node mode, meaning that we need to have also `cardano-node` running on the same machine. We can get binaries of `cardano-wallet` and compatible version of `cardano-node` from [cardano wallet release page](https://github.com/cardano-foundation/cardano-wallet/releases). `Cardano-wallet` archives published for each release, besides `cardano-wallet` itself, include all the relevant tools like `cardano-node` , `cardano-cli` , `cardano-addresses` or `bech32` .
 
-```admonish note
-Alternatively one can use handy [docker-compose](https://github.com/cardano-foundation/cardano-wallet#getting-started) to start wallet and the node on different networks:
+> **Note**
+> Alternatively one can use handy [docker-compose](https://github.com/cardano-foundation/cardano-wallet#getting-started) to start wallet and the node on different networks:
 
- `> NETWORK=mainnet docker-compose up`
+> `> NETWORK=mainnet docker-compose up`
 
- `> NETWORK=preprod docker-compose up`
+> `> NETWORK=preprod docker-compose up`
 
- `> NETWORK=preview docker-compose up`
-```
+> `> NETWORK=preview docker-compose up`
+
 
 #### Pre-requisites
 
@@ -62,11 +62,8 @@ In case of `mainnet` we simply replace `--testnet byron-genesis.json` with optio
   --token-metadata-server https://tokens.cardano.org
 ```
 
-```admonish note
-We use different URLs for mainnet and test networks with the `--token-metadata-server` option. These URLs point to [Cardano Token Registry](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry) servers. See
-[assets](assets)
-for more information.
-```
+> **Note**
+> We use different URLs for mainnet and test networks with the `--token-metadata-server` option. These URLs point to [Cardano Token Registry](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry) servers. See [assets](assets) for more information.
 
 That's it! We can basically start managing our wallets from this point onwards. See
 [how-to-create-a-wallet](create-a-wallet)
