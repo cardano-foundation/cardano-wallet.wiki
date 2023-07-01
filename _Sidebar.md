@@ -1,4 +1,4 @@
-- [Introduction](/)
+- [Introduction](Home)
 - User Manual
     - How to
         - [Start a server](start-wallet-server)
