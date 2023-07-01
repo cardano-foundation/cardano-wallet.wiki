@@ -291,7 +291,7 @@ Let's now [ `POST /wallets/{walletId}/transactions-construct` ](https://cardano-
 
 That's it! I should now receive CBOR-encoded `transaction` , `fee` and `coin_selection` details in response.
 I can now **sign** and **submit** such a transaction just like in
-[how-to-make-a-transaction](how-to-make-a-transaction.
+[how-to-make-a-transaction](how-to-make-a-transaction).
 After the transaction has been submitted, your freshly-minted NFT should appear in your wallet balance!
 
 ### Burning an NFT
@@ -319,7 +319,7 @@ We can easily **construct** burning transaction with [ `POST /wallets/{walletId}
 ```
 
 That's it. I can now **sign** and **submit** such transaction just like in
-[how-to-make-a-transaction](how-to-make-a-transaction and as a result my NFT will just disappear.
+[how-to-make-a-transaction](how-to-make-a-transaction) and as a result my NFT will just disappear.
 
 ## Sending assets in a transaction
 
@@ -381,4 +381,4 @@ First I need to **construct** it as follows:
 ```
 
 I should receive CBOR-encoded `transaction` , `fee` and `coin_selection` details in response.
-I can now **sign** and **submit** such a transaction just like in [how-to-make-a-transaction](how-to-make-a-transaction.
+I can now **sign** and **submit** such a transaction just like in [how-to-make-a-transaction](how-to-make-a-transaction).

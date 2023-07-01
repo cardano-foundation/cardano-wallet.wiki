@@ -144,7 +144,7 @@ Quitting and withdrawing rewards in the same transaction. It should be noted tha
 
 After constructing a transaction that undelegates from a stake pool, I should receive a CBOR-encoded `transaction`, `fee`, and `coin_selection` in the response.
 I can now **sign** and **submit** such a transaction just like in
-[how-to-make-a-transaction](how-to-make-a-transaction.
+[how-to-make-a-transaction](how-to-make-a-transaction).
 
 > **Note**
 All rewards will be withdrawn only if you add {"withdrawal":"self"} to the payload. You can achieve this with a single transaction, as shown above.

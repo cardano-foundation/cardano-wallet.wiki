@@ -7,7 +7,7 @@
 ## Overview
 
 The easiest and most common way of managing your funds on the Cardano blockchain is through a [hierarchical deterministic wallet](hierarchical-deterministic-wallets
-One can create a wallet using one of the following endpoints of [http-api](http-api:
+One can create a wallet using one of the following endpoints of [http-api](http-api):
 
 [ `POST /wallets` ](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/postWallet) - create **Shelley** wallet
 
@@ -45,7 +45,7 @@ The basic difference between them is that for a `random` wallet user needs to [c
 
 > Please note that `random` wallets are considered **deprecated** and should not be used by new applications.
 
-See more on [hierarchical deterministic wallet](hierarchical-deterministic-wallets and [byron-address-format](byron-address-format.
+See more on [hierarchical deterministic wallet](hierarchical-deterministic-wallets) and [byron-address-format](byron-address-format).
 
 ## Shared wallets
 
@@ -64,4 +64,4 @@ Exemplary request for creating new Shared wallet may look as follows:
     -H "Content-Type: application/json"
 ```
 
-See more elaborate example on [shared wallets](shared-wallets.
+See more elaborate example on [shared wallets](shared-wallets).

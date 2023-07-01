@@ -175,7 +175,7 @@ console.log(JSON.stringify(txMetadata));
 ## CLI
 
 Metadata can be provided when creating transactions through the
-[cli](cli.
+[cli](cli).
 
 The JSON is provided directly as a command-line argument.
  - On Linux/MacOS JSON metadata can be put inside single quotes:
