@@ -99,7 +99,7 @@ Which returns a list of all transactions for this particular wallet. Optional ra
  - [`DELETE /byron-wallets/{walletId}/transactions/{transactionId}`](https://cardano-foundation.github.io/cardano-wallet/api/edge/#operation/deleteByronTransaction)  - transactions from **Byron** wallet
 
 For more information about transactions lifecycle, have a look at
-[transaction lifecycle](transaction-lifecycle.
+[transaction lifecycle](transaction-lifecycle).
 
 
 
