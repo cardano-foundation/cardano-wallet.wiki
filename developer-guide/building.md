@@ -23,11 +23,11 @@
    > cabal update
    ```
 
-   ```admonish warning
-   Don't skip this, otherwise there may be
+   > **Warning**
+   > Don't skip this, otherwise there may be
    warnings from Cabal about index states, or some packages will
    fail to build.
-   ```
+
 
 2. Build the project packages:
 
@@ -98,10 +98,9 @@ Use the [Nix](nix) build if:
 Follow the instructions on the [Nix](nix)
 page to install _and configure_ Nix.
 
-```admonish warning
-As of 2022-12, the following information is out of date
-as https://hydra.iohk.io/ has been decomissioned.
-```
+> **Warning**
+> As of 2022-12, the following information is out of date as https://hydra.iohk.io/ has been decomissioned.
+
 
 **Note**: It must be stressed that, if you see GHC being built by Nix,
 then you don't have the IOHK Hydra binary cache configured correctly.

@@ -40,9 +40,8 @@ Each sub-command will also provide some additional help when passed `--help`. Fo
 > cardano-wallet --help
 ```
 
-```admonish warning
-The CLI commands for `wallet`, `transaction` and `address` only output valid JSON on `stdout`. So you may redirect the output to a file with `>` or pipe it into utility software like `jq`!
-```
+> **Warning**
+> The CLI commands for `wallet`, `transaction` and `address` only output valid JSON on `stdout`. So you may redirect the output to a file with `>` or pipe it into utility software like `jq`!
 
 ### serve
 
@@ -589,7 +588,7 @@ Ok.
 }
 ```
 
-```admonish warning
+> **Warning**
 At this stage the command is not supported on Windows platform. Invoked on Windows will return `status: unavailable` in the response message.
 ```
 

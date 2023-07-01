@@ -2,8 +2,8 @@
 
 ## Pre-requisites
 
-- [how to start a server](start-wallet-server.md)
-- [how to create a wallet](create-a-wallet.md)
+- [how to start a server](start-wallet-server
+- [how to create a wallet](create-a-wallet
 - In order to be able to send transactions, our wallet must have funds. In case of `preview` and `preprod` [testnets](https://testnets.cardano.org/en/testnets/cardano/overview/) we can request tADA from the [faucet](https://testnets.cardano.org/en/testnets/cardano/tools/faucet/).
 
 ## Transaction Metadata
@@ -14,7 +14,7 @@ The metadata hash is part of the transaction body, so is covered by all transact
 
 The cardano-wallet API server uses a JSON representation of transaction metadata, isomorphic to the binary encoding on chain.
 
-```admonish warning
+> **Warning**
 Please note that metadata provided in a transaction will be stored on the blockchain forever. Make sure not to include any sensitive data, in particular personally identifiable information (PII).
 ```
 
@@ -175,7 +175,7 @@ console.log(JSON.stringify(txMetadata));
 ## CLI
 
 Metadata can be provided when creating transactions through the
-[cli](../cli.md).
+[cli](cli.
 
 The JSON is provided directly as a command-line argument.
  - On Linux/MacOS JSON metadata can be put inside single quotes:

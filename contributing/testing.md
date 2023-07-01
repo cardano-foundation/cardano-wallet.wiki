@@ -219,11 +219,9 @@ $ cabal bench cardano-wallet:db
 
 #### Test
 
-```admonish warning
- Restoration benchmarks will catch up with the chain before running which can
- take quite a long time in the case of `mainnet`. For a better experience, make
- sure your system isn't too far behind the tip before running.
-```
+> **Warning**
+> Restoration benchmarks will catch up with the chain before running which can take quite a long time in the case of `mainnet`. For a better experience, make sure your system isn't too far behind the tip before running.
+
 
 ```
 $ cabal bench cardano-wallet:restore

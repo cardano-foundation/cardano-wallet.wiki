@@ -40,15 +40,10 @@
   This will bump the version in `.cabal` and `.nix` files, and the
   swagger spec files, and generate release notes.
 
-  ```admonish
-   If you get GitHub API rate limit errors, you can
-   set the `GITHUB_API_TOKEN` environment variable. To create a
-   _personal access token_, go to your
-   [Github Settings](https://github.com/settings/tokens).
-   No scope is required for this token, only public access (as it
-   is simply used to read publicly available data from the Github
-   API).
-  ```
+   > **Warning**
+   > If you get GitHub API rate limit errors, you can set the `GITHUB_API_TOKEN` environment variable. To create a _personal access token_, go to your [Github Settings](https://github.com/settings/tokens).
+   > No scope is required for this token, only public access (as it is simply used to read publicly available data from the Github API).
+
 
 - [ ] Verify that the script modified the compatibility matrix in README.md correctly.
 

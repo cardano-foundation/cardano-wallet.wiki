@@ -10,9 +10,8 @@ CARDANO_WALLET_EKG_HOST
 CARDANO_WALLET_PROMETHEUS_HOST
 ```
 
-```admonish warning
-Monitoring is disabled by default. It is enabled by setting `CARDANO_WALLET_EKG_PORT` and/or `CARDANO_WALLET_PROMETHEUS_PORT` respectively.
-```
+> **Warning**
+> Monitoring is disabled by default. It is enabled by setting `CARDANO_WALLET_EKG_PORT` and/or `CARDANO_WALLET_PROMETHEUS_PORT` respectively.
 
 ### Enabling monitoring
 
