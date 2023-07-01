@@ -5,9 +5,9 @@
 ## Wiki vs Documentation
 
 At the moment, the documentation is generated from the `master` branch of the
-repository and is automatically published on the `gh-pages` branch.
+repository from the [markdown docs](https://github.com/cardano-foundation/cardano-wallet/tree/master/docs/site/src) and is automatically published on the `gh-pages` branch.
 
-The wiki is only used to keep track of the release process.
+This wiki is only used to keep track of the release process.
 
 ## Release process checklists
 
