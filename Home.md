@@ -11,5 +11,6 @@ This wiki is only used to keep track of the release process.
 
 ## Release process checklists
 
+- [Release-v2023-07-18.md](Release-v2023-07-18.md)
 - [Release-v2023-04-14.md](Release-v2023-04-14.md)
 - [Release-v2022-12-14.md](Release-v2022-12-14.md)
