@@ -118,6 +118,61 @@ Issue: [#5108][i5108], [#5111][i5111]
 - Added sequential integration test mode using `-j 1` flag
 - Migrated local cluster tests to GitHub Actions
 
+## Sunday 9th
+
+### Buildkite to GitHub Actions migration complete (PV)
+
+- Merged [ci: migrate all CI from Buildkite to GitHub Actions #5105][5105]
+  - Migrated all Linux workflows: unit tests, artifacts, E2E, integration, benchmarks, boot syncs, Docker
+  - Added macOS and Windows workflows (nix check, artifacts, unit tests, E2E, integration)
+  - Consolidated macOS and Windows workflows, retired Buildkite pipeline
+  - Used self-hosted Windows runners instead of `windows-latest`
+  - Split Windows unit tests into per-module shards
+  - Added `ci:macos` and `ci:windows` PR labels to trigger cross-platform tests
+- Merged [ci: suspend macOS Attic cache job #5121][5121] — stale pallas ref [#5120][i5120]
+- Merged [ci: add ci:bench PR label to trigger benchmarks #5122][5122]
+
+### Release pipeline migration (PV)
+
+- Opened [ci: migrate release pipeline to GitHub Actions #5119][5119] (in progress)
+
+### GHC bump (PV)
+
+- Continued work on [Bump GHC to 9.8.2 #5123][5123] — added Windows cross-compilation fixes (fgl ANN pragmas, ghc-lib-parser overlay)
+- Started [Bump GHC to 9.10.1 #5125][5125] — removed redundant imports, disabled cabal-fmt (incompatible with GHC 9.10)
+
+## Monday 10th
+
+### CI consolidation (PV)
+
+- Merged [ci: consolidate workflows into single ci.yml with build gates #5124][5124]
+  - Single `ci.yml` replacing per-workflow files
+  - Split build gate so musl artifacts don't block tests
+  - Moved gitrev stamping out of haskell.nix to avoid cache invalidation
+  - Isolated nix eval-cache per job to prevent POSIX lock contention
+  - Demoted old macOS/Windows workflows to `workflow_dispatch`
+  - Removed redundant workflows (docker, linux-artifacts, macos-nix-check)
+
+### CI fixes (PV)
+
+- Merged [fix: pass HAL_E2E_PREPROD_MNEMONICS secret to E2E tests #5133][5133]
+- Merged [fix: dereference symlinks when copying nix store paths in release-build #5134][5134]
+- Merged [ci: disable Windows test bundle and unit tests pending #5107 #5136][5136]
+- Merged [fix: benchmark CSV artifacts not produced in GitHub Actions #5140][5140]
+
+### Documentation (PV)
+
+- Merged [docs: update CI badges and documentation for GHA migration #5138][5138]
+  - Replaced Buildkite references with GitHub Actions
+  - Added decision log for Buildkite to GitHub Actions migration
+- Merged [ci: add macOS boot sync workflow #5141][5141]
+
+### Windows unit tests (PV)
+
+Issue: [#5107][i5107]
+
+- Opened [feat: split Windows unit tests into per-suite artifacts #5142][5142]
+
 [5082]: https://github.com/cardano-foundation/cardano-wallet/pull/5082
 [5085]: https://github.com/cardano-foundation/cardano-wallet/pull/5085
 [5089]: https://github.com/cardano-foundation/cardano-wallet/pull/5089
@@ -130,6 +185,19 @@ Issue: [#5108][i5108], [#5111][i5111]
 [5102]: https://github.com/cardano-foundation/cardano-wallet/pull/5102
 [5105]: https://github.com/cardano-foundation/cardano-wallet/pull/5105
 [5111]: https://github.com/cardano-foundation/cardano-wallet/pull/5111
+[5119]: https://github.com/cardano-foundation/cardano-wallet/pull/5119
+[5121]: https://github.com/cardano-foundation/cardano-wallet/pull/5121
+[5122]: https://github.com/cardano-foundation/cardano-wallet/pull/5122
+[5123]: https://github.com/cardano-foundation/cardano-wallet/pull/5123
+[5124]: https://github.com/cardano-foundation/cardano-wallet/pull/5124
+[5125]: https://github.com/cardano-foundation/cardano-wallet/pull/5125
+[5133]: https://github.com/cardano-foundation/cardano-wallet/pull/5133
+[5134]: https://github.com/cardano-foundation/cardano-wallet/pull/5134
+[5136]: https://github.com/cardano-foundation/cardano-wallet/pull/5136
+[5138]: https://github.com/cardano-foundation/cardano-wallet/pull/5138
+[5140]: https://github.com/cardano-foundation/cardano-wallet/pull/5140
+[5141]: https://github.com/cardano-foundation/cardano-wallet/pull/5141
+[5142]: https://github.com/cardano-foundation/cardano-wallet/pull/5142
 [i5082]: https://github.com/cardano-foundation/cardano-wallet/issues/5082
 [i5093]: https://github.com/cardano-foundation/cardano-wallet/issues/5093
 [i5100]: https://github.com/cardano-foundation/cardano-wallet/issues/5100
@@ -139,3 +207,4 @@ Issue: [#5108][i5108], [#5111][i5111]
 [i5108]: https://github.com/cardano-foundation/cardano-wallet/issues/5108
 [i5110]: https://github.com/cardano-foundation/cardano-wallet/issues/5110
 [i5111]: https://github.com/cardano-foundation/cardano-wallet/issues/5111
+[i5120]: https://github.com/cardano-foundation/cardano-wallet/issues/5120
