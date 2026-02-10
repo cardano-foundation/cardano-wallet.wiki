@@ -1,4 +1,4 @@
-## Sunday 2nd
+## Monday 2nd
 
 ### Cardano-node 10.5.3 dependency bump (PV)
 
@@ -12,13 +12,13 @@ Issue: [#5082][i5082]
 - Re-enabled hoogle in nix shell
 - Added `lint-lib` just command and applied cabal-fmt across packages
 
-## Monday 3rd
+## Tuesday 3rd
 
 ### Golden tests for address types (PJ)
 
 - Added golden tests for `ApiAddressData` and `ApiCredential`
 
-## Tuesday 4th
+## Wednesday 4th
 
 ### Metadata examples (PJ)
 
@@ -41,7 +41,7 @@ Issue: [#5082][i5082]
 - Merged [docs: add cardano-deps skill #5089][5089]
 - Added Attic cache SSL troubleshooting docs
 
-## Wednesday 5th
+## Thursday 5th
 
 ### CI unit test migration (PV)
 
@@ -78,7 +78,7 @@ Issue: [#5101][i5101]
 - Aligned CHaP with cardano-node 10.5.3 for Windows cross-compilation
 - Updated iserv-proxy, crypton-x509-system patch, cleared outdated streaming-commons patch
 
-## Thursday 6th
+## Friday 6th
 
 ### Merged cardano-addresses bump (PV)
 
@@ -118,7 +118,7 @@ Issue: [#5108][i5108], [#5111][i5111]
 - Added sequential integration test mode using `-j 1` flag
 - Migrated local cluster tests to GitHub Actions
 
-## Sunday 9th
+## Monday 9th
 
 ### Buildkite to GitHub Actions migration complete (PV)
 
@@ -141,7 +141,7 @@ Issue: [#5108][i5108], [#5111][i5111]
 - Continued work on [Bump GHC to 9.8.2 #5123][5123] — added Windows cross-compilation fixes (fgl ANN pragmas, ghc-lib-parser overlay)
 - Started [Bump GHC to 9.10.1 #5125][5125] — removed redundant imports, disabled cabal-fmt (incompatible with GHC 9.10)
 
-## Monday 10th
+## Tuesday 10th
 
 ### CI consolidation (PV)
 
