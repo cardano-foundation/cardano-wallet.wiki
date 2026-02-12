@@ -171,7 +171,86 @@ Issue: [#5108][i5108], [#5111][i5111]
 
 Issue: [#5107][i5107]
 
-- Opened [feat: split Windows unit tests into per-suite artifacts #5142][5142]
+- Merged [feat: split Windows unit tests into per-suite artifacts #5142][5142]
+
+### Benchmark history and flaky tests (PV)
+
+- Merged [feat: decouple benchmark-history from Buildkite, wire into GHA #5143][5143]
+- Merged [feat: add flaky-tests package #5144][5144]
+
+## Wednesday 11th
+
+### Release automation (PV)
+
+- Merged [feat: complete release automation in GitHub Actions #5153][5153]
+  - Migrated release pipeline from Buildkite: Linux/macOS/Windows artifacts, Docker image, E2E tests
+  - Added scheduled weekly release and manual dispatch
+- Merged [ci: enable workflow_dispatch on release workflow #5154][5154]
+- Merged [fix: use GITHUB_TOKEN for gh-pages publish #5157][5157]
+
+### Restoration benchmarks migration (PV)
+
+- Merged [ci: migrate restoration benchmarks to GitHub Actions #5149][5149]
+  - Added scheduled and dispatch-triggered workflow for mainnet restoration benchmarks
+  - Enabled all restore variants (baseline, large-utxo, multi-address)
+
+### CI fixes (PV)
+
+- Merged [fix: set working-directory for blackbox-benchmarks test #5156][5156]
+
+### Windows TLS fix (PV)
+
+Issue: [#5110][i5110]
+
+- Merged [fix: use readSignedObject for TLS client cert validation on Windows #5150][5150]
+  - `crypton-x509-system` reads user ROOT cert store, empty under SYSTEM account
+  - Switched to `readSignedObject` fallback for Windows runners
+
+## Thursday 12th
+
+### GHC bump to 9.12.2 (PV)
+
+- Merged [Bump GHC to 9.8.2 #5123][5123]
+- Merged [Bump GHC to 9.10.1 #5125][5125]
+- Merged [Bump GHC to 9.12.2 #5166][5166]
+- Replaced partial functions, added DuplicateRecordFields, disabled cabal-fmt (incompatible with 9.10+)
+- Rebuilt Windows cross-compilation with GHC 9.12.2
+- Opened [GHC 9.12.2: UTxO read regression (2x on 10k) and heavier TxHistory writes #5170][i5170]
+
+### Fourmolu migration (PV)
+
+- Merged [Replace stylish-haskell with fourmolu #5169][5169]
+  - Configured fourmolu via `fourmolu.yaml` with 4-space indent, leading commas
+  - Replaced stylish-haskell CI check
+
+### Restoration benchmark memory (PV)
+
+Issue: [#5160][i5160]
+
+- Merged [fix: separate wallet RSS from cardano-node in restoration benchmark #5162][5162]
+  - Added wallet self-RSS monitoring via `/proc/self/status`
+  - Added GHC RTS stats reporting
+  - 11.4 GB peak was cardano-node child process, wallet uses 10-43 MB
+- Closed [#5160][i5160]
+
+### Attic cache expansion (PV)
+
+Issue: [#5163][i5163]
+
+- Merged [ci: expand Attic cache to all CI derivations #5158][5158]
+- Merged [Add attic watch-store services for builder machines #5168][5168]
+- Closed [#5163][i5163], [#5167][i5167]
+
+### LMDB ledger backend (PV)
+
+- Merged [fix: enable LMDB ledger backend for Mithril snapshots #5100][5100]
+
+### Housekeeping (PV)
+
+- Closed [#5161][i5161] -- GHC 9.12 bump done in [#5166][5166]
+- Closed PR [#4687][4687] -- customer-deposit-wallet extracted to [cardano-deposit-wallet][cdw]
+- Opened [#5171][i5171] -- ci: don't cancel in-progress master CI when a new push lands
+- Opened [#5172][i5172] -- Bump cardano-node to 10.5.4
 
 [5082]: https://github.com/cardano-foundation/cardano-wallet/pull/5082
 [5085]: https://github.com/cardano-foundation/cardano-wallet/pull/5085
@@ -208,3 +287,26 @@ Issue: [#5107][i5107]
 [i5110]: https://github.com/cardano-foundation/cardano-wallet/issues/5110
 [i5111]: https://github.com/cardano-foundation/cardano-wallet/issues/5111
 [i5120]: https://github.com/cardano-foundation/cardano-wallet/issues/5120
+[4687]: https://github.com/cardano-foundation/cardano-wallet/pull/4687
+[5143]: https://github.com/cardano-foundation/cardano-wallet/pull/5143
+[5144]: https://github.com/cardano-foundation/cardano-wallet/pull/5144
+[5149]: https://github.com/cardano-foundation/cardano-wallet/pull/5149
+[5150]: https://github.com/cardano-foundation/cardano-wallet/pull/5150
+[5153]: https://github.com/cardano-foundation/cardano-wallet/pull/5153
+[5154]: https://github.com/cardano-foundation/cardano-wallet/pull/5154
+[5156]: https://github.com/cardano-foundation/cardano-wallet/pull/5156
+[5157]: https://github.com/cardano-foundation/cardano-wallet/pull/5157
+[5158]: https://github.com/cardano-foundation/cardano-wallet/pull/5158
+[5162]: https://github.com/cardano-foundation/cardano-wallet/pull/5162
+[5166]: https://github.com/cardano-foundation/cardano-wallet/pull/5166
+[5168]: https://github.com/cardano-foundation/cardano-wallet/pull/5168
+[5169]: https://github.com/cardano-foundation/cardano-wallet/pull/5169
+[cdw]: https://github.com/cardano-foundation/cardano-deposit-wallet
+[i5151]: https://github.com/cardano-foundation/cardano-wallet/issues/5151
+[i5160]: https://github.com/cardano-foundation/cardano-wallet/issues/5160
+[i5161]: https://github.com/cardano-foundation/cardano-wallet/issues/5161
+[i5163]: https://github.com/cardano-foundation/cardano-wallet/issues/5163
+[i5167]: https://github.com/cardano-foundation/cardano-wallet/issues/5167
+[i5170]: https://github.com/cardano-foundation/cardano-wallet/issues/5170
+[i5171]: https://github.com/cardano-foundation/cardano-wallet/issues/5171
+[i5172]: https://github.com/cardano-foundation/cardano-wallet/issues/5172
