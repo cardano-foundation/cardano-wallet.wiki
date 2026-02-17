@@ -310,3 +310,110 @@ Issue: [#5163][i5163]
 [i5170]: https://github.com/cardano-foundation/cardano-wallet/issues/5170
 [i5171]: https://github.com/cardano-foundation/cardano-wallet/issues/5171
 [i5172]: https://github.com/cardano-foundation/cardano-wallet/issues/5172
+
+## Friday 13th
+
+### Cardano-node 10.5.4 bump (PV)
+
+Issue: [#5172][i5172]
+
+- Merged [Bump cardano-node to 10.5.4 #5179][5179] — runtime and dependency update, requires libblst 0.3.14
+- Closed [#5172][i5172], [#5181][i5181]
+
+### CI housekeeping (PV)
+
+Issues: [#5171][i5171], [#5175][i5175], [#5176][i5176]
+
+- Merged [fix: add concurrency groups and bump Mithril sync timeout #5180][5180]
+- Merged [chore: remove Buildkite remnants and dead workflows #5185][5185] — removed `.buildkite/`, `lib/buildkite/`, dead scripts
+- Merged [ci: add --quiet to all nix commands in workflows #5188][5188]
+- Closed [#5171][i5171], [#5175][i5175], [#5176][i5176]
+
+### Documentation (PV)
+
+Issues: [#5173][i5173], [#5174][i5174]
+
+- Merged [docs: update dependencies page, add fourmolu ADR, fix CI decisions #5186][5186]
+- Closed [#5173][i5173], [#5174][i5174]
+
+### Restoration benchmarks (PV)
+
+Issues: [#5178][i5178], [#5182][i5182], [#5184][i5184]
+
+- Merged [fix: run restoration benchmarks in parallel #5183][5183] — removed `max-parallel: 1`, each benchmark uses dedicated node-db
+- Closed [#5184][i5184]
+- Opened [#5178][i5178] — seq1 benchmark taking 18h+ (expected ~7h)
+- Opened [#5182][i5182] — bench-restore seq1 hangs after completing restoration
+
+### Dependency management (PV)
+
+- Opened [#5177][i5177] — remove dependency version bounds from .cabal files
+- Opened [#5187][i5187] — bump cardano-node to 10.6.2
+
+## Saturday 14th
+
+### Coin selection extraction (PV)
+
+- Merged [feat: use standalone cardano-coin-selection library #5193][5193] — replaced internal `lib/coin-selection/` with standalone library, added type conversion adapter
+
+### E2E cleanup (PV)
+
+Issue: [#5196][i5196]
+
+- Merged [fix: clean up E2E temp directories on cancellation #5195][5195] — added `if: always()` cleanup step for `/tmp/e2e-*` and `/tmp/test-cluster*`
+- Opened [#5196][i5196] — clean up E2E temp directories on all platforms
+
+## Monday 16th
+
+### Cardano-node 10.6.2 bump (PV)
+
+Issue: [#5187][i5187]
+
+- Opened [chore: bump cardano-node to 10.6.2 #5197][5197]
+
+### Code cleanup (PV)
+
+- Merged [refactor: remove redundant deriving Typeable #5198][5198]
+
+### Balance-tx extraction (PV)
+
+Issue: [#5200][i5200]
+
+- Opened [#5200][i5200] — use standalone cardano-balance-tx library
+- Opened [feat: use standalone cardano-balance-tx library #5201][5201]
+
+## Tuesday 17th
+
+### Dependency management (PV)
+
+- Merged [refactor: centralize version bounds in cabal.project #5199][5199]
+
+### CI issues (PV)
+
+- Opened [#5202][i5202] — E2E tests killed by OOM on self-hosted runners
+
+[5179]: https://github.com/cardano-foundation/cardano-wallet/pull/5179
+[5180]: https://github.com/cardano-foundation/cardano-wallet/pull/5180
+[5183]: https://github.com/cardano-foundation/cardano-wallet/pull/5183
+[5185]: https://github.com/cardano-foundation/cardano-wallet/pull/5185
+[5186]: https://github.com/cardano-foundation/cardano-wallet/pull/5186
+[5188]: https://github.com/cardano-foundation/cardano-wallet/pull/5188
+[5193]: https://github.com/cardano-foundation/cardano-wallet/pull/5193
+[5195]: https://github.com/cardano-foundation/cardano-wallet/pull/5195
+[5197]: https://github.com/cardano-foundation/cardano-wallet/pull/5197
+[5198]: https://github.com/cardano-foundation/cardano-wallet/pull/5198
+[5199]: https://github.com/cardano-foundation/cardano-wallet/pull/5199
+[5201]: https://github.com/cardano-foundation/cardano-wallet/pull/5201
+[i5173]: https://github.com/cardano-foundation/cardano-wallet/issues/5173
+[i5174]: https://github.com/cardano-foundation/cardano-wallet/issues/5174
+[i5175]: https://github.com/cardano-foundation/cardano-wallet/issues/5175
+[i5176]: https://github.com/cardano-foundation/cardano-wallet/issues/5176
+[i5177]: https://github.com/cardano-foundation/cardano-wallet/issues/5177
+[i5178]: https://github.com/cardano-foundation/cardano-wallet/issues/5178
+[i5181]: https://github.com/cardano-foundation/cardano-wallet/issues/5181
+[i5182]: https://github.com/cardano-foundation/cardano-wallet/issues/5182
+[i5184]: https://github.com/cardano-foundation/cardano-wallet/issues/5184
+[i5187]: https://github.com/cardano-foundation/cardano-wallet/issues/5187
+[i5196]: https://github.com/cardano-foundation/cardano-wallet/issues/5196
+[i5200]: https://github.com/cardano-foundation/cardano-wallet/issues/5200
+[i5202]: https://github.com/cardano-foundation/cardano-wallet/issues/5202
