@@ -392,6 +392,19 @@ Issue: [#5200][i5200]
 
 - Opened [#5202][i5202] — E2E tests killed by OOM on self-hosted runners
 
+## Wednesday 18th
+
+### Ledger-read extraction (PV)
+
+Issue: [#5087][i5087]
+
+- Merged [refactor: consume cardano-ledger-read from external package #5204][5204] — replaced 35 inline `Cardano.Read.Ledger.*` modules (~3100 LOC) with standalone [`cardano-ledger-read`][clr] library at tag `node-10.5.4`
+- Closed [#5087][i5087]
+
+[5204]: https://github.com/cardano-foundation/cardano-wallet/pull/5204
+[i5087]: https://github.com/cardano-foundation/cardano-wallet/issues/5087
+[clr]: https://github.com/cardano-foundation/cardano-ledger-read
+
 [5179]: https://github.com/cardano-foundation/cardano-wallet/pull/5179
 [5180]: https://github.com/cardano-foundation/cardano-wallet/pull/5180
 [5183]: https://github.com/cardano-foundation/cardano-wallet/pull/5183
