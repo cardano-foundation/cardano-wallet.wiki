@@ -401,6 +401,12 @@ Issue: [#5087][i5087]
 - Merged [refactor: consume cardano-ledger-read from external package #5204][5204] — replaced 35 inline `Cardano.Read.Ledger.*` modules (~3100 LOC) with standalone [`cardano-ledger-read`][clr] library at tag `node-10.5.4`
 - Closed [#5087][i5087]
 
+### Balance-tx integration (PV)
+
+Issue: [#5203][i5203]
+
+- Opened [#5203][i5203] — use standalone cardano-balance-tx on node-10.6.2 branch
+
 [5204]: https://github.com/cardano-foundation/cardano-wallet/pull/5204
 [i5087]: https://github.com/cardano-foundation/cardano-wallet/issues/5087
 [clr]: https://github.com/cardano-foundation/cardano-ledger-read
@@ -430,3 +436,4 @@ Issue: [#5087][i5087]
 [i5196]: https://github.com/cardano-foundation/cardano-wallet/issues/5196
 [i5200]: https://github.com/cardano-foundation/cardano-wallet/issues/5200
 [i5202]: https://github.com/cardano-foundation/cardano-wallet/issues/5202
+[i5203]: https://github.com/cardano-foundation/cardano-wallet/issues/5203
