@@ -380,7 +380,7 @@ Issue: [#5187][i5187]
 Issue: [#5200][i5200]
 
 - Opened [#5200][i5200] — use standalone cardano-balance-tx library
-- Opened [feat: use standalone cardano-balance-tx library #5201][5201]
+- Opened [feat: use standalone cardano-balance-tx library #5201][5201] (Merged [Tue 24th][5201])
 
 ## Tuesday 17th
 
@@ -407,7 +407,43 @@ Issue: [#5203][i5203]
 
 - Opened [#5203][i5203] — use standalone cardano-balance-tx on node-10.6.2 branch
 
+## Monday 23rd
+
+### Dependency management (PV)
+
+- Closed [#4958][i4958] — set dependency bounds in libraries
+
+## Tuesday 24th
+
+### Balance-tx integration (PV)
+
+Issue: [#5200][i5200]
+
+- Merged [feat: use standalone cardano-balance-tx library #5201][5201] — replaced internal balance-tx with standalone `cardano-balance-transaction` library
+- Closed [#5200][i5200]
+
+### Ledger-read consumption (PV)
+
+Issues: [#5205][i5205]
+
+- Merged [refactor: remove duplicate Block.Gen modules, consume from cardano-ledger-read #5206][5206]
+- Merged [refactor: consume cardano-ledger-read from external package #5208][5208]
+- Closed [#5205][i5205]
+
+### Open work (PV)
+
+- Opened [#5207][i5207] — ci: don't cross-compile Windows in Attic Cache on every PR
+- Opened [#5209][i5209] — implement Dijkstra era support (13 error stubs from node 10.6.2 bump)
+
+## Wednesday 25th
+
+### Node 10.6.2 issues (PV)
+
+- Opened [#5210][i5210] — VOTING_01b integration test fails with node 10.6.2: WithdrawalsNotInRewardsCERTS
+
 [5204]: https://github.com/cardano-foundation/cardano-wallet/pull/5204
+[5206]: https://github.com/cardano-foundation/cardano-wallet/pull/5206
+[5208]: https://github.com/cardano-foundation/cardano-wallet/pull/5208
 [i5087]: https://github.com/cardano-foundation/cardano-wallet/issues/5087
 [clr]: https://github.com/cardano-foundation/cardano-ledger-read
 
@@ -437,3 +473,8 @@ Issue: [#5203][i5203]
 [i5200]: https://github.com/cardano-foundation/cardano-wallet/issues/5200
 [i5202]: https://github.com/cardano-foundation/cardano-wallet/issues/5202
 [i5203]: https://github.com/cardano-foundation/cardano-wallet/issues/5203
+[i4958]: https://github.com/cardano-foundation/cardano-wallet/issues/4958
+[i5205]: https://github.com/cardano-foundation/cardano-wallet/issues/5205
+[i5207]: https://github.com/cardano-foundation/cardano-wallet/issues/5207
+[i5209]: https://github.com/cardano-foundation/cardano-wallet/issues/5209
+[i5210]: https://github.com/cardano-foundation/cardano-wallet/issues/5210
