@@ -1,5 +1,10 @@
 # Logbook — June 2026
 
+> **Week of Jun 8** — The unsigned Shelley builder migration landed, closing the last
+> major cardano-api removal item from this sprint. A docker CI boot-sync race was fixed
+> alongside. The wallet's internal transaction construction is now substantially on the
+> ledger builder path.
+
 ## Tuesday 9th
 
 ### Unsigned Shelley builder merged + CI fix (PV)
@@ -8,6 +13,11 @@ Issue: [#5290][i5290]
 
 - Merged [cardano-api removal: migrate unsigned Shelley tx builder #5292][5292] — closed [#5290][i5290]
 - Merged [fix(ci): clean docker boot sync after cancellation #5296][5296]
+
+> **Week of Jun 22** — Security hardening week: recovery phrases and session keys now
+> draw entropy from the system CSPRNG instead of a deterministic seed, and Byron
+> RndState was hardened the same way with the generator redacted from serialized state.
+> CI was migrated to the nix-enabled ARC runner fleet in the same push.
 
 ## Tuesday 23rd
 
