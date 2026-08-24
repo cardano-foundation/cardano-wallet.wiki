@@ -9,7 +9,7 @@ flowchart LR
     S3["✅ #5103 #5196 #5246"] --> S4["⛔ #5115 parked<br/>needs release from no-new-work order"]
   end
   subgraph burn["burn-down 6/27 — need 8 more"]
-    Q1["🟡 #5326 shutdown drain<br/>DISPATCHED 08-24 · pane %40"] --> Q1b["👤 Pawel review after delivery"]
+    Q1["🟡 #5326 shutdown drain<br/>PR #5388 draft · CI queued<br/>audited 2 rounds, accepted"] --> Q1b["👤 Pawel review after delivery"]
     Q1 --> Q2["⏳ #5334 #5146 → #5108 #5094"]
     Q2 --> Q3["⏳ #5252 → test-perf cluster → tail"]
   end
@@ -61,3 +61,23 @@ Neither caused damage; both are now fenced and acknowledged.
 GitHub milestone #113 "Drop cardano-api" is separate and out of scope.
 Issue #5350 / PR #5363 is a project-direct lane, not an M119 child, and is
 deliberately not counted in this milestone's state.
+
+**Update 13:56Z — #5326 has a PR.** The lane ran a full OWNER campaign
+(grok commit owner, two *fresh* claude auditors, submission 1 rejected on two
+blocking findings, submission 2 accepted with `next_submission=forbidden`) and
+pushed **PR #5388** (draft) at head `68c5457c46`: registry drain, `serveWallet`
+lifecycle bracketing, a 283-line `RegistrySpec`, and a new 439-line
+`ShutdownDrain` integration framework, plus the spec/plan/tasks record.
+CI: 5 Build Gates queued, none failed, review required.
+
+**Not yet accepted, and one question is open.** The lane failed its own final
+ticket gate twice, classified both as local-cluster *startup* environment
+(`no-process-holds-node-socket`, with unit 10/0 and proof-prechecks 2/0
+passing), exhausted its build budget, and pushed with `remote_CI_required=true`.
+That classification is plausible but unverified. Acceptance will require the
+gate evidence read directly, and — the substantive one — proof that acceptance
+criterion 4 is actually exercised *somewhere*: if the new shutdown-drain
+integration test runs neither in the local gate nor in the CI matrix, criterion 4
+is a check that cannot fail, and the ticket is not delivered however green the
+badges look. This desk misclassified a real failure as a flake on 2026-08-18;
+the label is not being taken on trust a second time.
