@@ -1,32 +1,63 @@
-State — Updated: 2026-08-22
-Legend: ✅ done · 🟡 active/next · ⏳ queued · 👤 external review · ⏸ paused · ⛔ blocked · ❓ unknown
+State — Updated: 2026-08-24
+Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown · 👤 external review
 
 ```mermaid
 flowchart LR
   R["✅ Release v2026-08-21 SHIPPED<br/>(all 4 badge fixes aboard)"] --> Z["outcome audit"]
+  A["✅ post-release automation COMPLETE<br/>#5387/PR #5384 merged 08-22<br/>#5385/PR #5386 merged 08-23"] --> Z
   subgraph s["S tickets — 3/4"]
-    S3["✅ #5103 #5196 #5246"] --> S4["⛔ #5115 parked"]
+    S3["✅ #5103 #5196 #5246"] --> S4["⛔ #5115 parked<br/>needs release from no-new-work order"]
   end
   subgraph burn["burn-down 6/27 — need 8 more"]
-    Q1["🟡 #5326 next"] --> Q2["⏳ #5334 #5146 #5108 #5094"] --> Q3["⏳ #5252, test-perf cluster"]
+    Q1["🟡 #5326 shutdown drain<br/>DISPATCHED 08-24 · pane %40"] --> Q1b["👤 Pawel review after delivery"]
+    Q1 --> Q2["⏳ #5334 #5146 → #5108 #5094"]
+    Q2 --> Q3["⏳ #5252 → test-perf cluster → tail"]
   end
-  subgraph auto["post-release automation"]
-    A1["🟡 #5387/PR #5384 manual merge-back<br/>(stale-payload snag)"] --> A2["🟡 #5385/PR #5386 automation<br/>(spec-first, draft)"]
-  end
-  X["⛔ #5381 cardano-addresses 4.0.8<br/>blocked on crypto-class ecosystem bump<br/>(relaxation disproven empirically)"] --> Z
-  D["⛔ decisions: #5330 · #5115 · #5370 · #5384 retrigger"] --> Z
+  X["⛔ #5381 cardano-addresses 4.0.8<br/>blocked on cardano-crypto-class ecosystem bump<br/>(crypton relaxation empirically disproven)"] --> Z
+  D["⛔ operator decisions: #5330 · #5115 · mithril ancillary probe"] --> Z
+  U["❓ #5350/PR #5363 — NOT this milestone<br/>project-direct lane, not counted here"]
   s --> Z
   burn --> Z
-  auto --> Z
 ```
 
-- **Release v2026-08-21 shipped 2026-08-22** — the badge-green drive's product
-  outcome. cardano-addresses stayed 4.0.2 by ruling; the requested upstream
-  bound relaxation was then **empirically disproven** (memory→ram coupling,
-  7 type errors at crypton 1.0.6) — #5381 now waits on a
-  cardano-crypto-class ecosystem bump.
-- New tech debt admitted to the milestone: #5385 (auto release merge-back).
-- Desk ACTIVE; one operator-driven lane running (#5385/#5384 window); all
-  desk-dispatched lanes archived.
+**Parked gap closed.** This desk was parked `2026-08-23T15:18:41Z` under
+OMNIA-PAUSA-2026-08-23 and released `2026-08-24T09:3xZ` by operator release
+relayed through the project owner. The gap in this record therefore has an end
+as well as a beginning. The desk seat was rebuilt on a fresh context
+(pane `%5355` → `%37`).
+
+**Reconciliation of 2026-08-24 — re-derived, not restated.**
+
+- **Nothing moved during the park.** Master head `346786a112` predates it; no
+  issue or PR was updated inside the park window.
+- **Burn-down 6/27 confirmed** by querying all 27 starting-set issues
+  individually (#5063, #5103, #5196, #5246, #5325, #5341).
+- **The GitHub milestone counter has self-healed** — stale at 0/0 on 08-02,
+  now 8 closed / 2 open. M119 open membership is exactly {#5326, #5381}.
+- **Three ledger entries were stale, two of them already wrong when written.**
+  PR #5370 (merged 08-21) and #5387/PR #5384 (merged 08-22) were both still
+  listed as pending operator decisions by a sweep written *after* they landed;
+  #5385/PR #5386 merged 08-23 and is now the master head. The post-release
+  automation line is **complete**, and the operator-decision list drops from
+  five to three.
+- **Queue membership ≠ milestone membership.** The queue comes from the
+  reconstructed 27-item technical-debt set; #5334/#5108/#5094/#5330 live on
+  `M3 — CI trust`, #5115 on `M5`, #5146 on no milestone. Filtering the queue by
+  milestone 119 would silently drop four queued items.
+
+**#5326 dispatched** to a codex ticket owner in `wallet:4` (`%40`), worktree
+`/code/cardano-wallet-issue-5326`, base `346786a112`, seats
+codex → grok → claude. Its acceptance criterion 2 is the ticket's centre of
+gravity: the drain test must be *shown able to fail* against an implementation
+that only clears the registry without awaiting finalizers.
+
+**Two prospective hazards were found and closed before they became real**, both
+of the same shape — an implicit ambient value resolving to the wrong target:
+the child bound its pane identity from an *untargeted* `tmux display-message`
+and got the operator's focused pane (`%38`, the #5350 lane); and its process cwd
+is the shared master checkout, which holds an operator-protected untracked file.
+Neither caused damage; both are now fenced and acknowledged.
 
 GitHub milestone #113 "Drop cardano-api" is separate and out of scope.
+Issue #5350 / PR #5363 is a project-direct lane, not an M119 child, and is
+deliberately not counted in this milestone's state.
