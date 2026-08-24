@@ -1,5 +1,5 @@
 State — Updated: 2026-08-24
-Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown · 👤 external review
+Legend: ⏸ paused · ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown · 👤 external review
 
 ```mermaid
 flowchart LR
@@ -81,3 +81,31 @@ integration test runs neither in the local gate nor in the CI matrix, criterion 
 is a check that cannot fail, and the ticket is not delivered however green the
 badges look. This desk misclassified a real failure as a flake on 2026-08-18;
 the label is not being taken on trust a second time.
+
+---
+
+## ⏸ PARKED — 2026-08-24 ~13:59Z
+
+**The desk is parked on operator instruction** ("pause the work on this
+session"), relayed via the wallet session owner. This page is refreshed *before*
+the park is logged, so the public record does not show a working day while
+nobody is at the desk.
+
+- **In flight at the moment of the stop:** PR #5388's CI — 5 Build Gates queued,
+  none failed — at head `68c5457c46`. It was **deliberately not cancelled**:
+  it is remote and already running, and cancelling would be a mutation. It will
+  finish unattended and nobody will act on the result until release.
+- **Everything else is idle.** The #5326 ticket owner (`%40`) parked at a
+  read-only boundary and confirmed no mutations after the park. Its own children
+  — grok commit owner `%88` and both claude auditors `%93`/`%101` — had already
+  completed and closed, so no grandchild is live. This desk holds no cron, no
+  watcher, no poller, no background monitor.
+- **What releases it:** a resume pointer from this desk's project owner. Nothing
+  else. The #5326 lane resumes only on a note from this desk.
+- **Not touched:** the project-direct #5350 / PR #5363 lane, which is not this
+  milestone's and was excluded throughout.
+
+**Carried into resume, unchanged:** #5326 is *not accepted*. The two
+`final-ticket-gate` failures classified as local-cluster startup environment
+remain unverified, and acceptance still requires proof that criterion 4 is
+exercised somewhere real. Parking does not launder that question.
