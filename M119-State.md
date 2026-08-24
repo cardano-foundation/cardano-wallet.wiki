@@ -109,3 +109,56 @@ nobody is at the desk.
 `final-ticket-gate` failures classified as local-cluster startup environment
 remain unverified, and acceptance still requires proof that criterion 4 is
 exercised somewhere real. Parking does not launder that question.
+
+---
+
+## ⏸ PARKED again — OMNIA PAUSA 2026-08-24T14:20Z
+
+**Order:** `/tmp/machine/pausa/OMNIA-PAUSA-2026-08-24T1420Z.md`, sha256
+`22e4bade…0438c156` (verified by this desk). **Authority: human operator.**
+`wallet` is named explicitly and **M119 has no exemption**. This supersedes and
+does not overwrite the earlier 13:59Z session pause; both records stand.
+
+**Refreshed before `PARKED` was logged**, per this desk's role contract. On
+2026-08-23 the desk parked *without* that refresh and left this page showing a
+working day for ~18 hours. That is not repeated here.
+
+### What was in flight at the moment of the stop
+
+**#5326 → PR #5388, draft, head `68c5457c46`, MERGEABLE.** Its CI **completed
+during the pause read** and the result is material:
+
+- **56 of 57 checks passed. One failed: `Conway Integration Tests`**
+  (started 14:06:49Z, completed 14:27:45Z).
+- Run: https://github.com/cardano-foundation/cardano-wallet/actions/runs/32735463006
+
+**Whether that failure is the ticket's own new `ShutdownDrain` integration test
+or this repository's known local-cluster flake is UNDETERMINED, and is not being
+guessed.** That distinction is the whole question: the lane pushed precisely
+because its local integration gate could not start, deferring the proof to real
+CI — so a red integration check is either the deferred proof failing, or the
+same environment problem reproducing remotely. This desk misclassified a real
+`ConwayIncompleteWithdrawals` failure as a "timing flake" on 2026-08-18 without
+reading the log. The log will be read on resume, not before.
+
+The PR stays open, its checks are finished, and **nobody acts on the result
+until release** — no rerun, no watch, no push, no merge.
+
+### What releases this
+
+A later **written `RELEASE` naming this order** and the `wallet` session /
+Cardano Wallet project. Silence is not authority, and no earlier release
+carries over.
+
+### Held, deliberately not started
+
+The operator-approved **Agda→Lean migration epic** is recorded and its drafts
+frozen, but **nothing has been filed** — founding an epic is new product action
+and this pause forbids it. Two findings already sit against those drafts: the
+#5350 guarantees they treat as binding **do not exist on master** (they are only
+in unmerged PR #5363), and the repository's Lean CI gate **has never gated
+anything** (one run in its entire history, 2026-02-13, non-master).
+
+### Not touched
+
+The project-direct #5350 / PR #5363 lane, which is not this milestone's.
