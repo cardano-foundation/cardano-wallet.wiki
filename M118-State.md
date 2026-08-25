@@ -23,10 +23,11 @@ flowchart TD
     Q1["✅ Q-001 RULED 2026-08-25<br/>M6 advances first, #5381 consumes"] --> M
     Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M["⏳ Arc 2: 11.1.0 pin-set advance<br/>3 children, pinned ref stays stable<br/>awaiting minimal-advance ruling"]
     D1 --> CLO["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it;<br/>crypto-class + consensus majors ARE"]
-    CLO --> REL["🟡 project owner relays to M119:<br/>#5381 blocked-on reason is WRONG —<br/>real blocker is CHaP index-state date"]
-    CLO --> W["🟡 Q-004 minimal-advance waiver<br/>recorded acceptance, due before Arc 2"]
+    CLO --> REL["⚠️ #5381 has TWO blockers:<br/>CHaP date AND empty crypton range.<br/>Arc 2 clears only the first"]
+    REL --> UP["⛔ upstream crypton ceiling relaxation<br/>in cardano-crypto-class —<br/>project owner placing it"]
+    CLO --> W["✅ Q-004 RULED: waiver DEFERRED<br/>until Arc 2 is actually reached"]
     W --> M
-    S --> M2["❓ does Arc 1 close enough that<br/>Arc 2 is unnecessary for the outcome?"]
+    S --> M2["❓ OPERATOR: is the goal the BUMP,<br/>or Dijkstra readiness with 11.1.0<br/>as assumed means? Arc 1 NOT gated on it"]
     M2 --> M
     D1 --> M
     A --> R["🟡 #5209 re-scope — criterion cannot fail<br/>re-cut is binding, built from the census script"]
@@ -58,7 +59,8 @@ unknown remains, and it is an external date nobody here controls.
 
 | item | state | detail |
 |---|---|---|
-| `Q-001` cardano-addresses ownership | ✅ ruled 2026-08-25 | No three-way collision — #5293 is superseded by #5381 and its closeout went to M119. M6 advances the pin-set first; #5381 consumes it, forced by #5381's own acceptance criterion 5. |
+| `Q-001` cardano-addresses ownership | ✅ ruled, then ⚠️ **corrected** | #5293 is superseded by #5381; closeout went to M119. M6 advances the pin-set; #5381 does not race it. `cardano-addresses` is **not** in 11.1.0's forced closure. **Correction 2026-08-25:** my claim that Arc 2 would *unblock* #5381 was false — #5381 also carries an empty `crypton` intersection (`cardano-addresses` 4.0.8 needs `>=1.1 && <1.2`; `cardano-crypto-class` 2.5.x declares `^>=1.0`), which Arc 2 does not clear. The planned release signal is withdrawn. |
+| `Q-004` minimal-advance waiver | ✅ ruled 2026-08-25 | Deferred until Arc 2 is actually reached. Arc 1 needs none. |
 | `Q-002` prerelease pin | ✅ ruled 2026-08-25 | Decouple: migrate against 11.1.0 now, hold the pinned ref on a stable release, pin flip is its own final gated child. |
 | stable `11.1.x` publication date | ❓ unknown | No date is known and none is inferable. The pin flip waits on it. This is rendered `unknown` rather than queued because nothing here can move it. |
 | Dijkstra HF date vs stable `11.1.x` | ❓ unknown | If the fork lands first, shipping against a prerelease becomes a user-facing release-policy question for the **operator**. Standing instruction: carry the collision early, not late. |
