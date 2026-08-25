@@ -5,6 +5,33 @@ Updated: 2026-08-25
 Outcome: the wallet is READY for the Dijkstra hard fork — every era code path
 implemented and exercised. The outcome is readiness, NOT a version number.
 
+
+> ## ⛔ PARKED — 2026-08-25T11:40Z, budget pause
+>
+> **This milestone is parked. It is not progressing, and nobody is at the desk.**
+>
+> - **Order:** `/tmp/machine/pausa/BUDGET-PAUSE-2026-08-25T1140Z-wallet-too.md`,
+>   sha256 `d4c7e6a9bef2640243523aa9a7e4f8b207f560ec54525262e5b4eb0b6eba1e20`
+>   (recomputed at this desk, matches).
+> - **Authority:** human operator — *"pause that as well"* — relayed through the
+>   Cardano Wallet project owner. It supersedes the 09:48Z full Wallet release
+>   that put this milestone in motion this morning. **M6 has no exemption.**
+> - **In flight at the moment of the stop:** Arc 1 was the active programme,
+>   ungated, with children A1.0–A1.6 mapped but none merged. The epic owner
+>   (`#5395`) was mid-planning on A1.6's staffing. Nothing was building, nothing
+>   was merged, no PR was open. Everything established is **preserved as
+>   evidence, not discarded for being incomplete.**
+> - **Held and explicitly unstarted:** the bounded question
+>   `crypto-class-2.6.0.0-vs-node-aligned-pin-set`.
+> - **What releases it:** only a later **written operator release naming
+>   `BUDGET-PAUSE-2026-08-25T1140Z-wallet-too.md` and Cardano Wallet**, arriving
+>   through the project owner. Midnight, silence, a budget reset, or a quiet
+>   pane is **not** release.
+>
+> Everything below this banner describes the state as of the stop. Treat any
+> "active" or "next" marking as *what was active when work halted*, not as work
+> in progress now.
+
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 ## Where the milestone is
