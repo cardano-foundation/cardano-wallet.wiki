@@ -2,8 +2,8 @@
 
 Updated: 2026-08-25
 
-Outcome: the wallet fully supports the Dijkstra era before the mainnet hard
-fork — no error stubs, no silently-skipped era tests.
+Outcome: the wallet is READY for the Dijkstra hard fork — every era code path
+implemented and exercised. The outcome is readiness, NOT a version number.
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
@@ -21,22 +21,25 @@ flowchart TD
     B --> D0["✅ D0 epic issue #5395 filed"]
     D0 --> D1["🟡 D1 compatibility +<br/>forced-closure report"]
     Q1["✅ Q-001 RULED 2026-08-25<br/>M6 advances first, #5381 consumes"] --> M
-    Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M["⏳ Arc 2: 11.1.0 pin-set advance<br/>3 children, pinned ref stays stable<br/>awaiting minimal-advance ruling"]
+    Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M{"⏳ Arc 2 — CONDITIONAL<br/>runs only if Arc 1 leaves M6 short.<br/>Trigger: a NAMED capability that cannot be<br/>implemented at the current pin + its<br/>compile error or missing API"}
     D1 --> CLO["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it;<br/>crypto-class + consensus majors ARE"]
     CLO --> REL["⚠️ #5381 has TWO blockers:<br/>CHaP date AND empty crypton range.<br/>Arc 2 clears only the first"]
     REL --> UP["🟡 crypton ceiling: OUR work, in Arc 2 A2.0<br/>upstream change pinned by<br/>source-repository-package, not awaited"]
     UP --> V26["❓ check cardano-crypto-class 2.6.0.0 first<br/>crypton bound unknown; may moot the task"]
     CLO --> W["✅ Q-004 RULED: waiver DEFERRED<br/>until Arc 2 is actually reached"]
     W --> M
-    S --> M2["❓ OPERATOR: is the goal the BUMP,<br/>or Dijkstra readiness with 11.1.0<br/>as assumed means? Arc 1 NOT gated on it"]
-    M2 --> M
+    RULED["✅ OPERATOR RULED 2026-08-25:<br/>Dijkstra readiness is the goal;<br/>11.1.0 was the assumed MEANS"] --> M
     D1 --> M
     A --> R["🟡 #5209 re-scope — criterion cannot fail<br/>re-cut is binding, built from the census script"]
     R --> S["🟡 Arc 1: stub elimination on the CURRENT pin<br/>6 children, unblocked now, zero blast radius"]
     D0 --> S
     CK["🟡 commissioned check<br/>pinned-ref-must-be-stable<br/>prove RED before trusting it"] --> P
     STB["❓ stable 11.1.x published<br/>no date known"] --> P["⏳ pin flip<br/>its own final gated child"]
-    S --> AU["⏳ outcome audit against the<br/>published artifact, not the source tree"]
+    S --> TRG["🟡 Arc 1 children each record what they<br/>could NOT close on the current pin, and why<br/>— this IS the Arc 2 trigger evidence"]
+    TRG --> M
+    TRG --> AU["⏳ outcome audit against the<br/>published artifact, not the source tree"]
+    S --> DONE{"❓ does Arc 1 close the surface?<br/>if YES: M6 completes with NO ecosystem major,<br/>NO consensus major, NO Hackage jump —<br/>intended outcome, not a shortfall"}
+    DONE --> AU
     P --> AU
     ART["✅ artifact: nightly pre-release line<br/>graduates to Release vYYYY-MM-DD"] --> AU
     AU --> C["⏳ milestone close"]
