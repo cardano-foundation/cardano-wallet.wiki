@@ -24,7 +24,8 @@ flowchart TD
     Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M["⏳ Arc 2: 11.1.0 pin-set advance<br/>3 children, pinned ref stays stable<br/>awaiting minimal-advance ruling"]
     D1 --> CLO["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it;<br/>crypto-class + consensus majors ARE"]
     CLO --> REL["⚠️ #5381 has TWO blockers:<br/>CHaP date AND empty crypton range.<br/>Arc 2 clears only the first"]
-    REL --> UP["⛔ upstream crypton ceiling relaxation<br/>in cardano-crypto-class —<br/>project owner placing it"]
+    REL --> UP["🟡 crypton ceiling: OUR work, in Arc 2 A2.0<br/>upstream change pinned by<br/>source-repository-package, not awaited"]
+    UP --> V26["❓ check cardano-crypto-class 2.6.0.0 first<br/>crypton bound unknown; may moot the task"]
     CLO --> W["✅ Q-004 RULED: waiver DEFERRED<br/>until Arc 2 is actually reached"]
     W --> M
     S --> M2["❓ OPERATOR: is the goal the BUMP,<br/>or Dijkstra readiness with 11.1.0<br/>as assumed means? Arc 1 NOT gated on it"]
@@ -61,6 +62,7 @@ unknown remains, and it is an external date nobody here controls.
 |---|---|---|
 | `Q-001` cardano-addresses ownership | ✅ ruled, then ⚠️ **corrected** | #5293 is superseded by #5381; closeout went to M119. M6 advances the pin-set; #5381 does not race it. `cardano-addresses` is **not** in 11.1.0's forced closure. **Correction 2026-08-25:** my claim that Arc 2 would *unblock* #5381 was false — #5381 also carries an empty `crypton` intersection (`cardano-addresses` 4.0.8 needs `>=1.1 && <1.2`; `cardano-crypto-class` 2.5.x declares `^>=1.0`), which Arc 2 does not clear. The planned release signal is withdrawn. |
 | `Q-004` minimal-advance waiver | ✅ ruled 2026-08-25 | Deferred until Arc 2 is actually reached. Arc 1 needs none. |
+| `crypton` ceiling conflict | 🟡 **task, not a blocker** | **Operator correction 2026-08-25:** I had recorded this as an external wait on an upstream release. It is not — bumping upstream is in scope. `cardano-deps` puts `cardano-base` in the required-clone list and ends its resolution ladder at `source-repository-package`; `cabal.project` already carries five such blocks pinning unreleased upstream commits. Folded into Arc 2 A2.0. First step is cheap: check whether `cardano-crypto-class` 2.6.0.0 already relaxes the ceiling. |
 | `Q-002` prerelease pin | ✅ ruled 2026-08-25 | Decouple: migrate against 11.1.0 now, hold the pinned ref on a stable release, pin flip is its own final gated child. |
 | stable `11.1.x` publication date | ❓ unknown | No date is known and none is inferable. The pin flip waits on it. This is rendered `unknown` rather than queued because nothing here can move it. |
 | Dijkstra HF date vs stable `11.1.x` | ❓ unknown | If the fork lands first, shipping against a prerelease becomes a user-facing release-policy question for the **operator**. Standing instruction: carry the collision early, not late. |
@@ -71,6 +73,23 @@ issue titles and must be settled from the resolver — epic D1 answers it either
 way, and the project owner relays that answer to M119.
 
 ## What changed since the last update
+
+**Operator correction, and it lands on me.** I had recorded #5381's `crypton`
+ceiling conflict as blocked on an upstream release by an outside party. That is
+not how this repository consumes upstream fixes, and `cardano-deps` says so
+plainly — it puts `cardano-base` in the required-clone list, covers "when you
+need a specific commit" with `cardano-addresses` as its own worked example, and
+ends its dependency-resolution ladder at *"Add as source-repository-package"*.
+`cabal.project` already carries **five** such blocks pinning unreleased upstream
+commits, three of them `cardano-foundation` repos. I escalated past a mechanism
+that was already in the file I had read. Bumping upstream is this epic's work;
+it is folded into Arc 2's A2.0, and its cheapest first step is checking whether
+`cardano-crypto-class` 2.6.0.0 already relaxes the bound.
+
+The `crypton` conflict itself is unchanged and still real — the ranges are
+disjoint, so an upstream change is genuinely required. What changed is who makes
+it, not whether it is needed.
+
 
 Both parked decisions were ruled by the project owner and the fence on
 pin-set work is lifted. Migration against 11.1.0 may proceed; the pinned ref
