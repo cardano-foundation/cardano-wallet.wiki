@@ -33,7 +33,9 @@ flowchart TD
     A --> R["🟡 #5209 re-scope — criterion cannot fail<br/>re-cut is binding, built from the census script"]
     R --> S["🟡 Arc 1: stub elimination on the CURRENT pin<br/>6 children, unblocked now, zero blast radius"]
     D0 --> S
-    CK["🟡 commissioned check<br/>pinned-ref-must-be-stable<br/>prove RED before trusting it"] --> P
+    CK["🟡 A1.6 — one reconcile(declared, observed)<br/>over a registry of pin pairs:<br/>pinned-ref-must-be-stable + chap-lockstep<br/>+ node-pin-lockstep. In ARC 1, so it exists<br/>even if Arc 2 never fires"]
+    S --> CK
+    CK --> AU
     STB["❓ stable 11.1.x published<br/>no date known"] --> P["⏳ pin flip<br/>its own final gated child"]
     S --> TRG["🟡 Arc 1 children each record what they<br/>could NOT close on the current pin, and why<br/>— this IS the Arc 2 trigger evidence"]
     TRG --> M
