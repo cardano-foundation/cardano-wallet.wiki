@@ -16,7 +16,7 @@ flowchart LR
     E2 --> E5["#5394 remove Agda + guard"]
     E4 --> E5
   end
-  X["⛔ #5381 cardano-addresses 4.0.8<br/>waits on cardano-crypto-class bump"] --> Z
+  X["⛔ #5381 cardano-addresses 4.0.8<br/>TWO blockers: CHaP index-state<br/>+ crypton ceiling (no ccc admits >=1.1)<br/>node pin-set advance does NOT help"] --> Z
   D["⛔ operator decisions: #5330 · #5115 · mithril ancillary probe"] --> Z
   U["❓ M6/#118 node 11.1.0 — NOT M119<br/>possible #5381 overlap, to arbitrate"]
   burn --> Z
@@ -79,3 +79,25 @@ the costume of progress — that is now an explicit acceptance criterion on #539
 is a separate milestone. Not absorbed, not queued, nothing filed against it.
 Flagged for arbitration: a node pin-set advance is exactly what **#5381** waits
 on, so a real dependency-surface overlap is plausible.
+
+### #5381 — blocker corrected, and it is stuck harder than recorded
+
+Two rulings on this were wrong and both were withdrawn after this desk
+re-derived rather than complied. Settled position, **two independent blockers,
+neither sufficient alone**:
+
+1. **Visibility** — `cabal.project:56` pins CHaP `2026-07-20T14:49:58Z`;
+   `cardano-addresses-4.0.8` entered CHaP `2026-08-16`. Invisible to the solver.
+2. **Solvability** — `cardano-crypto-class ==2.3.3.0` declares `crypton ^>=1.0`
+   (= `<1.1`); `cardano-addresses-4.0.8` declares `crypton >=1.1 && <1.2`.
+   **Intersection empty.**
+
+**No published `cardano-crypto-class` admits `crypton >=1.1`** — 2.3.3.0,
+2.4.0.0, and 2.5.0.0 (the version `cardano-node` 11.1.0 requires) all declare
+`^>=1.0`. **A node pin-set advance therefore does not unblock this**, which also
+corrects an assumption on the M6 side.
+
+Public record corrected on the issue with the intersection shown, not described.
+The real unblock — raising `cardano-crypto-class`'s ceiling upstream — is filed
+as a candidate with a named-uncertainty estimate and **not started**; placement
+is the project owner's, as it is another organization's repository.
