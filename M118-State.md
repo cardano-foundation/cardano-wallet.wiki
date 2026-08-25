@@ -6,31 +6,26 @@ Outcome: the wallet is READY for the Dijkstra hard fork — every era code path
 implemented and exercised. The outcome is readiness, NOT a version number.
 
 
-> ## ⛔ PARKED — 2026-08-25T11:40Z, budget pause
+> ## ✅ RELEASED — 2026-08-25T13:20Z. Work has resumed.
 >
-> **This milestone is parked. It is not progressing, and nobody is at the desk.**
+> The 11:40Z budget park is **lifted for Cardano Wallet only**.
 >
-> - **Order:** `/tmp/machine/pausa/BUDGET-PAUSE-2026-08-25T1140Z-wallet-too.md`,
->   sha256 `d4c7e6a9bef2640243523aa9a7e4f8b207f560ec54525262e5b4eb0b6eba1e20`
->   (recomputed at this desk, matches).
-> - **Authority:** human operator — *"pause that as well"* — relayed through the
->   Cardano Wallet project owner. It supersedes the 09:48Z full Wallet release
->   that put this milestone in motion this morning. **M6 has no exemption.**
-> - **In flight at the moment of the stop:** Arc 1 was the active programme,
->   ungated, with children A1.0–A1.6 mapped but none merged. The epic owner
->   (`#5395`) was mid-planning on A1.6's staffing. Nothing was building, nothing
->   was merged, no PR was open. Everything established is **preserved as
->   evidence, not discarded for being incomplete.**
-> - **Held and explicitly unstarted:** the bounded question
->   `crypto-class-2.6.0.0-vs-node-aligned-pin-set`.
-> - **What releases it:** only a later **written operator release naming
->   `BUDGET-PAUSE-2026-08-25T1140Z-wallet-too.md` and Cardano Wallet**, arriving
->   through the project owner. Midnight, silence, a budget reset, or a quiet
->   pane is **not** release.
->
-> Everything below this banner describes the state as of the stop. Treat any
-> "active" or "next" marking as *what was active when work halted*, not as work
-> in progress now.
+> - **Release:** `/tmp/machine/pausa/RELEASE-2026-08-25T1320Z-wallet-full.md`,
+>   sha256 `14d760baead40a8d7881397be276528d840bfe51523501c9978c2716304c4e10`
+>   (recomputed at this desk, matches). Authority: human operator. It releases
+>   `BUDGET-PAUSE-2026-08-25T1140Z-wallet-too.md` (`d4c7e6a9…`, also
+>   re-verified). The operator is knowingly reopening a metered lane.
+> - **Parked** 11:40Z → **released** 13:20Z. Both ends of the gap are now on the
+>   public record.
+> - **Reconciled before mutating, not assumed.** `origin/master` moved
+>   `346786a1` → `0a7332482c` during the park (#5326's drain landed as PR
+>   #5388, plus #5363). The census was re-derived **at `origin/master`** without
+>   touching the read-only checkout: **44 across 15 files — unchanged.**
+>   #5326's drain does not touch the Dijkstra surface. Positive control passed,
+>   so the unchanged count is evidence rather than a stalled instrument.
+> - **Protected file** `.llm/issue-5309-unit-memory-analysis.md` re-verified
+>   intact at `71e6dee8…`.
+
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
@@ -81,6 +76,7 @@ Order only — no task here carries a duration estimate, so no bar has a width.
 | unit | state | note |
 |---|---|---|
 | epic **#5395** `e-node-11.1.0` | 🟡 | https://github.com/cardano-foundation/cardano-wallet/issues/5395 — filed 2026-08-25. Arc 1 (6 children, stub elimination on the current pin, unblocked now, 4 parallel-safe) + Arc 2 (3 children, pin-set advance, last one is the gated pin flip) + 4 commissioned checks, all `enforced: NONE` today. Lane: `wallet:5` pane `%121`. |
+| upstream-bump **sanity ticket** (investigation, no mutation) | 🟡 dispatched | Operator-directed and operator-staffed: TO `grok`, CO `qwen`, auditor `claude` Sonnet. Scope is **two repos only** — `cardano-ledger-read` and `cardano-balance-transaction` — and is fenced by the operator's own words: *"no code mutation madness, only sanity checks."* No `.hs`/`.cabal`/`cabal.project`/`flake.nix` edit, no pin moved, no PR opened. Does **not** fire Arc 2. |
 | #5209 Dijkstra era support | 🟡 | title stale (names a 10.6.2 bump the repo left behind) and acceptance criterion cannot fail; being re-cut |
 | Dijkstra implementation slices | ❓ | not decomposable until upstream era-promotion facts are established |
 | outcome audit | ⏳ | procedure not yet written; recorded so completion cannot be claimed by counting epics |
