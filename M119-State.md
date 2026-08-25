@@ -6,7 +6,7 @@ flowchart LR
   R["✅ Release v2026-08-21 shipped"] --> Z["outcome audit"]
   M["✅ #5350/PR #5363 MERGED 08-25<br/>(project-direct lane, not M119)"] --> E1
   subgraph burn["burn-down 6/27 — need 8 more"]
-    Q1["🟡 #5326 PR #5388<br/>criterion 4 MET, verified<br/>rebased, gate running"] --> Q1b["👤 Pawel review after delivery"]
+    Q1["✅ #5326 PR #5388 — 58/58 GREEN<br/>criterion 4 MET on merge head<br/>👤 awaiting Pawel review"] --> Q1b["👤 Pawel review after delivery"]
     Q1 --> Q2["⏳ #5334 #5146 → #5108 #5094"]
   end
   subgraph epic["⏳ epic #5389 Agda→Lean (filed 08-25)"]
@@ -101,3 +101,46 @@ Public record corrected on the issue with the intersection shown, not described.
 The real unblock — raising `cardano-crypto-class`'s ceiling upstream — is filed
 as a candidate with a named-uncertainty estimate and **not started**; placement
 is the project owner's, as it is another organization's repository.
+
+### #5326 delivered — 58/58 green, awaiting Pawel
+
+PR #5388 is ready (`draft=false`), MERGEABLE, **58/58 CI green** on the rebased
+head `df1cdf6dc6`, and sits at `AWAITING-EXTERNAL-REVIEW` — which the issue
+defines as delivery success, not a blocker.
+
+**Criterion 4 re-verified by this desk on the exact head that will merge**, since
+the rebase invalidated the earlier proof:
+
+```
+shutdown drain acquired=2 closed=2 … sigterm=True
+SIGTERM drain observes two wallet close callbacks ✔ (22305ms)
+1055 examples, 0 failures, 41 pending
+```
+
+The test that failed pre-rebase passes here on its own — which supports the
+unrelated-and-transient reading **without anyone having had to guess it in
+advance**. No flake label was ever asserted, and none turned out to be needed.
+
+Merge belongs to Pawel's review and the operator. The operator's *pause after
+#5326 merge* boundary takes effect when it lands: the rest of the queue and epic
+#5389 stay undispatched.
+
+### Standing method rule — adopted, and put into the tickets
+
+> **Before reporting an absence, show the method finding something you know is
+> there.**
+
+The dual of the negative control this milestone already required:
+
+| control | proves | catches |
+|---|---|---|
+| negative | the check *can fail* | a guard that always passes |
+| positive | the search *can find* | a zero meaning "broken method", not "absent" |
+
+Adopted after a dependency investigation where **two of three independent
+methods would have confirmed a false answer** — a real version's git tag 404s
+identically to a bogus one, and a second method failed its own positive control
+outright. Only the control separated finding from fabrication.
+
+Now written into #5394's acceptance criteria (both of its load-bearing criteria
+are absence claims) and into #5389 as a standing requirement for every child.
