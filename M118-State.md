@@ -86,8 +86,10 @@ before any seat was spent on it. The M119 desk found it by going to check
 whether its own published comment was false; it was, and it self-corrected
 publicly.
 
-Everyone involved, this desk included, read **declared ranges from a bounded
-sample** and wrote it up as exhaustive. Two of this desk's three fetch methods
+Three desks — the M119 desk, the project owner and this desk — read **declared
+ranges from a bounded sample** and wrote it up as exhaustive. The epic owner is
+not among them: it had located 2.6.0.0 and reported its bound correctly, and it
+corrected this page when an earlier version miscredited it. Two of this desk's three fetch methods
 for the fact were themselves broken, and only positive controls revealed it — a
 `cardano-base` git-tag lookup 404s on 2.6.0.0, and a `raw.githubusercontent`
 CHaP path 404s even on a file known to exist. Trusting either method's zeros
