@@ -27,6 +27,34 @@ implemented and exercised. The outcome is readiness, NOT a version number.
 >   intact at `71e6dee8…`.
 
 
+
+## The work: use `cardano-deps` to bump to cardano-node 11.1.0
+
+This milestone executes the `cardano-deps` dependency-bump workflow with target
+**`cardano-node` 11.1.0**. Dijkstra era support is the *outcome*; the bump is the
+*work* that gets there.
+
+The workflow, in dependency order:
+
+1. **Each upstream `source-repository-package` dep moves its own pin set to
+   11.1.0**, then the wallet consumes those commits.
+   - `cardano-ledger-read` — **already done upstream**: PR **#22**, branch
+     `chore/issue-21-node-11-1-0`, head **`49b325ca99`**, open. Consume it.
+   - `cardano-balance-transaction` — **not done**: the wallet pin is still the
+     11.0.1 pin set (PR #42). **Author the 11.1.0 branch**, using #22 as the
+     pattern.
+2. **Wallet pin set moves**: `cabal.project` constraints block to the 11.1.0
+   package versions, CHaP and hackage `index-state` in lockstep, `flake.nix`
+   `cardano-node-runtime` ref, `flake.lock` CHaP aligned to the node's own CHaP
+   rev.
+3. **`.cabal` bounds updated in sublibrary topological order**, one commit per
+   sublibrary, per `cardano-deps`.
+4. **Dijkstra era code paths** completed as the adaptation lands.
+
+Standing constraint from `A-002`: the pinned node **ref** stays on a stable
+release until a stable `11.1.x` exists. The migration proceeds against 11.1.0;
+the ref flip is its own final gated step.
+
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 ## Where the milestone is
@@ -43,7 +71,8 @@ flowchart TD
     B --> D0["✅ D0 epic issue #5395 filed"]
     D0 --> D1["🟡 D1 compatibility +<br/>forced-closure report"]
     Q1["✅ Q-001 RULED 2026-08-25<br/>M6 advances first, #5381 consumes"] --> M
-    Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M{"⏳ Arc 2 — CONDITIONAL<br/>runs only if Arc 1 leaves M6 short.<br/>Trigger: a NAMED capability that cannot be<br/>implemented at the current pin + its<br/>compile error or missing API"}
+    Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> UP2["🟡 UPSTREAM PIN-SET MOVES to 11.1.0<br/>ledger-read: PR #22 EXISTS, consume 49b325ca<br/>balance-tx: no 11.1.0 branch, AUTHOR it"] --> M
+    M{"⏳ Arc 2 — CONDITIONAL<br/>runs only if Arc 1 leaves M6 short.<br/>Trigger: a NAMED capability that cannot be<br/>implemented at the current pin + its<br/>compile error or missing API"}
     D1 --> CLO["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it;<br/>crypto-class + consensus majors ARE"]
     CLO --> REL["⚠️ #5381 has TWO blockers:<br/>CHaP date AND empty crypton range.<br/>Arc 2 clears only the first"]
     REL --> UP["✅ crypton ceiling: upstream ALREADY shipped it<br/>crypto-class 2.6.0.0 declares ^>=1.1<br/>— A2.0 upstream sub-deliverable CUT"]
@@ -53,7 +82,7 @@ flowchart TD
     RULED["✅ OPERATOR RULED 2026-08-25:<br/>Dijkstra readiness is the goal;<br/>11.1.0 was the assumed MEANS"] --> M
     D1 --> M
     A --> R["🟡 #5209 re-scope — criterion cannot fail<br/>re-cut is binding, built from the census script"]
-    R --> S["🟡 Arc 1: stub elimination on the CURRENT pin<br/>6 children, unblocked now, zero blast radius"]
+    R --> S["⚠️ Arc 1: stub elimination — PREMISE IN DOUBT<br/>built on all-Dijkstra-work-is-wallet-side;<br/>upstream feat/dijkstra-era + 001-dijkstra-recent-era<br/>exist on cardano-balance-transaction. Re-check first."]
     D0 --> S
     CK["🟡 A1.6 — one reconcile(declared, observed)<br/>over a registry of pin pairs:<br/>pinned-ref-must-be-stable + chap-lockstep<br/>+ node-pin-lockstep. In ARC 1, so it exists<br/>even if Arc 2 never fires"]
     S --> CK
@@ -76,7 +105,10 @@ Order only — no task here carries a duration estimate, so no bar has a width.
 | unit | state | note |
 |---|---|---|
 | epic **#5395** `e-node-11.1.0` | 🟡 | https://github.com/cardano-foundation/cardano-wallet/issues/5395 — filed 2026-08-25. Arc 1 (6 children, stub elimination on the current pin, unblocked now, 4 parallel-safe) + Arc 2 (3 children, pin-set advance, last one is the gated pin flip) + 4 commissioned checks, all `enforced: NONE` today. Lane: `wallet:5` pane `%121`. |
-| upstream-bump **sanity ticket** (investigation, no mutation) | 🟡 dispatched | Operator-directed and operator-staffed: TO `grok`, CO `qwen`, auditor `claude` Sonnet. Scope is **two repos only** — `cardano-ledger-read` and `cardano-balance-transaction` — and is fenced by the operator's own words: *"no code mutation madness, only sanity checks."* No `.hs`/`.cabal`/`cabal.project`/`flake.nix` edit, no pin moved, no PR opened. Does **not** fire Arc 2. |
+| **upstream pin-set moves to node 11.1.0** (`cardano-deps` workflow) | 🟡 active | The real work. Each `source-repository-package` dep moves its own pin set to 11.1.0; the wallet then consumes those commits. Seats: TO `grok`, CO `qwen`, auditor `claude` Sonnet. |
+| ↳ `cardano-ledger-read` | 🟡 **exists upstream, consume it** | PR **#22** `chore: move pin set from cardano-node 11.0.1 to 11.1.0`, branch `chore/issue-21-node-11-1-0`, head **`49b325ca99`**, **OPEN**. Real code: `TPraos.BHeader`→`.BlockHeader`, `Praos.Header` relocated out of `ouroboros-consensus` into `cardano-protocol-tpraos`, KES `fixedSize`, `PackageImports`, plus `cabal.project`/`.cabal`/`flake.*`. **Wallet target is `49b325ca`, not `main`'s `54f91a7187`.** |
+| ↳ `cardano-balance-transaction` | 🟡 **must be authored** | Wallet pin `c3a340d1` = merge of PR #42 `chore/issue-41-node-11-0-1`, i.e. still the **11.0.1** pin set. **No `node-11-1-0` branch exists.** Author it following #22 as the pattern. |
+| ↳ upstream branches not yet assessed | ❓ | `feat/dijkstra-era` (ahead 6/behind 43), `001-dijkstra-recent-era` (ahead 1/behind 34), `002-remove-cardano-api`, `fix/relax-cardano-addresses-constraint` — all on `cardano-balance-transaction`. The first two bear on Arc 1's premise. |
 | #5209 Dijkstra era support | 🟡 | title stale (names a 10.6.2 bump the repo left behind) and acceptance criterion cannot fail; being re-cut |
 | Dijkstra implementation slices | ❓ | not decomposable until upstream era-promotion facts are established |
 | outcome audit | ⏳ | procedure not yet written; recorded so completion cannot be claimed by counting epics |
@@ -102,6 +134,34 @@ issue titles and must be settled from the resolver — epic D1 answers it either
 way, and the project owner relays that answer to M119.
 
 ## What changed since the last update
+
+**The picture of the upstream work was wrong and is corrected.** Every
+"docs-only no-op" statement published earlier today was measured against each
+repo's `main`. `main` was the wrong denominator.
+
+Per `cardano-deps`, a node 11.1.0 bump means each ecosystem dependency moves its
+own pin set to 11.1.0 and the wallet consumes those commits. For
+**`cardano-ledger-read` that work already exists** — PR **#22**, branch
+`chore/issue-21-node-11-1-0`, head `49b325ca99`, open — and it is real code:
+`Praos.Header` relocated out of `ouroboros-consensus` into
+`cardano-protocol-tpraos`, `TPraos.BHeader` renamed, KES `fixedSize`, plus the
+pin set itself. The wallet's target is that commit, **not** `main`'s tip. For
+**`cardano-balance-transaction` it does not exist** — the wallet pin is still the
+11.0.1 pin set and the 11.1.0 branch has to be authored.
+
+Two published negative results were false: the epic's *"no 11.1.0 adaptation
+exists upstream"* and this desk's *"the delta is docs-only"*. Both ran positive
+controls **on the instrument** and neither ran one on the **search space**. A
+working instrument aimed at the wrong denominator returns a confident wrong
+answer, and no amount of instrument control catches it. New rule in every brief:
+**when reporting an absence upstream, state the search space and justify it —
+`main` is not "upstream".**
+
+Consequence for **Arc 1**: it was decomposed on the premise that all Dijkstra
+adaptation is wallet-side. `cardano-balance-transaction` carries
+`feat/dijkstra-era` and `001-dijkstra-recent-era`. That premise is now in doubt
+and is re-checked before the decomposition is trusted.
+
 
 **The `crypton` blocker was never real in the form four desks recorded it.**
 `cardano-crypto-class` 2.6.0.0 has declared `crypton ^>=1.1` since 2026-07-27,
