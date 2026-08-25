@@ -24,8 +24,8 @@ flowchart TD
     Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M{"⏳ Arc 2 — CONDITIONAL<br/>runs only if Arc 1 leaves M6 short.<br/>Trigger: a NAMED capability that cannot be<br/>implemented at the current pin + its<br/>compile error or missing API"}
     D1 --> CLO["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it;<br/>crypto-class + consensus majors ARE"]
     CLO --> REL["⚠️ #5381 has TWO blockers:<br/>CHaP date AND empty crypton range.<br/>Arc 2 clears only the first"]
-    REL --> UP["🟡 crypton ceiling: OUR work, in Arc 2 A2.0<br/>upstream change pinned by<br/>source-repository-package, not awaited"]
-    UP --> V26["❓ check cardano-crypto-class 2.6.0.0 first<br/>crypton bound unknown; may moot the task"]
+    REL --> UP["✅ crypton ceiling: upstream ALREADY shipped it<br/>crypto-class 2.6.0.0 declares ^>=1.1<br/>— A2.0 upstream sub-deliverable CUT"]
+    UP --> V26["🟡 the blocker MOVED, it did not vanish:<br/>neither the current pin nor 11.1.0 delivers 2.6.0.0<br/>— can the wallet carry it and stay node-coherent?<br/>settle from RESOLVER output, not declared ranges"]
     CLO --> W["✅ Q-004 RULED: waiver DEFERRED<br/>until Arc 2 is actually reached"]
     W --> M
     RULED["✅ OPERATOR RULED 2026-08-25:<br/>Dijkstra readiness is the goal;<br/>11.1.0 was the assumed MEANS"] --> M
@@ -65,7 +65,8 @@ unknown remains, and it is an external date nobody here controls.
 |---|---|---|
 | `Q-001` cardano-addresses ownership | ✅ ruled, then ⚠️ **corrected** | #5293 is superseded by #5381; closeout went to M119. M6 advances the pin-set; #5381 does not race it. `cardano-addresses` is **not** in 11.1.0's forced closure. **Correction 2026-08-25:** my claim that Arc 2 would *unblock* #5381 was false — #5381 also carries an empty `crypton` intersection (`cardano-addresses` 4.0.8 needs `>=1.1 && <1.2`; `cardano-crypto-class` 2.5.x declares `^>=1.0`), which Arc 2 does not clear. The planned release signal is withdrawn. |
 | `Q-004` minimal-advance waiver | ✅ ruled 2026-08-25 | Deferred until Arc 2 is actually reached. Arc 1 needs none. |
-| `crypton` ceiling conflict | 🟡 **task, not a blocker** | **Operator correction 2026-08-25:** I had recorded this as an external wait on an upstream release. It is not — bumping upstream is in scope. `cardano-deps` puts `cardano-base` in the required-clone list and ends its resolution ladder at `source-repository-package`; `cabal.project` already carries five such blocks pinning unreleased upstream commits. Folded into Arc 2 A2.0. First step is cheap: check whether `cardano-crypto-class` 2.6.0.0 already relaxes the ceiling. |
+| `crypton` ceiling conflict | ✅ **resolved upstream — scope cut** | `cardano-crypto-class` **2.6.0.0** declares `crypton ^>=1.1`, intersecting `cardano-addresses` 4.0.8 exactly. It entered CHaP 2026-07-27 — a month before four separate desks asserted no such version existed. A2.0's upstream sub-deliverable is cut; nothing is cloned, widened, forked or upstreamed. Found by the M119 desk checking whether its *own* published claim was false. |
+| crypto-class 2.6.0.0 vs the node-aligned pin set | 🟡 open question, not a blocker | The blocker **moved** rather than vanished. `cabal.project:191` pins `==2.3.3.0` inside the node-11.0.1 block; node 11.1.0 carries 2.5.0.0. **Neither delivers 2.6.0.0**, so adopting it means deliberately diverging from the node-aligned pin set — the exact hazard `node-pin-lockstep` exists to catch, caught before that check was ever built. To be settled from resolver output, not declared ranges. Not an Arc 2 trigger. |
 | `Q-002` prerelease pin | ✅ ruled 2026-08-25 | Decouple: migrate against 11.1.0 now, hold the pinned ref on a stable release, pin flip is its own final gated child. |
 | stable `11.1.x` publication date | ❓ unknown | No date is known and none is inferable. The pin flip waits on it. This is rendered `unknown` rather than queued because nothing here can move it. |
 | Dijkstra HF date vs stable `11.1.x` | ❓ unknown | If the fork lands first, shipping against a prerelease becomes a user-facing release-policy question for the **operator**. Standing instruction: carry the collision early, not late. |
@@ -76,6 +77,26 @@ issue titles and must be settled from the resolver — epic D1 answers it either
 way, and the project owner relays that answer to M119.
 
 ## What changed since the last update
+
+**The `crypton` blocker was never real in the form four desks recorded it.**
+`cardano-crypto-class` 2.6.0.0 has declared `crypton ^>=1.1` since 2026-07-27,
+which intersects `cardano-addresses` 4.0.8 exactly. A2.0's upstream
+sub-deliverable — clone `cardano-base`, widen a bound, consume a fork — is cut
+before any seat was spent on it. The M119 desk found it by going to check
+whether its own published comment was false; it was, and it self-corrected
+publicly.
+
+Everyone involved, this desk included, read **declared ranges from a bounded
+sample** and wrote it up as exhaustive. Two of this desk's three fetch methods
+for the fact were themselves broken, and only positive controls revealed it — a
+`cardano-base` git-tag lookup 404s on 2.6.0.0, and a `raw.githubusercontent`
+CHaP path 404s even on a file known to exist. Trusting either method's zeros
+would have "confirmed" the wrong answer twice. The operative rule, now carried
+into every child brief involving a search: **before reporting an absence, show
+the method finding something you know is there.**
+
+The blocker moved rather than disappeared — see the new open question above.
+
 
 **Operator correction, and it lands on me.** I had recorded #5381's `crypton`
 ceiling conflict as blocked on an upstream release by an outside party. That is
