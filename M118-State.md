@@ -18,16 +18,20 @@ claimed by three places at once.
 ```mermaid
 flowchart TD
     A["✅ intake + census<br/>2026-08-25"] --> B["✅ epic e-node-11.1.0<br/>dispatched, pane %121"]
-    B --> D0["🟡 D0 file epic issue<br/>bare URL owed to the operator"]
+    B --> D0["✅ D0 epic issue #5395 filed"]
     D0 --> D1["🟡 D1 compatibility +<br/>forced-closure report"]
     Q1["✅ Q-001 RULED 2026-08-25<br/>M6 advances first, #5381 consumes"] --> M
-    Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M["🟡 migrate against 11.1.0<br/>pinned ref stays on stable"]
-    D1 --> CLO["🟡 is cardano-addresses in the<br/>forced closure? settle from the<br/>resolver, not from issue titles"]
-    CLO --> REL["⏳ project owner relays<br/>the answer to M119"]
+    Q2["✅ Q-002 RULED 2026-08-25<br/>decouple: migrate now, hold the pin"] --> M["⏳ Arc 2: 11.1.0 pin-set advance<br/>3 children, pinned ref stays stable<br/>awaiting minimal-advance ruling"]
+    D1 --> CLO["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it;<br/>crypto-class + consensus majors ARE"]
+    CLO --> REL["🟡 project owner relays to M119:<br/>#5381 blocked-on reason is WRONG —<br/>real blocker is CHaP index-state date"]
+    CLO --> W["🟡 Q-004 minimal-advance waiver<br/>recorded acceptance, due before Arc 2"]
+    W --> M
+    S --> M2["❓ does Arc 1 close enough that<br/>Arc 2 is unnecessary for the outcome?"]
+    M2 --> M
     D1 --> M
-    A --> R["🟡 #5209 re-scope — the criterion<br/>cannot fail; re-cut is binding"]
-    R --> S["⏳ Dijkstra implementation slices<br/>order not yet derivable"]
-    M --> S
+    A --> R["🟡 #5209 re-scope — criterion cannot fail<br/>re-cut is binding, built from the census script"]
+    R --> S["🟡 Arc 1: stub elimination on the CURRENT pin<br/>6 children, unblocked now, zero blast radius"]
+    D0 --> S
     CK["🟡 commissioned check<br/>pinned-ref-must-be-stable<br/>prove RED before trusting it"] --> P
     STB["❓ stable 11.1.x published<br/>no date known"] --> P["⏳ pin flip<br/>its own final gated child"]
     S --> AU["⏳ outcome audit against the<br/>published artifact, not the source tree"]
@@ -42,7 +46,7 @@ Order only — no task here carries a duration estimate, so no bar has a width.
 
 | unit | state | note |
 |---|---|---|
-| epic `e-node-11.1.0` | 🟡 | live in `wallet:5` pane `%121`, `START` 2026-08-25T10:15:26Z. Working D0 (file the epic issue — the operator asked for its URL by name) and D1 (compatibility + prerelease evidence). No pin change may be dispatched until Q-001/Q-002 are ruled. |
+| epic **#5395** `e-node-11.1.0` | 🟡 | https://github.com/cardano-foundation/cardano-wallet/issues/5395 — filed 2026-08-25. Arc 1 (6 children, stub elimination on the current pin, unblocked now, 4 parallel-safe) + Arc 2 (3 children, pin-set advance, last one is the gated pin flip) + 4 commissioned checks, all `enforced: NONE` today. Lane: `wallet:5` pane `%121`. |
 | #5209 Dijkstra era support | 🟡 | title stale (names a 10.6.2 bump the repo left behind) and acceptance criterion cannot fail; being re-cut |
 | Dijkstra implementation slices | ❓ | not decomposable until upstream era-promotion facts are established |
 | outcome audit | ⏳ | procedure not yet written; recorded so completion cannot be claimed by counting epics |
@@ -80,8 +84,8 @@ to fail before it is trusted.
 Earlier today: the epic owner was dispatched to `wallet:5` pane `%121`
 (`START` 10:15:26Z, brief sha256-verified). Intake re-derived against `master`
 `346786a1`: the repo pins node **11.0.1**, not the 10.6.2 named in #5209's
-title; the real Dijkstra stub surface is **32** `error` sites across 13 files
-plus one multi-line string plus **6** silently `pending` era tests — not 13 —
+title; the real Dijkstra stub surface is **44** items across **15** files (38 error
+stubs counted multi-line-aware, plus 6 silently `pending` era tests) — not 13 —
 and #5209's own acceptance grep matches only 6 of at least five message shapes,
-so it can pass with roughly 32 of 38 stubs still live. Re-cutting that criterion
+so it can pass with roughly 38 of the 44 stubs still live. Re-cutting that criterion
 is now binding, and it must be shown red on today's tree before it is believed.
