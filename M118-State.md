@@ -109,7 +109,7 @@ flowchart TD
     STACK["⚠️ #5399 base = #5402's branch<br/>INTENDED, operator-instructed"] --> UNST
     STACK --> COUP["⛔ M6 COUPLED to #5402:<br/>if it is abandoned, contra-tracer 0.2<br/>conflict resurrects and this bump<br/>has NO independent answer"]
     INV["✅ census 44 / control passed<br/>held at 8 levels AND across the rebase"] --> L7
-    UP2["🟡 UPSTREAM PIN-SET MOVES to 11.1.0<br/>ledger-read: PR #22 EXISTS, consume 49b325ca<br/>balance-tx: no 11.1.0 branch, AUTHOR it"] --> T
+    UP2["✅ UPSTREAM PIN-SET MOVES DONE + CONSUMED<br/>ledger-read PR #22 MERGED, pinned f4d3f064<br/>balance-tx PR #46 MERGED, pinned d0360834"] --> T
     Q2["✅ Q-002 RULED — decouple:<br/>migrate now, hold the pin"] --> UP2
     Q1["✅ Q-001 RULED — M6 advances first,<br/>#5381 consumes"] --> M
     D1["✅ closure settled from the resolver:<br/>cardano-addresses NOT in it"] --> REL["⚠️ #5381 has TWO blockers:<br/>CHaP date AND empty crypton range"]
@@ -118,7 +118,7 @@ flowchart TD
     M{"⏳ Arc 2 — CONDITIONAL<br/>runs only if Arc 1 leaves M6 short"}
     W["✅ Q-004 RULED: waiver DEFERRED"] --> M
     A --> R["🟡 #5209 re-scope — criterion cannot fail"]
-    R --> S["⚠️ Arc 1: stub elimination — PREMISE IN DOUBT<br/>upstream feat/dijkstra-era + 001-dijkstra-recent-era<br/>exist on cardano-balance-transaction. Re-check first."]
+    R --> S["⛔ Arc 1: PREMISE SETTLED FALSE — RE-DECOMPOSE<br/>upstream carries MERGED Dijkstra feature work<br/>(upgradeToOutputDijkstra #24; balance-tx PR #13).<br/>The 44 stubs are CONSUME-upstream, not implement-from-nothing."]
     S --> CK["🟡 A1.6 — one reconcile(declared, observed)<br/>over a registry of pin pairs. Strong metered seat (A-009)."]
     CK --> AU["⏳ outcome audit against the<br/>published artifact, not the source tree"]
     STB["❓ stable 11.1.x published<br/>no date known"] --> P["⏳ pin flip<br/>its own final gated child"] --> AU
@@ -130,6 +130,31 @@ flowchart TD
 ```
 
 Order only — no task here carries a duration estimate, so no bar has a width.
+
+## ⚠️ Arc 1's premise is settled — and it is FALSE
+
+Arc 1 was decomposed on the premise that **all Dijkstra adaptation is
+wallet-side**. It is not. Upstream carries **merged Dijkstra feature work**, not
+just pin sets:
+
+| evidence | |
+|---|---|
+| `cardano-ledger-read` `025829fa` | `feat: add upgradeToOutputDijkstra (#24)`, 2026-08-25 |
+| `cardano-ledger-read` `3a953232`, `3c894717` | `…add Dijkstra era`, 2026-03-13 |
+| `cardano-balance-transaction` PR **#13** | `Replace Babbage with Dijkstra in RecentEra` — **MERGED** |
+
+Control: the same commit-message filter returns **0** for a token that cannot
+appear, so these are hits rather than a matcher that matches anything.
+
+The two branches previously flagged as unassessed are **leftovers**, not live
+work — `feat/dijkstra-era` is ahead 6 / behind 49, `001-dijkstra-recent-era`
+ahead 1 / behind 40, and their PRs already merged.
+
+**Consequence: Arc 1 must be re-decomposed.** Its 44 stubs are not "implement
+Dijkstra from nothing" — they are largely **"consume the upstream Dijkstra APIs
+that already exist"**, and the branch already pins the commits that carry them.
+That is a different, smaller and better-defined shape of work, and the
+decomposition must be rebuilt before children are dispatched against it.
 
 ## The work: use `cardano-deps` to bump to cardano-node 11.1.0
 
@@ -168,10 +193,9 @@ the ref flip is its own final gated step.
 | ↳ `L7` benchmarks | 🟡 re-certifying | `cardano-wallet-benchmarks`, `cardano-wallet-blackbox-benchmarks`. `Q-001` ruled: re-certify at `6dd77f1`, not the rewritten `71f7c29`. **Tree objects proven identical across the rebase** (`lib/benchmarks` `7a91c239c45039ef…`, `lib/wallet-benchmarks` `0d27ab86dea1e2da…`) with a control showing 3 changed paths under `lib/cardano-wallet-tracing` — so the method detects difference where difference exists, and the no-change proof transfers. Fresh **codex** auditor seated (CO is claude; alternation). |
 | ↳ temporary carry `b42b244` | ✅ **dropped** | The rebase onto #5402's tip `1ca16ca` removed it — verified with `merge-base --is-ancestor` returning false while the object still exists. Another epic's code no longer rides under this PR. |
 | ↳ un-stacking #5399 | ⏳ **owed** | After #5402 merges: rebase onto `master`, retarget the base, 16 commits replay unchanged. Named now so it is not discovered later. |
-| **upstream pin-set moves to node 11.1.0** | 🟡 **still open** | `cardano-deps` step 1, which the 28-package bump did **not** cover. |
-| ↳ `cardano-ledger-read` | 🟡 **exists upstream, consume it** | PR **#22** `chore: move pin set from cardano-node 11.0.1 to 11.1.0`, branch `chore/issue-21-node-11-1-0`, head **`49b325ca99`**, **OPEN**. Real code: `TPraos.BHeader`→`.BlockHeader`, `Praos.Header` relocated out of `ouroboros-consensus` into `cardano-protocol-tpraos`, KES `fixedSize`, `PackageImports`. **Wallet target is `49b325ca`, not `main`'s `54f91a7187`.** |
-| ↳ `cardano-balance-transaction` | 🟡 **must be authored** | Wallet pin `c3a340d1` = merge of PR #42 `chore/issue-41-node-11-0-1`, i.e. still the **11.0.1** pin set. **No `node-11-1-0` branch exists.** Author it following #22 as the pattern. |
-| ↳ upstream branches not yet assessed | ❓ | `feat/dijkstra-era` (ahead 6/behind 43), `001-dijkstra-recent-era` (ahead 1/behind 34), `002-remove-cardano-api`, `fix/relax-cardano-addresses-constraint` — all on `cardano-balance-transaction`. The first two bear on Arc 1's premise. |
+| **upstream pin-set moves to node 11.1.0** | ✅ **DONE and CONSUMED** | Both moved upstream AND already pinned by the branch. Measured at `6dd77f1`'s `cabal.project`, not assumed. |
+| ↳ `cardano-ledger-read` | ✅ consumed | Pin `242c5c85` → **`f4d3f064`**, which contains `d5847e29` "chore: move pin set from cardano-node 11.0.1 to 11.1.0 (#22)" — PR #22 **MERGED** 2026-08-25T17:14:54Z (compare: ahead 2, behind 0). |
+| ↳ `cardano-balance-transaction` | ✅ consumed | Pin `c3a340d1` → **`d0360834`** (`main`), which contains `f42d01a5` = PR **#46**, **MERGED**. My "no 11.1.0 branch exists, author it" finding was **correct when made and is now stale**: issue #45 opened 13:57Z, PR #46 opened 19:21Z, my search ran ~17:02Z — between the two. Control: the old pin `c3a340d1` measures `behind=10` against `main`, so the containment test discriminates. |
 | #5209 Dijkstra era support | 🟡 | title stale (names a 10.6.2 bump the repo left behind) and acceptance criterion cannot fail; being re-cut |
 | A1.6 reconcile check | ⏳ | Held for a **strong metered** ticket-owner seat per `A-009`. Has a **fourth** registered pin pair (`srp-pin-set-vs-node-target`). |
 | outcome audit | ⏳ | procedure not yet written; recorded so completion cannot be claimed by counting epics |
@@ -192,6 +216,20 @@ the ref flip is its own final gated step.
 | Dijkstra HF date vs stable `11.1.x` | ❓ unknown | If the fork lands first, shipping against a prerelease becomes a user-facing release-policy question for the **operator**. |
 
 ## What changed since the last update
+
+**Two of this page's own claims were stale within the hour and are corrected
+above.** The upstream pin-set moves are not "still open" — both are merged AND
+already consumed by the branch. And Arc 1's premise is no longer "in doubt": it
+is settled, and false. Re-measuring on release rather than trusting yesterday's
+record is what surfaced both.
+
+**A negative result about upstream carries an expiry, not just a search space.**
+My "no 11.1.0 branch exists on `cardano-balance-transaction`, it must be
+authored" was **correct when measured** — issue #45 opened 13:57Z, PR #46 opened
+19:21Z, and my search ran between them at ~17:02Z. It was true, and it was
+worthless a few hours later. That is not the denominator error from yesterday;
+it is a different failure with the same cost, and the rule that prevents it is:
+**record when an absence was measured, and re-measure before acting on it.**
 
 **The work is durable and the milestone is one package from a closed bump.** The
 branch was pushed at 07:48Z, five minutes before the release ordering it was
