@@ -49,7 +49,7 @@ never about the tree now.**
 PR #5399's base is **no longer `master`** — it is `chore/drop-iohk-monitoring`,
 PR #5402's branch. Read from the API (`baseRefName`), not inferred.
 
-**This is INTENDED**, and the epic owner confirmed the provenance: the base was
+**RULED by the project owner (`A-005`, 2026-08-27): the coupling is ACCEPTED, and it is NOT cross-milestone.** #5401 carried **no milestone at all** — the dependency existed only as a `baseRefName` on a draft PR, invisible to every desk. #5401 is now **stamped into M6 (#118)**, so this desk owns both epics and the sequencing; no project-level relief was needed or granted. The retarget itself was **INTENDED**, and the epic owner confirmed the provenance: the base was
 retargeted on **direct operator instruction** ("on GH I want to see the correct
 base"), not as a side effect of the rebase. Recorded as intended — together with
 the consequence, which had not been written down anywhere: **#5399 cannot merge
@@ -65,7 +65,7 @@ Once #5402 merges to `master`:
 2. retarget #5399's base back to `master`;
 3. the 16 commits should replay unchanged — #5402's content will be in `master`.
 
-### ⛔ The exposure this creates, which is larger than the stacking itself
+### ✅ The exposure is priced — risk is LOW, and the real blocker is a review
 
 **If #5402 is abandoned or substantially reworked, #5399's base disappears** —
 and re-planting on `master` **resurrects the `contra-tracer` 0.2 conflict**: an
@@ -74,11 +74,27 @@ and re-planting on `master` **resurrects the `contra-tracer` 0.2 conflict**: an
 
 **This bump has no independent answer to that conflict.**
 
-So M6's 27-of-28 dependency advance now rests on another epic's PR landing. That
-is a single point of failure nobody chose deliberately — it arrived as a
-consequence of a base retarget. It is **not** a reason to un-stack today; it is a
-reason the project owner must know that **M6's completion is coupled to #5402's
-fate**. Escalated.
+**But the premise "#5402 abandoned or reworked" is not supported by evidence.**
+The project owner read the review: `disassembler` **endorses the design**
+(`contra-tracer` over `trace-dispatcher` is "the right call") and
+**independently validates the exact property M6 depends on** — that the CPP
+guard handles node 11.1.0's `>= 0.2.1.1`, "so the node bump in #5397 can
+advance the pin without revisiting this module." A maintainer has confirmed
+#5402 solves the conflict for us.
+
+**RULED: do NOT scope an independent `contra-tracer` answer today.** "Cheap to
+scope" is not free. Named triggers that reopen it, any one sufficient:
+#5402 closed without merging; a second review round changing the tracing
+**package boundary** (a third round of nits is not a trigger); or the
+re-review request unanswered by **2026-09-03**.
+
+**The actual blocker is neither code nor CI.** `disassembler` requested changes
+at 2026-08-26T16:47:24Z; `mergeStateStatus` is **BLOCKED**;
+`reviewDecision=CHANGES_REQUESTED`. The lane fixed all three items by 17:37Z
+and never saw the human review — its 138-line journal never mentions it — so it
+recorded itself "ready-for-review" while blocked. **Fixing what a review asked
+for does not answer the review.** The owed reply and re-request are now the
+cheapest item on the critical path for BOTH PRs.
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
@@ -193,6 +209,10 @@ the ref flip is its own final gated step.
 | ↳ `L7` benchmarks | 🟡 re-certifying | `cardano-wallet-benchmarks`, `cardano-wallet-blackbox-benchmarks`. `Q-001` ruled: re-certify at `6dd77f1`, not the rewritten `71f7c29`. **Tree objects proven identical across the rebase** (`lib/benchmarks` `7a91c239c45039ef…`, `lib/wallet-benchmarks` `0d27ab86dea1e2da…`) with a control showing 3 changed paths under `lib/cardano-wallet-tracing` — so the method detects difference where difference exists, and the no-change proof transfers. Fresh **codex** auditor seated (CO is claude; alternation). |
 | ↳ temporary carry `b42b244` | ✅ **dropped** | The rebase onto #5402's tip `1ca16ca` removed it — verified with `merge-base --is-ancestor` returning false while the object still exists. Another epic's code no longer rides under this PR. |
 | ↳ un-stacking #5399 | ⏳ **owed** | After #5402 merges: rebase onto `master`, retarget the base, 16 commits replay unchanged. Named now so it is not discovered later. |
+| `e-tracing-migration` — drop iohk-monitoring (**#5401**, now in M6) | ⛔ **review-blocked** | https://github.com/cardano-foundation/cardano-wallet/pull/5402 — `disassembler` **CHANGES_REQUESTED** 2026-08-26T16:47:24Z, `mergeStateStatus=BLOCKED`. Design **endorsed**; all three items already fixed at 17:37Z. Owes a point-by-point reply + **re-requested review**. Cheapest item on the critical path for both PRs. |
+| **ordered unit: #5402 → #5399** | ⛔ one-directional | #5399 cannot merge until #5402 merges. Recorded as an ordered pair, not a `baseRefName` side effect. **Intra**-milestone since `A-005` moved #5401 into M6. |
+| **owed unit: un-stack #5399** | ⏳ **owned by THIS DESK** | Trigger: **#5402 merged**. Rebase onto `master`, retarget the base, then **compare the commit set before and after** — a clean rebase that silently drops a commit looks identical to a correct one. Held here, not by the epic, because `e-node-11.1.0` may close first. |
+| `e-5209-dijkstra-era` (**#5209**) | 🟡 dispatched | `wallet:6` `%106`. 9 children; child 0 lands the census gate as a **ratchet** (`MAX=44`), not a zero-assert that would red-light the whole repo. |
 | **upstream pin-set moves to node 11.1.0** | ✅ **DONE and CONSUMED** | Both moved upstream AND already pinned by the branch. Measured at `6dd77f1`'s `cabal.project`, not assumed. |
 | ↳ `cardano-ledger-read` | ✅ consumed | Pin `242c5c85` → **`f4d3f064`**, which contains `d5847e29` "chore: move pin set from cardano-node 11.0.1 to 11.1.0 (#22)" — PR #22 **MERGED** 2026-08-25T17:14:54Z (compare: ahead 2, behind 0). |
 | ↳ `cardano-balance-transaction` | ✅ consumed | Pin `c3a340d1` → **`d0360834`** (`main`), which contains `f42d01a5` = PR **#46**, **MERGED**. My "no 11.1.0 branch exists, author it" finding was **correct when made and is now stale**: issue #45 opened 13:57Z, PR #46 opened 19:21Z, my search ran ~17:02Z — between the two. Control: the old pin `c3a340d1` measures `behind=10` against `main`, so the containment test discriminates. |
