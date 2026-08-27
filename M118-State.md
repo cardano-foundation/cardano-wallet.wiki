@@ -22,6 +22,49 @@ implemented and exercised. The outcome is readiness, NOT a version number.
 > Parked 2026-08-26T20:14Z → released 2026-08-27T07:53Z. Both ends on the record.
 
 
+## ⛔ The bump is NOT green — a false acceptance, and the gate never ran the check
+
+The clean `--flags=release` (`-O2 -Werror`) build **failed**:
+
+```
+ScriptValidity.hs:35:29
+  In the use of type constructor IsValid (imported from Cardano.Ledger.Alonzo.Tx):
+  Deprecated: In favor of IsPhase2Valid
+```
+
+`lib/cardano-wallet-read` carries **no** suppression, so nothing masked it.
+Commit `e7bec1d`, titled *"adapt cardano-wallet-read to 11.1.0 IsPhase2Valid
+API"*, changed **import syntax only** — the module still has 7 `IsValid`
+references and zero `IsPhase2Valid`. **That package was built, tested, audited
+and ACCEPTED at L0.**
+
+### The diagnosis is not "the gate was weak"
+
+**The gate never ran the check.** A deprecation is a warning; it fails a build
+only under `-Werror`; the acceptance gate never used `--flags=release`, which is
+what enables `-O2 -Werror` here and what CI uses. So it **could not have caught
+this class on any package, at any level, however rigorous the auditor.**
+Compounding it, the epic's `-Wno-error` was rejected by GHC as unrecognised
+**180 times, unread**.
+
+> **A gate that does not run the flags CI runs is not a weak gate. It is a
+> different gate, and its PASS says nothing about the question being asked.**
+
+### Consequence — every acceptance is provisional
+
+The same gate accepted **all 28 packages**, so every `L0`–`L7` acceptance is
+**provisional** until the clean build completes. The next artefact is the
+**complete failure list** (`--keep-going`, to completion) — **not** the first
+fix. Reporting green off the first surfaced site would repeat the error that
+produced this.
+
+`L0`'s acceptance is **void for `cardano-wallet-read`** — it tested something
+other than what was claimed. Other levels are **not** pre-emptively reopened;
+the list decides, and guessing would be the same error in reverse.
+
+Found, and disclosed immediately, **by the epic itself** — on its own branch,
+after acceptance, against its own interest in landing a finished bump.
+
 ## ✅ Preservation risk — CLOSED
 
 **The 21 commits are on a remote.** The epic owner force-pushed at **07:48Z** —
@@ -204,7 +247,7 @@ the ref flip is its own final gated step.
 | unit | state | note |
 |---|---|---|
 | epic **#5395** `e-node-11.1.0` | 🟡 active | https://github.com/cardano-foundation/cardano-wallet/issues/5395 — Arc 1 (6 children) + Arc 2 (3 children, conditional) + 4 commissioned checks. Lane `wallet:3` pane `%5`. |
-| ticket **#5397** — the `cardano-deps` bump | 🟡 **27/28** | https://github.com/cardano-foundation/cardano-wallet/issues/5397 · PR https://github.com/cardano-foundation/cardano-wallet/pull/5399 (draft, base `chore/drop-iohk-monitoring`). Branch @ `6dd77f1` = pushed remote head, clean, gate `PASS`, 16 lane commits on `1ca16ca`. **Scope drifted far past its title** — filed as two SRP pin bumps, executed as a 28-package topological bump. Re-cut the title before the PR leaves draft. |
+| ticket **#5397** — the `cardano-deps` bump | ⛔ **provisional** (was "27/28") | https://github.com/cardano-foundation/cardano-wallet/issues/5397 · PR https://github.com/cardano-foundation/cardano-wallet/pull/5399 (draft, base `chore/drop-iohk-monitoring`). Branch @ `6dd77f1` = pushed remote head, clean, gate `PASS`, 16 lane commits on `1ca16ca`. **Scope drifted far past its title** — filed as two SRP pin bumps, executed as a 28-package topological bump. Re-cut the title before the PR leaves draft. |
 | ↳ `L0`–`L6` | ✅ 26/28 | Six levels closed clean. Most packages needed **no change** — recorded as fact, not as a reason to have skipped them. |
 | ↳ `L7` benchmarks | 🟡 re-certifying | `cardano-wallet-benchmarks`, `cardano-wallet-blackbox-benchmarks`. `Q-001` ruled: re-certify at `6dd77f1`, not the rewritten `71f7c29`. **Tree objects proven identical across the rebase** (`lib/benchmarks` `7a91c239c45039ef…`, `lib/wallet-benchmarks` `0d27ab86dea1e2da…`) with a control showing 3 changed paths under `lib/cardano-wallet-tracing` — so the method detects difference where difference exists, and the no-change proof transfers. Fresh **codex** auditor seated (CO is claude; alternation). |
 | ↳ temporary carry `b42b244` | ✅ **dropped** | The rebase onto #5402's tip `1ca16ca` removed it — verified with `merge-base --is-ancestor` returning false while the object still exists. Another epic's code no longer rides under this PR. |
