@@ -1,83 +1,114 @@
 # M6 — Dijkstra HF readiness (#118) — state
 
-Updated: 2026-08-26
+Updated: 2026-08-27
 
 Outcome: the wallet is READY for the Dijkstra hard fork — every era code path
 implemented and exercised. The outcome is readiness, NOT a version number.
 
 
-> ## ⛔ PAUSED — machine-wide `OMNIA PAUSA`, 2026-08-26T20:14Z
+> ## ✅ RELEASED — wallet session only, 2026-08-27T07:53Z
 >
-> Order: `/tmp/machine/pausa/OMNIA-PAUSA-2026-08-26T2014Z.md`, issued by the
-> machine owner on explicit operator instruction. **This is a pause, not a
-> teardown** — nothing was killed, every context survives, every lane resumes on
-> an explicit RELEASE.
+> `/tmp/machine/pausa/RELEASE-2026-08-27T0753Z-wallet.md`, sha256
+> `1d57606a91c04c0fba5ee1717d62e11a05e5788a397678988b45b3574ce97b85`
+> (recomputed at this desk). Released by the machine owner on explicit operator
+> instruction.
 >
-> Every lane under this milestone reached a safe point and is **PARKED**: the
-> epic owner, both live ticket lanes (L6, L7) and L7's commit owner each filed
-> their own acknowledgement. No lane was mid-write. This desk is parked too.
+> **Scope is narrow and stays narrow.** This releases the `wallet` session
+> alone. `OMNIA-PAUSA-2026-08-26T2014Z` **remains in force** for `cds-71`,
+> `reactivegas`, `treasury-ms1` and session 0. Those sessions are not reachable;
+> anything needed from them routes to the machine owner. Nothing here is relayed
+> outside the wallet session.
 >
-> **Routing defect, recorded not smoothed:** the order arrived at this pane
-> **directly** from the machine owner, not through the project owner. This
-> desk's inbox carries nothing newer than `NOTE-008` (2026-08-25T14:27Z), while
-> the previous budget park *did* arrive as a governed relay (`NOTE-006`). The
-> whole wallet cascade was addressed pane-by-pane. Complied anyway — the order
-> is safe, reversible and operator-instructed, and refusing a machine-wide
-> quiesce on a routing technicality would be the worse failure — but **the
-> RELEASE must be expected to arrive the same ungoverned way**, so the parent
-> may not know these lanes are parked.
->
-> **The most consequential fact about this pause is below, in Preservation.**
+> Parked 2026-08-26T20:14Z → released 2026-08-27T07:53Z. Both ends on the record.
 
 
-## Preservation risk — the bump is NOT durable
+## ✅ Preservation risk — CLOSED
 
-**21 commits — 26 of 28 packages of completed bump work — exist only under
-`/tmp`.**
+**The 21 commits are on a remote.** The epic owner force-pushed at **07:48Z** —
+five minutes *before* the release order was written.
 
-| fact | value |
+Re-derived from GitHub rather than relayed, and rather than trusted from a
+remote-tracking ref:
+
+| check | result |
 |---|---|
-| local branch | `chore/issue-5397-node-11-1-0` @ **`71f7c29`**, worktree **clean** (0 modified) |
-| lives at | `/tmp/projects/cardano-wallet/ms6-dijkstra/e-node-11-1-0/work/wallet-5397` |
-| pushed head of PR #5399 https://github.com/cardano-foundation/cardano-wallet/pull/5399 | **`027add45`** — an L1-era commit |
-| unpushed | **21 commits ahead** |
+| `git ls-remote` → `refs/heads/chore/issue-5397-node-11-1-0` | `6dd77f1a7dc5c35513cf33dac2da3536c2776b5e` |
+| PR #5399 `headRefOid` (GitHub API) | the same |
+| three sampled lane commits via API | all resolve |
+| negative control: a `deadbeef` SHA | correctly `422` |
 
-`systemd-tmpfiles-clean.timer` cleans `/tmp` at **10 days** and every runtime
-root in this milestone lives there. Pausing does not lose this work — it is at
-rest and the worktree is clean — but a **long** pause plus a `/tmp` sweep or a
-host restart would. Pushing is the epic owner's step (it is the credential-
-bearing one, and the barred seats must not touch it), and starting it is
-outside a pause. **Recorded here so the decision is the operator's and is taken
-knowingly, not by default.** If the pause is expected to outlive a few days, a
-push of `71f7c29` to `#5399` should be released as a single scoped exception.
+The 10-day `/tmp` exposure is closed. **The release order's own premise was
+stale by five minutes** — it described `71f7c29`, PR head `027add45`, and 21
+commits at risk. The tree had already moved. That is now twice that an order
+arrived describing a tree that had changed, and the standing lesson is worth
+keeping: **an order's state description is evidence about when it was written,
+never about the tree now.**
+
+## ⚠️ #5399 is a stacked PR — intended, and it couples M6 to another epic
+
+PR #5399's base is **no longer `master`** — it is `chore/drop-iohk-monitoring`,
+PR #5402's branch. Read from the API (`baseRefName`), not inferred.
+
+**This is INTENDED**, and the epic owner confirmed the provenance: the base was
+retargeted on **direct operator instruction** ("on GH I want to see the correct
+base"), not as a side effect of the rebase. Recorded as intended — together with
+the consequence, which had not been written down anywhere: **#5399 cannot merge
+until #5402 merges.** The epic owner took that criticism as its own: it made the
+change and did not record what it implied, and an edge that exists only in one
+agent's head is not recorded.
+
+### The un-stacking is owed — named now, not discovered later
+
+Once #5402 merges to `master`:
+
+1. rebase `chore/issue-5397-node-11-1-0` onto `master`;
+2. retarget #5399's base back to `master`;
+3. the 16 commits should replay unchanged — #5402's content will be in `master`.
+
+### ⛔ The exposure this creates, which is larger than the stacking itself
+
+**If #5402 is abandoned or substantially reworked, #5399's base disappears** —
+and re-planting on `master` **resurrects the `contra-tracer` 0.2 conflict**: an
+**empty intersection** between `iohk-monitoring`'s `< 0.2` and node 11.1.0's
+`== 0.2.1.1`. #5402 currently solves it for us by *deleting* the legacy stack.
+
+**This bump has no independent answer to that conflict.**
+
+So M6's 27-of-28 dependency advance now rests on another epic's PR landing. That
+is a single point of failure nobody chose deliberately — it arrived as a
+consequence of a base retarget. It is **not** a reason to un-stack today; it is a
+reason the project owner must know that **M6's completion is coupled to #5402's
+fate**. Escalated.
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 ## Where the milestone is
 
-The dependency advance is **26 of 28 packages complete** and was two benchmark
-packages from done when the pause landed. Eight levels `L0`→`L7` were run in
-sublibrary topological order, one commit per sublibrary per `cardano-deps`;
-six levels closed clean, `L6` was accepted at 19:04Z, and `L7`'s commit owner
-had already reached `PROOF-COMPLETE` on the same candidate before the order
-arrived — it awaits only a fresh auditor.
+The dependency advance is **27 of 28 packages closed**. Eight levels `L0`→`L7`
+ran in sublibrary topological order, one commit per sublibrary per
+`cardano-deps`. Only `L7`'s two benchmark packages remain, they are **proven
+no-change**, and a fresh codex auditor is seated on them.
 
-The binding operator invariant held across **all eight levels**: the Dijkstra
-census stayed at **44** with its positive control at **3**. The bump did not
-silently consume the stub surface, and that was proven at every level rather
-than assumed at the end.
+Branch `chore/issue-5397-node-11-1-0` @ **`6dd77f1`** = the pushed remote head,
+worktree clean, gate `PASS`, **16 lane commits** on base `1ca16ca`.
+
+The binding operator invariant held across **all eight levels and across the
+rebase**: the Dijkstra census is **44 across 15 files**, re-measured at the
+current pushed head rather than inherited from a tree that no longer exists.
 
 ```mermaid
 flowchart TD
     A["✅ intake + census 2026-08-25<br/>44 stubs / 15 files"] --> B["✅ epic #5395 dispatched"]
     B --> T["✅ ticket #5397 — the cardano-deps bump<br/>PR #5399 (draft)"]
-    T --> L0["✅ L0 6/6"] --> L1["✅ L1 6/6"] --> L2["✅ L2 5/5"] --> L3["✅ L3 2/2"]
-    L3 --> L4["✅ L4 3/3"] --> L5["✅ L5 2/2"] --> L6["✅ L6 2/2<br/>accepted 71f7c29"]
-    L6 --> L7["⛔ L7 2 pkgs — PROOF-COMPLETE at 71f7c29<br/>PARKED awaiting fresh Codex auditor"]
-    L7 --> PUSH["⛔ 28/28 → push + PR update<br/>epic-owned, credential-bearing"]
-    PUSH --> CARRY["🟡 DROP temporary carry b42b244<br/>once PR #5402 lands the tracing fix"]
-    INV["✅ census 44 / control 3<br/>held at every one of eight levels"] --> L7
-    RISK["⛔ 21 commits unpushed, /tmp only<br/>10-day tmpfiles cleaner"] --> PUSH
+    T --> L0["✅ L0–L6 26/28 packages"]
+    L0 --> RB["✅ rebased onto #5402 tip 1ca16ca<br/>temporary carry b42b244 DROPPED"]
+    RB --> PUSH["✅ PUSHED 07:48Z — 6dd77f1<br/>/tmp exposure CLOSED"]
+    PUSH --> L7["🟡 L7 2 pkgs — trees proven IDENTICAL<br/>re-certifying at 6dd77f1, codex auditor seated"]
+    L7 --> DONE28["⏳ 28/28"]
+    DONE28 --> UNST["⏳ un-stack: rebase onto master +<br/>retarget #5399 base, after #5402 merges"]
+    STACK["⚠️ #5399 base = #5402's branch<br/>INTENDED, operator-instructed"] --> UNST
+    STACK --> COUP["⛔ M6 COUPLED to #5402:<br/>if it is abandoned, contra-tracer 0.2<br/>conflict resurrects and this bump<br/>has NO independent answer"]
+    INV["✅ census 44 / control passed<br/>held at 8 levels AND across the rebase"] --> L7
     UP2["🟡 UPSTREAM PIN-SET MOVES to 11.1.0<br/>ledger-read: PR #22 EXISTS, consume 49b325ca<br/>balance-tx: no 11.1.0 branch, AUTHOR it"] --> T
     Q2["✅ Q-002 RULED — decouple:<br/>migrate now, hold the pin"] --> UP2
     Q1["✅ Q-001 RULED — M6 advances first,<br/>#5381 consumes"] --> M
@@ -93,6 +124,7 @@ flowchart TD
     STB["❓ stable 11.1.x published<br/>no date known"] --> P["⏳ pin flip<br/>its own final gated child"] --> AU
     S --> DONE{"❓ does Arc 1 close the surface?"} --> AU
     ART["✅ artifact: nightly pre-release line"] --> AU
+    DONE28 --> AU
     AU --> C["⏳ milestone close"]
     NEW["✅ #5403 filed during the work:<br/>tracked specs/ breaks GHC's C probe"] --> C
 ```
@@ -130,110 +162,91 @@ the ref flip is its own final gated step.
 
 | unit | state | note |
 |---|---|---|
-| epic **#5395** `e-node-11.1.0` | ⛔ parked | https://github.com/cardano-foundation/cardano-wallet/issues/5395 — Arc 1 (6 children) + Arc 2 (3 children, conditional) + 4 commissioned checks. Lane `wallet:3`. |
-| ticket **#5397** — the `cardano-deps` bump | ⛔ parked at **26/28** | https://github.com/cardano-foundation/cardano-wallet/issues/5397 · PR https://github.com/cardano-foundation/cardano-wallet/pull/5399 (draft). Branch `chore/issue-5397-node-11-1-0` @ `71f7c29` on base `0fe8f37`. Gate `GATE-PASS[structure]`. **Scope drifted far past its title** — filed as two SRP pin bumps, executed as a 28-package topological bump. The title should be re-cut before the PR leaves draft. |
-| ↳ `L0`–`L6` | ✅ 26/28 | Six levels closed clean; `L6` accepted 19:04Z at `71f7c29`, audit PASS. Most packages needed **no change** — recorded as fact, not as a reason to have skipped them. |
-| ↳ `L7` benchmarks | ⛔ parked, PROOF-COMPLETE | `cardano-wallet-benchmarks`, `cardano-wallet-blackbox-benchmarks`. Candidate `71f7c29` proof-complete before the pause; needs a fresh **Codex** auditor on release (its CO is claude — family alternation). |
-| ↳ temporary carry `b42b244` | 🟡 must be dropped | A **proven** contra-tracer 0.2 fix (3 `Monad m` constraints + one `runTracer`→`traceWith` in `lib/cardano-wallet-tracing`) that belongs to PR https://github.com/cardano-foundation/cardano-wallet/pull/5402, not to this branch. Built green, `fourmolu` clean, patch at `e-tracing-migration/handoffs/PROVEN-tracing-0.2-fix.patch`. **Rebase and drop it once #5402 carries the fix.** Left in place, it lands another epic's code under this one's PR. |
-| **upstream pin-set moves to node 11.1.0** | 🟡 | Each `source-repository-package` dep moves its own pin set; the wallet consumes those commits. |
-| ↳ `cardano-ledger-read` | 🟡 **exists upstream, consume it** | PR **#22** `chore: move pin set from cardano-node 11.0.1 to 11.1.0`, branch `chore/issue-21-node-11-1-0`, head **`49b325ca99`**, **OPEN**. Real code: `TPraos.BHeader`→`.BlockHeader`, `Praos.Header` relocated out of `ouroboros-consensus` into `cardano-protocol-tpraos`, KES `fixedSize`, `PackageImports`, plus `cabal.project`/`.cabal`/`flake.*`. **Wallet target is `49b325ca`, not `main`'s `54f91a7187`.** |
+| epic **#5395** `e-node-11.1.0` | 🟡 active | https://github.com/cardano-foundation/cardano-wallet/issues/5395 — Arc 1 (6 children) + Arc 2 (3 children, conditional) + 4 commissioned checks. Lane `wallet:3` pane `%5`. |
+| ticket **#5397** — the `cardano-deps` bump | 🟡 **27/28** | https://github.com/cardano-foundation/cardano-wallet/issues/5397 · PR https://github.com/cardano-foundation/cardano-wallet/pull/5399 (draft, base `chore/drop-iohk-monitoring`). Branch @ `6dd77f1` = pushed remote head, clean, gate `PASS`, 16 lane commits on `1ca16ca`. **Scope drifted far past its title** — filed as two SRP pin bumps, executed as a 28-package topological bump. Re-cut the title before the PR leaves draft. |
+| ↳ `L0`–`L6` | ✅ 26/28 | Six levels closed clean. Most packages needed **no change** — recorded as fact, not as a reason to have skipped them. |
+| ↳ `L7` benchmarks | 🟡 re-certifying | `cardano-wallet-benchmarks`, `cardano-wallet-blackbox-benchmarks`. `Q-001` ruled: re-certify at `6dd77f1`, not the rewritten `71f7c29`. **Tree objects proven identical across the rebase** (`lib/benchmarks` `7a91c239c45039ef…`, `lib/wallet-benchmarks` `0d27ab86dea1e2da…`) with a control showing 3 changed paths under `lib/cardano-wallet-tracing` — so the method detects difference where difference exists, and the no-change proof transfers. Fresh **codex** auditor seated (CO is claude; alternation). |
+| ↳ temporary carry `b42b244` | ✅ **dropped** | The rebase onto #5402's tip `1ca16ca` removed it — verified with `merge-base --is-ancestor` returning false while the object still exists. Another epic's code no longer rides under this PR. |
+| ↳ un-stacking #5399 | ⏳ **owed** | After #5402 merges: rebase onto `master`, retarget the base, 16 commits replay unchanged. Named now so it is not discovered later. |
+| **upstream pin-set moves to node 11.1.0** | 🟡 **still open** | `cardano-deps` step 1, which the 28-package bump did **not** cover. |
+| ↳ `cardano-ledger-read` | 🟡 **exists upstream, consume it** | PR **#22** `chore: move pin set from cardano-node 11.0.1 to 11.1.0`, branch `chore/issue-21-node-11-1-0`, head **`49b325ca99`**, **OPEN**. Real code: `TPraos.BHeader`→`.BlockHeader`, `Praos.Header` relocated out of `ouroboros-consensus` into `cardano-protocol-tpraos`, KES `fixedSize`, `PackageImports`. **Wallet target is `49b325ca`, not `main`'s `54f91a7187`.** |
 | ↳ `cardano-balance-transaction` | 🟡 **must be authored** | Wallet pin `c3a340d1` = merge of PR #42 `chore/issue-41-node-11-0-1`, i.e. still the **11.0.1** pin set. **No `node-11-1-0` branch exists.** Author it following #22 as the pattern. |
 | ↳ upstream branches not yet assessed | ❓ | `feat/dijkstra-era` (ahead 6/behind 43), `001-dijkstra-recent-era` (ahead 1/behind 34), `002-remove-cardano-api`, `fix/relax-cardano-addresses-constraint` — all on `cardano-balance-transaction`. The first two bear on Arc 1's premise. |
 | #5209 Dijkstra era support | 🟡 | title stale (names a 10.6.2 bump the repo left behind) and acceptance criterion cannot fail; being re-cut |
-| A1.6 reconcile check | ⏳ | Held for a **strong metered** ticket-owner seat per `A-009`. Now has a **fourth** registered pin pair (`srp-pin-set-vs-node-target`). |
+| A1.6 reconcile check | ⏳ | Held for a **strong metered** ticket-owner seat per `A-009`. Has a **fourth** registered pin pair (`srp-pin-set-vs-node-target`). |
 | outcome audit | ⏳ | procedure not yet written; recorded so completion cannot be claimed by counting epics |
 
 ## Blockers
 
 | item | state | detail |
 |---|---|---|
-| `OMNIA PAUSA` 2026-08-26T20:14Z | ⛔ **active** | Every lane parked. Resumes only on an explicit RELEASE in `/tmp/machine/pausa/`. |
-| 21 unpushed commits under `/tmp` | ⛔ **preservation risk** | See Preservation above. Not lost by pausing; lost by a long pause plus a `/tmp` sweep. |
-| `L7` fresh auditor | ⛔ parked | Blocked only by the pause. Must be **Codex** — alternation against a claude commit owner. |
-| PR #5402 vs carry `b42b244` | 🟡 coupling | This branch carries another epic's fix. Cross-epic ordering, not a defect. |
-| `Q-001` cardano-addresses ownership | ✅ ruled, then ⚠️ **corrected** | #5293 is superseded by #5381; closeout went to M119. **Correction:** my claim that Arc 2 would *unblock* #5381 was false — #5381 also carries an empty `crypton` intersection, which Arc 2 does not clear. The planned release signal is withdrawn. |
-| `Q-004` minimal-advance waiver | ✅ ruled | Deferred until Arc 2 is actually reached. Arc 1 needs none. |
-| `crypton` ceiling conflict | ✅ **resolved upstream — scope cut** | `cardano-crypto-class` **2.6.0.0** declares `crypton ^>=1.1`, intersecting `cardano-addresses` 4.0.8 exactly. It entered CHaP 2026-07-27 — a month before three separate desks asserted no such version existed. |
-| crypto-class 2.6.0.0 vs the node-aligned pin set | 🟡 open question, not a blocker | The blocker **moved** rather than vanished. `cabal.project:191` pins `==2.3.3.0`; node 11.1.0 carries 2.5.0.0. **Neither delivers 2.6.0.0**, so adopting it means deliberately diverging from the node-aligned pin set — the exact hazard `node-pin-lockstep` exists to catch, caught before that check was ever built. |
-| `Q-002` prerelease pin | ✅ ruled | Decouple: migrate against 11.1.0 now, hold the pinned ref on a stable release, pin flip is its own final gated child. |
+| **M6 is coupled to PR #5402** | ⛔ **live exposure** | If #5402 is abandoned or reworked, #5399's base disappears and the `contra-tracer` 0.2 conflict resurrects — empty intersection, `iohk-monitoring < 0.2` vs node 11.1.0's `== 0.2.1.1`. **This bump has no independent answer.** Escalated to the project owner. |
+| `L7` audit | 🟡 in flight | Codex auditor seated on `6dd77f1`. Not blocked. |
+| `OMNIA PAUSA` for other sessions | ⛔ still in force | `cds-71`, `reactivegas`, `treasury-ms1`, session 0 remain paused. They are not reachable; route via the machine owner. |
+| `Q-001` cardano-addresses ownership | ✅ ruled, then ⚠️ **corrected** | #5293 is superseded by #5381. **Correction:** my claim that Arc 2 would *unblock* #5381 was false — #5381 also carries an empty `crypton` intersection, which Arc 2 does not clear. The planned release signal is withdrawn. |
+| `Q-004` minimal-advance waiver | ✅ ruled | Deferred until Arc 2 is actually reached. |
+| `crypton` ceiling conflict | ✅ **resolved upstream — scope cut** | `cardano-crypto-class` **2.6.0.0** declares `crypton ^>=1.1`, intersecting `cardano-addresses` 4.0.8 exactly. In CHaP since 2026-07-27 — a month before three desks asserted no such version existed. |
+| crypto-class 2.6.0.0 vs the node-aligned pin set | 🟡 open question | The blocker **moved** rather than vanished. `cabal.project:191` pins `==2.3.3.0`; node 11.1.0 carries 2.5.0.0. **Neither delivers 2.6.0.0** — adopting it means deliberately diverging from the node-aligned pin set, the exact hazard `node-pin-lockstep` exists to catch. |
+| `Q-002` prerelease pin | ✅ ruled | Decouple: migrate against 11.1.0, hold the pinned ref on a stable release, pin flip is its own final gated child. |
 | stable `11.1.x` publication date | ❓ unknown | No date is known and none is inferable. The pin flip waits on it. |
 | Dijkstra HF date vs stable `11.1.x` | ❓ unknown | If the fork lands first, shipping against a prerelease becomes a user-facing release-policy question for the **operator**. |
 
 ## What changed since the last update
 
-**This page was materially false and is repaired.** Yesterday's version said
-*"the desk was founded today… no code work is dispatched yet"*. By the time the
-pause landed, the epic had run **eight levels and 26 of 28 packages**. A state
-page that under-reports its own milestone by twenty-six packages is a desk
-incident, not cosmetic debt: the instrument is the sweep cadence, and a page
-refreshed on the desk's own transitions but not on its children's will always
-lag exactly this way. Recorded, and the re-read now starts at the child lanes'
-journals rather than at this desk's.
+**The work is durable and the milestone is one package from a closed bump.** The
+branch was pushed at 07:48Z, five minutes before the release ordering it was
+written. 27 of 28 packages closed.
 
-**Two supervision gaps of the same shape, at two different levels.** `L5` and
-then `L6` each had a commit owner finish and sit unnoticed — 40 and 120 minutes
-— because a ticket owner has no event loop of its own and a completed child
-waits until someone looks. That is a structural property of the role, not a
-worker fault, and the epic named it as the single largest source of dead time in
-the run. It is the same shape as this desk's stale page: **a hierarchy where
-every level polls downward on its own schedule accumulates latency at every
-edge.** Worth a mechanism, not another reminder.
+**Two orders in a row described a tree that had already moved.** The pause order
+and the release order both named `71f7c29` and a 21-commit exposure; by the time
+each was read the tree was elsewhere. Neither was acted on as written. The rule
+that keeps being earned: **an order's state description is evidence about when
+it was written, never about the tree now.** Re-derive before acting, and say so.
 
-**The epic caught its own errors by compiling rather than by reading**, and
-recorded them: a constraint census that checked `mkTracer` callers pronounced
-`flatContramapTracer` fine on constraints while it failed on a *second*
-property, turning 3 sites into 4. That is the same failure this desk made on the
-upstream search — a check that passes for a reason narrower than the claim it
-licenses.
+**A false zero, caught by a control, in this desk's own instrument.** My census
+re-run at the rebased head first returned **0 stubs across 0 files**. The cause
+was mine: `grep -c` exits non-zero on no-match, so a `|| echo 0` fallback fired
+*alongside* the real count and the arithmetic collapsed to zero. It was caught
+only because the positive control was absurd on its face — 53 files contain the
+literal `Dijkstra` while the census claimed 0 files. Without that control this
+page would now be reporting a confident zero and declaring the stub surface
+eliminated. The corrected measurement is **44 across 15 files**, unchanged, with
+positive control (`Conway` = 6) and negative control (a bogus token = 0) both
+run. This is the fourth false-zero this milestone has surfaced and the first
+found by an instrument's own author *before* publishing rather than by a reader
+afterwards.
 
-**The picture of the upstream work was wrong and is corrected.** Every
-"docs-only no-op" statement published on 2026-08-25 was measured against each
-repo's `main`. `main` was the wrong denominator. For **`cardano-ledger-read` the
-11.1.0 work already exists** (PR **#22**, head `49b325ca99`, open) and it is
-real code. For **`cardano-balance-transaction` it does not exist** — the wallet
-pin is still the 11.0.1 pin set and the 11.1.0 branch has to be authored.
+**A rebase invalidates proofs, and the lane caught it before anyone asked.**
+`L7` had reached `PROOF-COMPLETE` at `71f7c29`; the rebase made that commit no
+longer an ancestor of `HEAD`. `w5397-L7` filed `Q-001` and **blocked itself**
+rather than letting a stale proof carry. The epic owner ruled it well, and with
+a better method than the one offered to it: instead of comparing diffs it
+compared **tree objects** for the two `L7` packages across the rebase and found
+them byte-identical, with a **control** showing 3 changed paths under
+`lib/cardano-wallet-tracing` to prove the method detects difference where
+difference exists. The no-change proof therefore transfers; the same bytes
+re-certify against a new parent.
 
-Two published negative results were false: the epic's *"no 11.1.0 adaptation
-exists upstream"* and this desk's *"the delta is docs-only"*. Both ran positive
-controls **on the instrument** and neither ran one on the **search space**. A
-working instrument aimed at the wrong denominator returns a confident wrong
-answer, and no amount of instrument control catches it. New rule in every brief:
-**when reporting an absence upstream, state the search space and justify it —
-`main` is not "upstream".**
+**The stacking edge was real, and the answer made it bigger.** #5399's base is
+#5402's branch — intended, on operator instruction, but its consequence was
+written down nowhere. The epic owner accepted that as its own miss: *an edge
+that exists only in one agent's head is not recorded.* Naming it surfaced the
+larger exposure — **M6's completion is now coupled to #5402's fate**, because
+re-planting on `master` would resurrect a `contra-tracer` conflict this bump
+cannot solve on its own. The un-stacking is now owed and named.
 
-Consequence for **Arc 1**: it was decomposed on the premise that all Dijkstra
-adaptation is wallet-side. `cardano-balance-transaction` carries
-`feat/dijkstra-era` and `001-dijkstra-recent-era`. That premise is now in doubt
-and is re-checked before the decomposition is trusted.
+**The temporary carry is gone.** `b42b244` — another epic's proven tracing fix,
+carried here to unblock the build — was dropped by the rebase once #5402's tip
+carried the fix itself. Verified rather than assumed.
 
-**Two new contract shapes came out of the epic's gate**, both worth carrying
-into `A1.6`'s registry:
-
-- `gate-scope-gap` — the gate checked `lib/<pkg>` directories only, so a
-  concurrent write to `cabal.project` would have been **invisible** to the
-  one-commit-per-sublibrary structure check. Found while ruling, recorded rather
-  than relied on.
-- `gate-environment-dependence` — a gate whose verdict depends on an environment
-  the change under test can break cannot distinguish regression from breakage.
-  Now explicitly **three-valued**: `PASS` / `FAIL` / `INCONCLUSIVE`.
-
-**The `crypton` blocker was never real in the form three desks recorded it.**
-`cardano-crypto-class` 2.6.0.0 has declared `crypton ^>=1.1` since 2026-07-27.
-A2.0's upstream sub-deliverable — clone `cardano-base`, widen a bound, consume a
-fork — is cut before any seat was spent on it. Two of this desk's three fetch
-methods for the fact were themselves broken, and only positive controls revealed
-it. The operative rule: **before reporting an absence, show the method finding
-something you know is there.**
-
-**Operator correction, and it lands on me.** I had recorded #5381's `crypton`
-ceiling as blocked on an outside party. That is not how this repository consumes
-upstream fixes, and `cardano-deps` says so plainly — `cabal.project` already
-carries **five** `source-repository-package` blocks pinning unreleased upstream
-commits. I escalated past a mechanism that was already in the file I had read.
-Bumping upstream is this epic's work.
-
-**And a second one.** I read the operator's *"no code mutation madness, only
-sanity checks"* as a fence on the whole ticket and wrote it into the epic's
-durable brief. It was a fence on the **auditor's behaviour**. The deliverable
-was always the commit. That misreading turned a landing ticket into a reporting
-ticket for several hours and had to be retracted by the operator directly.
+**Earlier corrections that still stand.** `main` was the wrong denominator for
+the upstream search: `cardano-ledger-read`'s 11.1.0 work exists on open PR #22
+(`49b325ca`), and `cardano-balance-transaction`'s does not exist at all and must
+be authored. Both published negative results were false, both had correct
+positive controls on the *instrument* and none on the *search space*. **When
+reporting an absence upstream, state the search space and justify it.** Arc 1's
+premise — that all Dijkstra adaptation is wallet-side — remains in doubt and is
+re-checked before its decomposition is trusted. And the `crypton` ceiling was
+never blocked on an outside party: `cardano-deps` puts upstream bumping in
+scope, and `cabal.project` already carried five `source-repository-package`
+blocks proving it.
