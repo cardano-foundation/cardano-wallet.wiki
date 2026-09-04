@@ -12,16 +12,29 @@ Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 Two counters, both re-measured at `master` = `803e376bae` on 2026-09-04.
 These are the numbers the commissioned ratchet freezes as `MAX`.
 
-| counter | instrument | value | first movement |
+| row | measures | value | licenses |
 |---|---|---|---|
-| closure — `lib/*/*.cabal` declaring `cardano-api` in `build-depends` | anchored `build-depends` entry, not an import line | **9** | unmoved since the milestone opened |
-| deprecation suppressions — both spellings, over `*.hs` / `*.cabal` / `cabal.project*` | anchored pragma and anchored `ghc-options:` | **9** | **12 → 9**, by #5413 and #5420 |
+| **closure-lib** | `lib/*` packages whose **library** transitively reaches `cardano-api` | **12** | **this milestone's completion criterion.** 0 ⇒ `m1-closure` satisfied |
+| **closure-any** | `lib/*` packages reaching `cardano-api` through **any** stanza | **13** | **not a completion criterion.** 0 ⇒ the pin can leave `cabal.project`. Owned by whoever removes the pin |
+| **suppressions** | deprecation pragmas, both spellings, `*.hs` / `*.cabal` / `cabal.project*` | **9** | no new suppression lands unobserved |
 
-The suppression counter moved for the first time this milestone. The closure
-counter has not moved at all, which is the honest reading: the deprecation work
-retires *warnings*, and only a package losing its `build-depends` edge moves the
-outcome.
+The suppression counter moved for the first time this milestone: **12 → 9**. The
+closure counter has **not moved at all** since the milestone opened, and that is
+the honest reading — the deprecation work retires *warnings*; only a package
+leaving the closure moves the outcome.
 
+**`closure-lib` was 9 until 2026-09-04 and that number was wrong.** It counted
+**direct** `build-depends` edges while the contract's subject is the closure.
+Four packages were already transitive-only, so a direct-edge counter would have
+**reached zero while the closure was non-empty**. `MAX` 9 → 12 is an instrument
+correction, not a raise: the world did not change, the population did.
+
+**Why two closure rows.** `closure-lib` = 0 can be *true of the milestone and
+false of the repository*: `cardano-wallet-benchmarks` names `cardano-api` in
+`benchmark db` and `benchmark api`, so the pin stays in `cabal.project` even when
+every production library is clean. One row would either overstate (blocking M1
+on work that is not M1's) or understate (reporting done while the dependency is
+still built). Two rows, each labelled with what it licenses.
 ## Order of work — **order only, no schedule**
 
 No unit in this milestone has an estimate. Nothing below has a bar width,
@@ -29,7 +42,7 @@ because a bar width would invent a schedule.
 
 ```mermaid
 flowchart LR
-  RA["🟡 closure ratchet<br/>drafted · MAX 9 and 9"]
+  RA["🟡 closure ratchet<br/>drafted · MAX 12/13/9"]
   D["✅ #5411 / PR #5413<br/>merged 09-03"]
   S["✅ #5419 / PR #5420<br/>merged 09-04"]
   I5412["⏳ #5412 lib/integration<br/>lane parked, base master"]
@@ -56,7 +69,7 @@ flowchart LR
 
 | unit | state | note |
 |---|---|---|
-| **closure ratchet** | 🟡 **COMMISSIONED, drafted** — `handoffs/TICKET-DRAFT-closure-ratchet-v2.md` | two counters in one gate, `MAX` 9 and 9, base `master`. Scoped **by form** (anchored pragma / anchored `ghc-options:`), not by file population, so prose in `specs/*.md` cannot trip it. Negative control is non-optional and CI-run |
+| **closure ratchet** | 🟡 **COMMISSIONED, drafted** — `handoffs/TICKET-DRAFT-closure-ratchet-v2.md` | **three** rows in one gate, `MAX` 12 / 13 / 9, base `master`. Scoped **by form** (anchored pragma / anchored `ghc-options:`), not by file population, so prose in `specs/*.md` cannot trip it. Negative control is non-optional and CI-run |
 | #5411 / PR **#5413** | ✅ **MERGED** 2026-09-03, merge commit `1fdc2d8b41` | `mkUnsignedTx` now returns `Write.Tx era`; both consumers read the ledger transaction directly |
 | #5419 / PR **#5420** | ✅ **MERGED** 2026-09-04, merge commit `803e376bae` = current `master` | audit still **owed** — no auditor was ever seated on that campaign |
 | #5412 `lib/integration` suppression | ⏳ **lane parked**, `base=master`, independent of everything | likely terminus named in advance: no ledger-native path for a legacy Alonzo body → escalate, do not design. Re-task decision below |
@@ -72,7 +85,7 @@ flowchart LR
 
 | blocker | unblocked by |
 |---|---|
-| **ratchet ticket not yet filed** | project-owner review → operator review → a lane. Currently at step 1 |
+| **ratchet ticket not yet filed** | **project review PASSED** 2026-09-04 (three-row ruling applied). Now at **operator review**, then a lane |
 | **#5420 audit owed** | a fresh auditor seated on that campaign; deferred to this desk |
 | **fence 2** on `Cardano/Api/Extra.hs` | a project-owner ruling naming M6's state at that moment |
 | **#5288 may be redundant** | the project owner resolving whether `088de979f0` closes it |
