@@ -9,7 +9,7 @@ Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 ## The criterion, measured — not asserted
 
-Two counters, both re-measured at `master` = `803e376bae` on 2026-09-04.
+Two counters, both re-measured at `master` = `6b42c36b58` on 2026-09-04.
 These are the numbers the commissioned ratchet freezes as `MAX`.
 
 | row | measures | value | licenses |
@@ -42,12 +42,12 @@ because a bar width would invent a schedule.
 
 ```mermaid
 flowchart LR
-  RA["🟡 closure ratchet<br/>drafted · MAX 12/13/9"]
+  RA["🟡 #5423 closure ratchet<br/>LANE LIVE · MAX 12/13/9"]
   D["✅ #5411 / PR #5413<br/>merged 09-03"]
   S["✅ #5419 / PR #5420<br/>merged 09-04"]
   I5412["⏳ #5412 lib/integration<br/>lane parked, base master"]
   T["⏳ #5243 tx-layer"]
-  A["⏳ #5288 script witness"]
+  A["⏳ #5288 script witness<br/>open: parity criterion unmet"]
   B["⏳ #5289 Shelley signing"]
   Z["⛔ #5290 final sweep<br/>fence 2 interlock"]
   PAR["⏳ parity suite restoration<br/>owed, unscheduled"]
@@ -69,14 +69,14 @@ flowchart LR
 
 | unit | state | note |
 |---|---|---|
-| **closure ratchet** | 🟡 **COMMISSIONED, drafted** — `handoffs/TICKET-DRAFT-closure-ratchet-v2.md` | **three** rows in one gate, `MAX` 12 / 13 / 9, base `master`. Scoped **by form** (anchored pragma / anchored `ghc-options:`), not by file population, so prose in `specs/*.md` cannot trip it. Negative control is non-optional and CI-run |
+| **closure ratchet — #5423** | 🟡 **FILED, LANE LIVE** — `%441` T.O. / `%443` commit owner / `%442` auditor | three rows in one gate, `MAX` 12 / 13 / 9 re-measured at `6b42c36b58`, base `master`. Scoped **by form**, so the growing `specs/` tree cannot trip it. Negative control per row, in CI. Additions exit 1; slack is advisory and **stated**, not inherited |
 | #5411 / PR **#5413** | ✅ **MERGED** 2026-09-03, merge commit `1fdc2d8b41` | `mkUnsignedTx` now returns `Write.Tx era`; both consumers read the ledger transaction directly |
-| #5419 / PR **#5420** | ✅ **MERGED** 2026-09-04, merge commit `803e376bae` = current `master` | audit still **owed** — no auditor was ever seated on that campaign |
+| #5419 / PR **#5420** | ✅ **MERGED** 2026-09-04, merge commit `6b42c36b58` = current `master` | audit still **owed** — no auditor was ever seated on that campaign |
 | #5412 `lib/integration` suppression | ⏳ **lane parked**, `base=master`, independent of everything | likely terminus named in advance: no ledger-native path for a legacy Alonzo body → escalate, do not design. Re-task decision below |
 | **parity suite restoration** | ⏳ **owed, unscheduled** | `buildLegacyParityTx` still ends `in body`; the three populated script-witness cases compare a builder against itself and stay green either way |
 | #5237 parent epic | ⏳ queued | unassigned |
 | #5243 tx-layer | ⏳ queued | unassigned |
-| #5288 script witness | ❓ **may already be done** | its implementation commit `088de979f0` is merged while the issue is open. Routed to the project owner, unresolved |
+| #5288 script witness | ⏳ **legitimately OPEN — settled** | `088de979f0` is merged, but **criterion 3 is unmet**: `buildLegacyParityTx` still ends `in body`, and since #5413 `mkUnsignedTx` returns `Write.Tx`, so the parity comparison no longer spans `cardano-api`. Closing that gap closes the issue (`U-11`) |
 | #5289 Shelley signing | ⏳ queued | "follows #5285" is historical — #5285 is closed |
 | #5241 SealedTx | ✅ **CLOSED** as not planned | ruling executed. `SealedTx` is already `EraValue Read.Tx` |
 | #5290 final sweep | ⛔ blocked | fence 2 — needs a ruling naming M6's state. Also owns retiring `Gen.hs`'s suppression |
@@ -85,10 +85,10 @@ flowchart LR
 
 | blocker | unblocked by |
 |---|---|
-| **ratchet ticket not yet filed** | **project review PASSED** 2026-09-04 (three-row ruling applied). Now at **operator review**, then a lane |
-| **#5420 audit owed** | a fresh auditor seated on that campaign; deferred to this desk |
+| ~~ratchet not filed~~ | **RESOLVED** — cleared with *"make it a PR"*; #5423 filed and the lane is live |
+| **#5420 audit owed** | **trigger set** — `%441`'s submission reaching its auditor. Seat it as an audit of **shipped** code; that changes what a finding means |
 | **fence 2** on `Cardano/Api/Extra.hs` | a project-owner ruling naming M6's state at that moment |
-| **#5288 may be redundant** | the project owner resolving whether `088de979f0` closes it |
+| ~~#5288 may be redundant~~ | **RESOLVED** — it is not; criterion 3 is unmet. Trigger for the fix: #5423 merged |
 | **milestone artifact** | a project-level ruling — M1 produces no forkable executable |
 | ~~pause with no written release~~ | **RESOLVED** — `RELEASE-2026-09-04T1249Z-wallet.md`, hash verified before acting |
 
