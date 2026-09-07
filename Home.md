@@ -10,3 +10,4 @@ repository from the [markdown docs](https://github.com/cardano-foundation/cardan
 This wiki is used to keep track of the release process and the development [Logbook](Logbook-April-2026).
 
 - [M1 — Drop cardano-api](Milestone-113)
+- [M6 — Dijkstra HF readiness](Milestone-118)
