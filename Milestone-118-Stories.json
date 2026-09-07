@@ -1,0 +1,445 @@
+{
+  "schema": "milestone-stories/v1",
+  "title": "M6 — Dijkstra HF readiness",
+  "milestoneUrl": "https://github.com/cardano-foundation/cardano-wallet/milestone/118",
+  "wikiUrl": "https://github.com/cardano-foundation/cardano-wallet/wiki/Milestone-118",
+  "updatedAt": "2026-09-07T10:40:00Z",
+  "operationalState": "running",
+  "summary": "The wallet must keep working across the Dijkstra hard fork. Today it does not: 39 code paths in the shipped tree raise an error or skip their test when they meet a Dijkstra-era transaction, and the node version that makes Dijkstra reachable cannot yet be released against. The dependency advance to cardano-node 11.1.0 has landed; what remains is the era code itself, four release gates, and one honest caveat — the counter that measures readiness only sees code that admits it is unfinished.",
+  "groups": [
+    {
+      "id": "era-readiness",
+      "title": "Surviving the hard fork"
+    },
+    {
+      "id": "release-gates",
+      "title": "Deciding when it is safe to release"
+    },
+    {
+      "id": "assurance",
+      "title": "Assurance: instruments that can fail"
+    },
+    {
+      "id": "operations",
+      "title": "Team operations"
+    }
+  ],
+  "stories": [
+    {
+      "id": "S-01",
+      "group": "era-readiness",
+      "kind": "outcome",
+      "state": "in-progress",
+      "title": "The wallet keeps working across the Dijkstra hard fork",
+      "persona": "wallet user",
+      "want": "my wallet to keep syncing, building and submitting transactions when the chain moves to the Dijkstra era",
+      "benefit": "a hard fork is a scheduled event, not an outage",
+      "owner": "milestone desk",
+      "summary": "The milestone outcome. Measured today by a census of code that announces it cannot handle Dijkstra: 39 sites across 15 files at master 6b42c36b58 — 33 `error` stubs and 6 skipped tests. Each is a path that would crash or silently not run once Dijkstra activates. The outcome is readiness, not a version number.",
+      "acceptance": "The census reaches zero AND every removed stub is replaced by a path a test actually reaches for Dijkstra AND no stub is closed by suppression.",
+      "next": "Deliver the era work child by child, starting with #5422.",
+      "dependencies": [],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5209",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5209"
+          }
+        ],
+        "note": "The epic. Its nine children are a partition of the 39 sites, not a file list."
+      },
+      "evidence": [
+        {
+          "label": "epic #5209",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5209"
+        },
+        {
+          "label": "census gate on master",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/blob/master/scripts/ci/dijkstra-stub-gate.sh"
+        }
+      ]
+    },
+    {
+      "id": "S-02",
+      "group": "era-readiness",
+      "kind": "product",
+      "state": "in-progress",
+      "title": "Era-agnostic code stops pretending it needs an era arm",
+      "persona": "wallet maintainer",
+      "want": "code that is already era-polymorphic to simply run on Dijkstra rather than carry a stub",
+      "benefit": "the cheapest fix is deletion, and deleting a branch removes a crash site without adding one to maintain",
+      "owner": "ticket owner, #5422 lane",
+      "summary": "`mkLedgerTx` splits on the era and raises for Dijkstra, but its Conway body is written entirely against era-polymorphic ledger lenses. The split is spurious. The same ticket sweeps six further sites for that shape and records why each is or is not deletable — five of them are known NOT to be, because Dijkstra expunges the non-deposit stake registration certificates and a 'generalise the Conway arm' change would compile, pass every green test, and be wrong.",
+      "acceptance": "The census falls to 38 and the ratchet moves to 38 in the same PR; six sites carry six evidenced verdicts.",
+      "next": "Lane resumed after a pane death; awaiting its plan and candidate.",
+      "dependencies": [
+        "S-05"
+      ],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5422",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5422"
+          }
+        ],
+        "note": "First child cut from the partition's delete bucket."
+      },
+      "evidence": [
+        {
+          "label": "#5422",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5422"
+        }
+      ]
+    },
+    {
+      "id": "S-03",
+      "group": "era-readiness",
+      "kind": "enabler",
+      "state": "landed",
+      "title": "The wallet compiles and tests against the node that has Dijkstra",
+      "persona": "wallet maintainer",
+      "want": "the dependency pin-set advanced to cardano-node 11.1.0",
+      "benefit": "Dijkstra-era types exist to write code against at all",
+      "owner": "milestone desk",
+      "summary": "The dependency advance landed on 2026-09-01. This is an enabler: it makes the era work possible and delivers no user-visible readiness by itself.",
+      "acceptance": "Merged with the suite green under the release flags.",
+      "next": "None. Its consequences are S-06 and S-07.",
+      "dependencies": [],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5399",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5399"
+          }
+        ],
+        "note": "Landed as 4a2227a725."
+      },
+      "evidence": [
+        {
+          "label": "PR #5399",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5399"
+        }
+      ]
+    },
+    {
+      "id": "S-04",
+      "group": "era-readiness",
+      "kind": "product",
+      "state": "standing",
+      "title": "The five shim-module sites die with their own module",
+      "persona": "wallet maintainer",
+      "want": "the Dijkstra stubs inside the temporary cardano-api shim retired by the milestone that deletes that shim",
+      "benefit": "nobody writes era code that is deleted the week after it lands",
+      "owner": "milestone desk",
+      "summary": "Five of the original 44 sites live in a module another milestone removes entirely. Implementing them here would tie this milestone's completion to another milestone's calendar. They are excluded from this milestone's delivery but NOT from the outcome: the census must still reach zero.",
+      "acceptance": "Confirm the five died with the shim's deletion; take back any the owner drops.",
+      "next": "Check when the shim removal lands. The unit owed is a check, not a change.",
+      "dependencies": [
+        "S-03"
+      ],
+      "tracking": {
+        "kind": "standing",
+        "tickets": [
+          {
+            "label": "#5290",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5290"
+          }
+        ],
+        "note": "Standing obligation on this desk; the delivery ticket belongs to M1."
+      },
+      "evidence": [
+        {
+          "label": "#5290",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5290"
+        }
+      ]
+    },
+    {
+      "id": "S-05",
+      "group": "assurance",
+      "kind": "enabler",
+      "state": "landed",
+      "title": "A new Dijkstra stub cannot land unnoticed",
+      "persona": "reviewer",
+      "want": "CI to fail when a pull request adds a Dijkstra stub",
+      "benefit": "readiness cannot quietly regress while everyone's build is green",
+      "owner": "milestone desk",
+      "summary": "A counting gate runs on every PR and self-checks with a positive and a negative control at each invocation. It binds every desk, not only this one. Honest limit: it enforces ONE direction. Adding a stub fails the build; retiring one without lowering the ratchet prints the remedy and passes. The second half is therefore checked by the milestone owner at acceptance, and is never reported as enforced.",
+      "acceptance": "Merged, wired into CI, and demonstrated red before it was trusted.",
+      "next": "None. The asymmetry is a recorded waiver, not an oversight.",
+      "dependencies": [],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5407",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5407"
+          }
+        ],
+        "note": "Landed 2026-09-04 as 6b42c36b58."
+      },
+      "evidence": [
+        {
+          "label": "PR #5407",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5407"
+        }
+      ]
+    },
+    {
+      "id": "S-06",
+      "group": "release-gates",
+      "kind": "product",
+      "state": "blocked",
+      "title": "We do not ship a release that cannot talk to its node",
+      "persona": "release manager",
+      "want": "a hold on releasing against cardano-node 11.1.0 until the genesis-config wire break is fixed upstream",
+      "benefit": "a released wallet that dies at startup against its own supported node is worse than no release",
+      "owner": "milestone desk",
+      "summary": "Blocked on upstream. A ledger field added in 11.1.0 changed the genesis-config record from 15 to 16 fields; the fix is merged in ouroboros-consensus but NO published node release carries it. Re-measured 2026-09-02 by testing for the fix's own marker file at each published revision, with a control proving the query can find it: still absent.",
+      "acceptance": "A published cardano-node release contains the fix and both directions sync.",
+      "next": "Re-run the two-query check in the issue body; nothing here advances it.",
+      "dependencies": [
+        "S-03"
+      ],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5416",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5416"
+          }
+        ],
+        "note": "Release blocker."
+      },
+      "evidence": [
+        {
+          "label": "#5416",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5416"
+        }
+      ]
+    },
+    {
+      "id": "S-07",
+      "group": "release-gates",
+      "kind": "product",
+      "state": "planned",
+      "title": "Users learn the minimum node version before it bites them",
+      "persona": "wallet operator",
+      "want": "the release notes to state a minimum cardano-node version, not just the one it was tested with",
+      "benefit": "running an older node fails silently — the wallet connects, applies zero blocks, and logs nothing",
+      "owner": "milestone desk",
+      "summary": "The release template says 'Compatible with cardano-node@X'. A point is not a floor. No minimum is stated anywhere user-facing: the README mentions cardano-node seven times and gives no version requirement. Nothing upstream gates this work.",
+      "acceptance": "The release template states a minimum and names the silent failure below it.",
+      "next": "Small edit; trigger is the next release being cut.",
+      "dependencies": [
+        "S-03"
+      ],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5408",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5408"
+          }
+        ],
+        "note": "Release blocker."
+      },
+      "evidence": [
+        {
+          "label": "#5408",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5408"
+        }
+      ]
+    },
+    {
+      "id": "S-08",
+      "group": "release-gates",
+      "kind": "product",
+      "state": "planned",
+      "title": "Both storage backends stay proven, not assumed",
+      "persona": "mainnet operator",
+      "want": "CI to exercise both LedgerDB backends the node offers",
+      "benefit": "the backend we ship is proven and the one we do not stays switchable without an investigation",
+      "owner": "milestone desk",
+      "summary": "The previous backend selection survived until an upstream release deleted it, and the first signal was a boot sync timing out with the node dead at config parse. Measured: exactly one config file names a backend, and ZERO CI files name one — no job has an opinion about that value.",
+      "acceptance": "The boot-sync job runs as a matrix over both supported backends, fail-fast disabled.",
+      "next": "Cut a ticket lane when capacity allows.",
+      "dependencies": [
+        "S-03"
+      ],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5409",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5409"
+          }
+        ],
+        "note": "Release blocker."
+      },
+      "evidence": [
+        {
+          "label": "#5409",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5409"
+        }
+      ]
+    },
+    {
+      "id": "S-09",
+      "group": "release-gates",
+      "kind": "product",
+      "state": "decision",
+      "title": "A rejected transaction should not look like our fault",
+      "persona": "API client developer",
+      "want": "a transaction my client supplied and the node rejected to return a 4xx, not a 500 named CreatedInvalidTransaction",
+      "benefit": "I can tell my bad input apart from a server failure without reading wallet source",
+      "owner": "operator (decision owner)",
+      "summary": "Pre-existing, surfaced while reviewing the node advance. The rejection is caught and typed correctly, then mapped to HTTP 500 with an error code implying the wallet built the transaction. Changing it alters a documented public API contract, and the same error type is reached by wallet-constructed paths where 500 may still be right. This is a decision, not a measurement — no amount of investigation settles it.",
+      "acceptance": "A recorded ruling on the status code and error-code compatibility.",
+      "next": "Awaiting the operator's ruling. Do not measure toward it.",
+      "dependencies": [],
+      "tracking": {
+        "kind": "decision",
+        "tickets": [
+          {
+            "label": "#5417",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5417"
+          }
+        ],
+        "note": "Filed as a release blocker; the ruling is the operator's."
+      },
+      "evidence": [
+        {
+          "label": "#5417",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5417"
+        }
+      ]
+    },
+    {
+      "id": "S-10",
+      "group": "assurance",
+      "kind": "operation",
+      "state": "standing",
+      "title": "A green counter is not a delivered outcome",
+      "persona": "milestone stakeholder",
+      "want": "to know what the readiness number does and does not cover",
+      "benefit": "nobody declares the hard fork handled because a ratchet went green",
+      "owner": "milestone desk",
+      "summary": "The census counts code that ANNOUNCES it is unimplemented. An era arm that was written rather than stubbed announces nothing. One such arm is already known, flagged in review: it is unverified and may be wrong when activated, in the required-signers field. A stub fails loudly; that succeeds wrongly. Widening the counter would destroy what makes it mechanical, so the limit is stated where the claim lives instead.",
+      "acceptance": "Standing. The epic body carries the statement; era arms written rather than stubbed need their own verification.",
+      "next": "Carry into every child's acceptance.",
+      "dependencies": [
+        "S-05"
+      ],
+      "tracking": {
+        "kind": "standing",
+        "tickets": [
+          {
+            "label": "#5209",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5209"
+          }
+        ],
+        "note": "Recorded in the epic body; no separate ticket, and none should be filed to make the table tidy."
+      },
+      "evidence": [
+        {
+          "label": "epic #5209",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5209"
+        }
+      ]
+    },
+    {
+      "id": "S-11",
+      "group": "operations",
+      "kind": "operation",
+      "state": "standing",
+      "title": "Suppressions added to unblock the advance are removed, not inherited",
+      "persona": "wallet maintainer",
+      "want": "the deprecation suppressions introduced by the dependency advance retired by whoever owns each file",
+      "benefit": "a temporary unblock does not become permanent debt under a new owner",
+      "owner": "milestone desk",
+      "summary": "Five suppressions were added to land the node advance. Enumerated by differencing the two revisions rather than reading the PR description: all five are already spoken for by other tickets. The residue for this desk is therefore zero file edits and one verification — a check, not a change. A successor who removes five would collide with four other lanes.",
+      "acceptance": "Each of the five confirmed retired by its owner; any dropped one taken back here.",
+      "next": "Fires when the dependent front merges.",
+      "dependencies": [
+        "S-03"
+      ],
+      "tracking": {
+        "kind": "standing",
+        "tickets": [],
+        "note": "Unticketed standing obligation on this desk; deliberately not filed, because the delivery belongs to the tickets that own each file."
+      },
+      "evidence": [
+        {
+          "label": "PR #5399",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5399"
+        }
+      ]
+    },
+    {
+      "id": "S-12",
+      "group": "operations",
+      "kind": "operation",
+      "state": "landed",
+      "title": "A reviewer's concern is answered with measurement, not argument",
+      "persona": "reviewer",
+      "want": "a claim about changed transaction-balancing behaviour settled by running it both ways",
+      "benefit": "review time is spent on real risk instead of plausible reasoning",
+      "owner": "milestone desk",
+      "summary": "A review raised a coverage gap and a mechanism for it. An evidence lane measured both. The coverage gap was upheld and is stronger than stated; the mechanism was refuted for every shape measured, and reported as a refutation rather than softened into a change. The lane also named the limit of its own measurement — a single-script subject cannot exhibit multi-script effects — and priced closing it.",
+      "acceptance": "Evidence delivered and consumed; the disposition of the PR belonged to another desk.",
+      "next": "None. Lane accepted and archived.",
+      "dependencies": [],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5413",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5413"
+          }
+        ],
+        "note": "Work done under this milestone at operator instruction; the PR itself belongs to M1. Disposition: complete, archived, nothing owed."
+      },
+      "evidence": [
+        {
+          "label": "PR #5413",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/pull/5413"
+        }
+      ]
+    },
+    {
+      "id": "S-13",
+      "group": "operations",
+      "kind": "operation",
+      "state": "landed",
+      "title": "A user-facing sync failure is diagnosed before it is blamed",
+      "persona": "wallet user",
+      "want": "the cause of wallets that stop syncing while the API still answers 200 OK",
+      "benefit": "the fix lands on the real defect instead of on the most recent change",
+      "owner": "project owner (re-homed)",
+      "summary": "Investigated under this milestone because the node advance was the suspected cause. It was not: the condition reproduces on the pre-advance wallet against the older node, so the defect is pre-existing. The investigation also found a second, production-reachable path to the same permanent failure that needed no construction at all. Both findings were handed to the project owner; ownership returned with the refutation.",
+      "acceptance": "Cause established with a control that could have refuted it; findings routed.",
+      "next": "None here. Not carried, not scoped, not mentioned in this milestone's tickets.",
+      "dependencies": [],
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#5421",
+            "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5421"
+          }
+        ],
+        "note": "Investigated here, re-homed to the project owner once node-advance causation was refuted. Disposition: escalated."
+      },
+      "evidence": [
+        {
+          "label": "#5421",
+          "url": "https://github.com/cardano-foundation/cardano-wallet/issues/5421"
+        }
+      ]
+    }
+  ]
+}
