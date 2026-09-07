@@ -3,7 +3,7 @@
 Outcome: no production library under `lib/` depends on `cardano-api`, verified
 in the dependency closure, with transaction bytes and database compatibility
 preserved.
-Updated: 2026-09-04
+Updated: 2026-09-07
 
 Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
@@ -42,7 +42,7 @@ because a bar width would invent a schedule.
 
 ```mermaid
 flowchart LR
-  RA["🟡 #5423 closure ratchet<br/>LANE LIVE · MAX 12/13/9"]
+  RA["🟡 #5423 closure ratchet<br/>CAMPAIGN 3 · INV-19 open"]
   D["✅ #5411 / PR #5413<br/>merged 09-03"]
   S["✅ #5419 / PR #5420<br/>merged 09-04"]
   I5412["⏳ #5412 lib/integration<br/>lane parked, base master"]
@@ -69,7 +69,7 @@ flowchart LR
 
 | unit | state | note |
 |---|---|---|
-| **closure ratchet — #5423** | 🟡 **FILED, LANE LIVE** — `%441` T.O. / `%443` commit owner / `%442` auditor | three rows in one gate, `MAX` 12 / 13 / 9 re-measured at `6b42c36b58`, base `master`. Scoped **by form**, so the growing `specs/` tree cannot trip it. Negative control per row, in CI. Additions exit 1; slack is advisory and **stated**, not inherited |
+| **closure ratchet — #5423 / PR #5424** | 🟡 **CAMPAIGN 3** — `%441` T.O., commit owner `codex`, fresh auditor `claude` (`%443` is gone; bind by ID) | 17/19 invariants killed; **INV-19 open** — `gate.sh` is gitignored so its assertions never ship, and the shipped control accepts an erased self-check at exit 0. Campaign 2 closed by its second findings verdict. PR shows markdown only: **7 commits unpushed** |
 | #5411 / PR **#5413** | ✅ **MERGED** 2026-09-03, merge commit `1fdc2d8b41` | `mkUnsignedTx` now returns `Write.Tx era`; both consumers read the ledger transaction directly |
 | #5419 / PR **#5420** | ✅ **MERGED** 2026-09-04, merge commit `6b42c36b58` = current `master` | audit still **owed** — no auditor was ever seated on that campaign |
 | #5412 `lib/integration` suppression | ⏳ **lane parked**, `base=master`, independent of everything | likely terminus named in advance: no ledger-native path for a legacy Alonzo body → escalate, do not design. Re-task decision below |
@@ -86,7 +86,8 @@ flowchart LR
 | blocker | unblocked by |
 |---|---|
 | ~~ratchet not filed~~ | **RESOLVED** — cleared with *"make it a PR"*; #5423 filed and the lane is live |
-| **#5420 audit owed** | **trigger set** — `%441`'s submission reaching its auditor. Seat it as an audit of **shipped** code; that changes what a finding means |
+| **#5420 audit owed** | **TRIGGER FIRED** 2026-09-04 — live now. Audit of **shipped** code, which changes what a finding means |
+| **#5424 macOS Build Gate red** | **NOT this milestone's.** `No space left on device` on the CF macOS runner; identical commit re-run three days later failed identically, so it is persistent, not a flake. Routed to cardano-foundation infrastructure. Does **not** gate campaign 3 |
 | **fence 2** on `Cardano/Api/Extra.hs` | a project-owner ruling naming M6's state at that moment |
 | ~~#5288 may be redundant~~ | **RESOLVED** — it is not; criterion 3 is unmet. Trigger for the fix: #5423 merged |
 | **milestone artifact** | a project-level ruling — M1 produces no forkable executable |
