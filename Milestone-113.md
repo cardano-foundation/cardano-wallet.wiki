@@ -1,8 +1,8 @@
 # M1 — Drop cardano-api
 
-Last reconciled: **2026-09-07T08:49:54Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-wallet/milestone/113).
+Last reconciled: **2026-09-08T09:45:00Z**. Team: **RUNNING**. [Milestone](https://github.com/cardano-foundation/cardano-wallet/milestone/113).
 
-No production library under lib/ may depend on cardano-api, verified in the dependency closure, with transaction bytes and database compatibility preserved. Measured at master 6b42c36b58: 12 lib/* packages still reach cardano-api through their library, 13 through any stanza, and 9 files still suppress its deprecation warnings. The suppression count has moved (12 to 9); the closure count has not moved at all since the milestone opened, which is the honest reading of two merged deliveries.
+No production library under lib/ may depend on cardano-api, verified in the dependency closure, with transaction bytes and database compatibility preserved. The CI ratchet that makes this measurable landed on 2026-09-07: three counters over the cardano-api surface, each of which may fall and may not rise. Measured at that point: 12 lib/* packages reach cardano-api through their library, 13 through any stanza, and 9 files still suppress its deprecation warnings. The suppression count has moved (12 to 9); the closure count has not moved at all since the milestone opened.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -32,7 +32,7 @@ gantt
     S-05 Shelley transactions are signed without cardano-api [planned] :S-05, 2025-01-03, 1d
     S-06 The remaining transaction-layer work is off cardano-api [planned] :S-06, 2025-01-04, 1d
     section Delivery assurance
-    S-07 The dependency count cannot rise without the build going red [in-progress] :active, S-07, 2025-01-01, 1d
+    S-07 The dependency count cannot rise without the build going red [landed] :done, S-07, 2025-01-01, 1d
     S-11 Shipped deprecation work is independently audited [standing] :milestone, S-11, 2025-01-03, 0d
     S-12 The cardano-api pin can leave the build plan [standing] :milestone, S-12, 2025-01-02, 0d
     section Team operations
@@ -208,7 +208,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [S-07 The dependency count cannot rise without the build going red](#s-07) | enabler | Ticketed — [#5423](https://github.com/cardano-foundation/cardano-wallet/issues/5423), [PR #5424](https://github.com/cardano-foundation/cardano-wallet/pull/5424) | in-progress | ticket lane %441 |
+| [S-07 The dependency count cannot rise without the build going red](#s-07) | enabler | Ticketed — [#5425](https://github.com/cardano-foundation/cardano-wallet/issues/5425), [PR #5426](https://github.com/cardano-foundation/cardano-wallet/pull/5426) | landed | milestone desk |
 | [S-11 Shipped deprecation work is independently audited](#s-11) | operation | Standing obligation | standing | milestone desk |
 | [S-12 The cardano-api pin can leave the build plan](#s-12) | operation | Standing obligation | standing | whoever removes the pin |
 
@@ -216,17 +216,17 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As wallet maintainer, I want CI to fail when a package newly reaches cardano-api or a new deprecation suppression appears, so that the milestone's own measure stops being a number someone has to remember to re-check by hand.**
 
-**Tracking:** Ticketed. The PR currently shows only spec files; the implementation is in seven commits held unpushed across a pause. [#5423](https://github.com/cardano-foundation/cardano-wallet/issues/5423), [PR #5424](https://github.com/cardano-foundation/cardano-wallet/pull/5424).
+**Tracking:** Ticketed. Supersedes #5423, which was re-cut after its controls were found able to pass without demonstrating the failure they detect. [#5425](https://github.com/cardano-foundation/cardano-wallet/issues/5425), [PR #5426](https://github.com/cardano-foundation/cardano-wallet/pull/5426).
 
-**Now — in-progress:** Three ratcheted counters in one CI gate: the library-only closure (12), the any-stanza closure (13), and deprecation suppressions (9). Two commit-owner campaigns have run. The second audit found that the gate's self-checks live in an untracked file, so a gate whose entire self-check apparatus is erased is still accepted by the shipped control at exit 0 — the defect this ticket exists to outlaw, in the ticket itself.
+**Now — landed:** Landed. Three ratcheted counters in one CI check, with a negative control that seeds one violation per row. Merged with two blocking review findings still open and adjudicated into a repair batch: the exit-2 refusal branch has no assertion that ships, and row identity is not asserted, so a gate reporting a rise in one row as a rise in all three still passes. The instrument is in place; two of its own self-checks are not yet bound to an observable consequence. The check is wired on push to master and on pull requests, and ran green on master after the merge.
 
-**Acceptance:** One CI check computes all three counters and fails if any rises; a negative control seeds one violation per row and runs in CI; every exit branch has a shipped assertion bound to an observable consequence.
+**Acceptance:** One CI check computes all three counters and fails if any rises; every stdout clause and exit branch has a shipped assertion bound to an input the report must respond to.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Campaign 3 repairs the two blocking findings, then a fresh audit on the new SHA.
+**Next:** Carry the adjudicated repair batch into a follow-up; the two blocking rows remain open against shipped code.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [merge commit 532599d407](https://github.com/cardano-foundation/cardano-wallet/commit/532599d4079a6d560c6a6e30da38af32d9126fa8)
 
 ### S-11
 
@@ -286,6 +286,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `79f4ba48379c4c3fca1fccea86dd600ed94344c620be9edc828c72bda62f1030`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5c7fb28917ea5e24232d5b707b53cfe07e3ea3cd45d7463ffe29fa3094ac852d`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
