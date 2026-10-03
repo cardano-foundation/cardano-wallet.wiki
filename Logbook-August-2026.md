@@ -126,6 +126,8 @@ Issue: [#5385][i5385]
 
 - Merged [Create release merge-back PR automatically after publication #5386][5386] — Issue [#5385][i5385] — the merge-back PR itself is now opened automatically after a stable release publishes, reusing open or merged PRs on retry and refusing to duplicate a closed one, skipped for prereleases
 
+> **Week of Aug 24** — Node 11.1.0 week. The abandoned `iohk-monitoring` stack is replaced by direct `contra-tracer` use because node 11.1.0 needs a newer tracer than the old stack allows, which unblocks the dependency pin bump across the sublibraries. In parallel a graceful shutdown for the wallet database workers and a DRep re-delegation fix merge, and the Dijkstra stub count becomes a CI ratchet. The week closes by starting the cardano-api removal from the transaction-body side.
+
 ## Monday 24th
 
 ### Graceful wallet worker shutdown (PV)
@@ -172,7 +174,31 @@ Issue: [#5406][i5406]
 
 Issue: [#5411][i5411]
 
-- Opened (draft) [cardano-api removal: retire deprecation sites by reading transaction bodies from the ledger #5413][5413] — Issue [#5411][i5411] — planning record only so far, no behaviour change yet; stacked on PRs [#5402][5402] and [#5399][5399], part of Milestone M1 — drop cardano-api ([#5237][i5237])
+Planning for the next step of the cardano-api removal: reading transaction-body fields from the ledger instead of cardano-api. The mandate was written with the base commit, the census of deprecation suppressions and the open question of where the cardano-api boundary should sit, then frozen once that boundary was ruled on. It is stacked on the node 11.1.0 bump and the contra-tracer change, as [#5413][5413], opened as a draft, part of [#5237][i5237].
+
+## Saturday 29th
+
+### cardano-api removal: ledger-native transaction bodies (PV)
+
+Transaction-body field reads (inputs, outputs, fees, validity and the like) in the code covered by [#5413][5413] now go through the ledger types rather than cardano-api accessors, which is what the deprecation suppressions were hiding.
+
+## Sunday 30th
+
+### cardano-api removal: explicit imports (PV)
+
+The remaining `Cardano.Api` qualified imports in the touched modules were given explicit import lists, so the exact cardano-api surface still in use is now visible per module.
+
+> **Week of Aug 31** — Node 11.1.0 lands and the cardano-api removal makes its first real progress. The tracing rewrite and the dependency pin bump merge, then the work moves to ledger-native transaction bodies, with extra balanceTx proofs written first to guard the change, followed by the Shelley spec modules. The week ends with two CI ratchets: one counting Dijkstra stubs, one watching the cardano-api closure and its deprecation suppressions. A release against node 11.1.0 is recorded as unsafe until an upstream genesis-configuration break is fixed.
+
+## Monday 31st
+
+
+### Drop iohk-monitoring (PV)
+
+Issue: [#5401][i5401]
+
+The wallet no longer depends on the abandoned `iohk-monitoring-framework`. [#5402][5402] merged after three follow-up fixes: partial monitoring acquisition is rolled back on failure, Prometheus bind failures are surfaced instead of swallowed, and bracket timings are serialised. Two follow-up issues were filed for what remains: a per-invocation timing bracket in place of the single-slot one, and the node 11.1.0 genesis-configuration field break that makes a release against that node unsafe until the upstream fix arrives.
+
 
 [5343]: https://github.com/cardano-foundation/cardano-wallet/pull/5343
 [5345]: https://github.com/cardano-foundation/cardano-wallet/pull/5345
